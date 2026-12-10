@@ -132,7 +132,7 @@ export function buildQuickSummary(
       remember(a.userId);
     }
     const base = { questionId: q.id, text: q.text, type: q.type, isAnonymous: q.isAnonymous, totalVotes: q.answers.length };
-    if (q.isAnonymous || q.type === 'TEAMS') return { ...base, winnerUserIds: [], winnerLabels: [] };
+    if (q.isAnonymous || q.type === 'TEAMS' || q.type === 'WRITE') return { ...base, winnerUserIds: [], winnerLabels: [] };
 
     const t = tally(q.options, q.answers, { isAnonymous: false, anonymousMinVotes: 0 });
     const winners = q.options.filter((o) => t.winnerKeys.includes(o.key));

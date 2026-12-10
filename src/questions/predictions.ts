@@ -27,8 +27,8 @@ export function scorePredictions(
   anonymousMinVotes: number,
 ): PredictionScore {
   const none: PredictionScore = { void: true, hits: [], misses: [] };
-  // TEAMS has no single winning option (and never stores predictions).
-  if (q.type === 'TEAMS') return none;
+  // TEAMS has no single winning option, WRITE has no options at all (neither ever stores predictions).
+  if (q.type === 'TEAMS' || q.type === 'WRITE') return none;
   const t = tally(q.options, answers, { isAnonymous: q.isAnonymous, anonymousMinVotes });
   if (t.hidden || t.totalVotes === 0 || t.winnerKeys.length === 0) return none;
 

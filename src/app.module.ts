@@ -26,6 +26,7 @@ import { RecapsApiModule } from './recaps/recaps-api.module.js';
 import { AwardsApiModule } from './awards/awards-api.module.js';
 import { QuickModule } from './quick/quick.module.js';
 import { PhotoModule } from './photo/photo.module.js';
+import { AiQuestionsModule } from './ai-questions/ai-questions.module.js';
 
 const isDev = env().NODE_ENV === 'development';
 
@@ -60,6 +61,7 @@ const isDev = env().NODE_ENV === 'development';
     AwardsApiModule,
     QuickModule,
     PhotoModule,
+    AiQuestionsModule,
     PublicModule,
     RealtimeGatewayModule,
   ],

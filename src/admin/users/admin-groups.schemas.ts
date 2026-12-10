@@ -97,7 +97,7 @@ export const AdminGroupDetail = z
         id: z.uuid(),
         forDate: z.iso.date(),
         slotKey: z.string(),
-        source: z.enum(['DAILY', 'PACK', 'CUSTOM', 'PINNED', 'QUICK']),
+        source: z.enum(['DAILY', 'PACK', 'CUSTOM', 'PINNED', 'QUICK', 'AI']),
         type: z.string(),
         status: z.enum(['WAITING', 'OPEN', 'CLOSED']),
         text: z.string(),

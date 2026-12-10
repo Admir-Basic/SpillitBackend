@@ -7,6 +7,7 @@ import { normalizeLocale, pickText, type I18nText } from '../common/i18n.js';
 import type { StoredOption } from '../questions/render.js';
 import { parseData } from './awards.service.js';
 import { computeMemberCard } from './member-card.stats.js';
+import { agreesMostWith } from './rivalry.stats.js';
 import type { MemberCard } from './awards.schemas.js';
 
 /** Member card (PLAN §3.11): a member's profile inside one group — numbers, "most often picked for", titles. */
@@ -47,6 +48,7 @@ export class MemberCardService {
           id: true,
           forDate: true,
           type: true,
+          status: true,
           isAnonymous: true,
           options: true,
           renderedText: true,
@@ -75,21 +77,23 @@ export class MemberCardService {
       for (const id of ids) m.set(id, (m.get(id) ?? 0) + 1);
       return m;
     };
+    const inputs = questions.map((q) => ({
+      id: q.id,
+      forDate: q.forDate,
+      type: q.type,
+      status: q.status,
+      isAnonymous: q.isAnonymous,
+      options: (Array.isArray(q.options) ? q.options : []) as unknown as StoredOption[],
+      renderedText: (q.renderedText ?? {}) as I18nText,
+      answers: q.answers.map((a) => ({
+        userId: a.userId,
+        choice: Array.isArray(a.choice) ? (a.choice as string[]) : [],
+        predictionCorrect: a.predictionCorrect,
+      })),
+    }));
     const card = computeMemberCard(
       {
-        questions: questions.map((q) => ({
-          id: q.id,
-          forDate: q.forDate,
-          type: q.type,
-          isAnonymous: q.isAnonymous,
-          options: (Array.isArray(q.options) ? q.options : []) as unknown as StoredOption[],
-          renderedText: (q.renderedText ?? {}) as I18nText,
-          answers: q.answers.map((a) => ({
-            userId: a.userId,
-            choice: Array.isArray(a.choice) ? (a.choice as string[]) : [],
-            predictionCorrect: a.predictionCorrect,
-          })),
-        })),
+        questions: inputs,
         members,
         messages: new Map(messages.flatMap((m) => (m.userId ? [[m.userId, m._count._all] as const] : []))),
         weeklyAwards: count(awards.flatMap((a) => parseData(a.data).awards.map((x) => x.userId))),
@@ -97,6 +101,18 @@ export class MemberCardService {
       },
       targetUserId,
     );
+
+    // "Agrees most with" (PLAN §3.19) shows the requester's own voting pattern → only on their own card.
+    const current = new Map(members.flatMap((m) => (!m.leftAt && !m.user.deletedAt ? [[m.userId, m] as const] : [])));
+    const agreesWith =
+      targetUserId === viewerId && features.rivalries !== false
+        ? agreesMostWith(inputs, viewerId, new Set(current.keys())).map((p) => ({
+            member: { userId: p.userId, nickname: current.get(p.userId)!.nickname, avatarUrl: current.get(p.userId)!.user.avatarUrl },
+            shared: p.shared,
+            matches: p.matches,
+            percent: p.percent,
+          }))
+        : null;
 
     const locales = [normalizeLocale(viewer?.locale), group.locale];
     const { stats } = card;
@@ -127,6 +143,7 @@ export class MemberCardService {
         votes: w.votes,
       })),
       titles: card.titles,
+      agreesWith,
     };
   }
 }

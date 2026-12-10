@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 import { CurrentUser, type AuthUser } from '../auth/decorators.js';
@@ -88,6 +88,29 @@ export class QuestionsController {
     @Body({ schema: AnswerRequest }) body: AnswerRequest,
   ): Promise<Question> {
     return this.questions.answer(id, qid, user.userId, body);
+  }
+
+  @Post('questions/:qid/answers/:answerId/like')
+  @HttpCode(200)
+  @ApiOperation({
+    operationId: 'likeWrittenAnswer',
+    summary: 'WRITE question: give my one "best answer" vote to someone else\'s answer (moves an earlier vote)',
+  })
+  @ApiOkResponse({ standardSchema: Question })
+  likeWrittenAnswer(
+    @CurrentUser() user: AuthUser,
+    @Param('id', Id) id: string,
+    @Param('qid', Id) qid: string,
+    @Param('answerId', Id) answerId: string,
+  ): Promise<Question> {
+    return this.questions.likeWrittenAnswer(id, qid, user.userId, answerId);
+  }
+
+  @Delete('questions/:qid/answers/like')
+  @ApiOperation({ operationId: 'unlikeWrittenAnswer', summary: 'WRITE question: take my "best answer" vote back' })
+  @ApiOkResponse({ standardSchema: Question })
+  unlikeWrittenAnswer(@CurrentUser() user: AuthUser, @Param('id', Id) id: string, @Param('qid', Id) qid: string): Promise<Question> {
+    return this.questions.likeWrittenAnswer(id, qid, user.userId, null);
   }
 
   @Post('questions/:qid/rate')

@@ -4,6 +4,7 @@ import type { Job } from 'bullmq';
 import { DispatchService } from '../questions/dispatch.service.js';
 import { RemindersService } from '../questions/reminders.service.js';
 import { RecapService } from '../recaps/recap.service.js';
+import { YearRecapService } from '../recaps/year-recap.service.js';
 import { PredictionsService } from '../questions/predictions.service.js';
 import { AwardsService } from '../awards/awards.service.js';
 import { QuickStaleService } from '../quick/quick-stale.service.js';
@@ -19,6 +20,7 @@ export class QuestionsProcessor extends WorkerHost {
     private readonly dispatch: DispatchService,
     private readonly reminders: RemindersService,
     private readonly recaps: RecapService,
+    private readonly yearRecaps: YearRecapService,
     private readonly quickStale: QuickStaleService,
     private readonly predictions: PredictionsService,
     private readonly awards: AwardsService,
@@ -60,6 +62,9 @@ export class QuestionsProcessor extends WorkerHost {
         // PLAN §3.4: recap every 30 days from recapAnchorDate (group-local), idempotent per period.
         const created = await this.recaps.runDue();
         if (created > 0) this.logger.log(`generated ${created} recap(s)`);
+        // PLAN §3.16: year in review on 1 January from 10:00 group-local (no-op for the rest of the year).
+        const years = await this.yearRecaps.runDue();
+        if (years > 0) this.logger.log(`generated ${years} year recap(s)`);
         return;
       }
       case JOBS.weeklyAwards: {

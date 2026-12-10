@@ -120,6 +120,10 @@ export class AdminPacksService {
       if (changed.length) throw conflict('INVALID_STATE', `The system pack's ${changed.join(', ')} can't change`);
     }
     if (input.sectionId) await this.requireSection(input.sectionId);
+    // WRITE questions (PLAN §3.14) are never played in a quick game.
+    if (input.mode === 'QUICK' && before.mode !== 'QUICK' && (await this.prisma.questionTemplate.count({ where: { packId: id, type: 'WRITE' } })) > 0) {
+      throw conflict('INVALID_STATE', 'A pack with WRITE questions cannot become a quick game (QUICK) pack');
+    }
     try {
       await this.prisma.$transaction(async (tx) => {
         await tx.pack.update({ where: { id }, data: { slug: input.slug, ...this.data(input) } as Prisma.PackUncheckedUpdateInput });

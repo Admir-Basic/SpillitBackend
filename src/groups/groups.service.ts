@@ -120,7 +120,7 @@ export class GroupsService {
       }),
       group.adminId === userId ? this.prisma.joinRequest.count({ where: { groupId, status: 'PENDING' } }) : 0,
       this.prisma.recap.findFirst({
-        where: { groupId },
+        where: { groupId, kind: 'MONTH' },
         orderBy: { periodStart: 'desc' },
         select: { id: true, periodStart: true, periodEnd: true, createdAt: true },
       }),
@@ -365,7 +365,7 @@ export class GroupsService {
       if (!daysChanged) return;
       // Open questions now close on the next question day (e.g. Friday's → Monday after switching to WEEKDAYS).
       const open = await tx.groupQuestion.findMany({
-        where: { groupId, status: { not: 'CLOSED' }, source: { notIn: ['CUSTOM', 'QUICK'] } },
+        where: { groupId, status: { not: 'CLOSED' }, source: { notIn: ['CUSTOM', 'AI', 'QUICK'] } },
         select: { id: true, forDate: true },
       });
       for (const q of open) {

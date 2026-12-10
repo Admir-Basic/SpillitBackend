@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { Prisma, type AgeRating, type QuestionSource, type QuestionTemplate } from '../generated/prisma/client.js';
+import { Prisma, type AgeRating, type QuestionSource, type QuestionTemplate, type QuestionType } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { AppConfigService } from '../app-config/app-config.service.js';
 import { PushQueue } from '../push/push.queue.js';
@@ -101,7 +101,7 @@ export class DispatchService {
         questions: fresh.map((q) => ({
           questionId: q.id,
           slotKey: q.slotKey,
-          kind: q.source === 'PACK' ? 'PACK' : q.source === 'CUSTOM' ? 'CUSTOM' : 'DAILY',
+          kind: q.source === 'PACK' ? 'PACK' : q.source === 'CUSTOM' || q.source === 'AI' ? 'CUSTOM' : 'DAILY',
           ...(q.groupPackId ? { groupPackId: q.groupPackId } : {}),
         })),
       });
@@ -179,7 +179,7 @@ export class DispatchService {
       where: {
         pinnedFor: forDate,
         isActive: true,
-        type: { in: [...PLAYABLE_TYPES] },
+        type: { in: await this.playableTypes() },
         minMembers: { lte: members.length },
         ageRating: { in: ageRatings },
         ...(tones ? { tone: { in: tones } } : {}),
@@ -318,6 +318,12 @@ export class DispatchService {
     return q?.id ?? null;
   }
 
+  /** Template types that may be dispatched now: WRITE (PLAN §3.14) only while `features.writeAnswers` is on. */
+  private async playableTypes(): Promise<QuestionType[]> {
+    const { features } = await this.config.getPublicConfig();
+    return features.writeAnswers === false ? PLAYABLE_TYPES.filter((t) => t !== 'WRITE') : [...PLAYABLE_TYPES];
+  }
+
   /**
    * Templates the group hasn't had yet; when the pool is used up, the cycle restarts (PLAN §5.1).
    * `tone` (daily pool only, PLAN §5.4): keeps to the tones the group allows — also when repeating, a MILD group is
@@ -335,7 +341,7 @@ export class DispatchService {
     const where: Prisma.QuestionTemplateWhereInput = {
       packId,
       isActive: true,
-      type: { in: [...PLAYABLE_TYPES] },
+      type: { in: await this.playableTypes() },
       minMembers: { lte: memberCount },
       ageRating: { in: ageRatings },
       ...(tones ? { tone: { in: tones } } : {}),

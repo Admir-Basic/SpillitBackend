@@ -1,6 +1,13 @@
 import { z } from 'zod';
 import { PackCard } from '../packs/packs.schemas.js';
-import { MemberLite, PackBrief, Question, QuestionTypeSchema } from '../questions/questions.schemas.js';
+import {
+  MemberLite,
+  PackBrief,
+  Question,
+  QuestionOption,
+  QuestionResults,
+  QuestionTypeSchema,
+} from '../questions/questions.schemas.js';
 
 /** Quick game (PLAN §3.7) DTOs. */
 
@@ -102,6 +109,8 @@ export const QuickGameState = z
     joinUrl: z.string().nullable().optional(),
     /** Which of `players` are guests (not members of the group; the admin can remove them). */
     guestIds: z.array(z.uuid()).optional(),
+    /** TV screen (PLAN §3.17): spectator web page for this game; null unless guests are on and `features.tvScreen`. */
+    screenUrl: z.string().nullable().optional(),
   })
   .meta({ id: 'QuickGameState' });
 export type QuickGameState = z.infer<typeof QuickGameState>;
@@ -201,3 +210,65 @@ export const QuickGuestState = z
   })
   .meta({ id: 'QuickGuestState' });
 export type QuickGuestState = z.infer<typeof QuickGuestState>;
+
+// ───────────── TV screen (PLAN §3.17) ─────────────
+
+export const QuickScreenPlayer = MemberLite.extend({
+  /** Playing through the web link (not a member of the group). */
+  isGuest: z.boolean(),
+  /** Has voted on the current question (never what they voted). Always false outside a question. */
+  answered: z.boolean(),
+}).meta({ id: 'QuickScreenPlayer' });
+
+export const QuickScreenQuestion = z
+  .object({
+    id: z.uuid(),
+    /** OPEN = voting; CLOSED = everyone voted / the host revealed → `results` are set. */
+    status: z.enum(['OPEN', 'CLOSED']),
+    type: QuestionTypeSchema,
+    text: z.string(),
+    isAnonymous: z.boolean(),
+    multiSelect: z.boolean(),
+    /** Options exactly as the players see them. */
+    options: z.array(QuestionOption),
+    /** TEAMS: members being split between the two teams; empty otherwise. */
+    assignees: z.array(MemberLite),
+    answeredCount: z.number().int(),
+    /** Active players expected to vote. */
+    expectedCount: z.number().int(),
+    /** Only once the question is CLOSED. Anonymous questions: `voters` always empty, aggregate may be `hidden`. */
+    results: QuestionResults.nullable(),
+    /** HOT_SEAT, once CLOSED: the option key(s) the target chose; null otherwise or if they did not vote. */
+    hotSeatAnswer: z.array(z.string()).nullable(),
+  })
+  .meta({ id: 'QuickScreenQuestion' });
+
+/**
+ * Spectator screen of a quick game (`/tv/<code>`, no auth): only what a guest of the game could see anyway — never
+ * results before the question is closed, never who voted what on anonymous questions, nothing else about the group.
+ */
+export const QuickScreenState = z
+  .object({
+    /** The game's join code (same as in the guest link). */
+    code: z.string(),
+    /** Guest link for the QR code; null once the game is over. */
+    joinUrl: z.string().nullable(),
+    status: QuickGameStatusSchema,
+    mode: QuickGameModeSchema,
+    /** HOT_SEAT: the member every question is about. */
+    target: MemberLite.nullable(),
+    groupName: z.string(),
+    pack: PackBrief,
+    questionCount: z.number().int(),
+    /** 0-based index of the current question; -1 in the lobby. */
+    currentIndex: z.number().int(),
+    /** Active players (members + guests), in join order. */
+    players: z.array(QuickScreenPlayer),
+    playersCount: z.number().int(),
+    /** PLAYING only. */
+    current: QuickScreenQuestion.nullable(),
+    /** FINISHED only — the same summary the players get. */
+    summary: QuickSummary.nullable(),
+  })
+  .meta({ id: 'QuickScreenState' });
+export type QuickScreenState = z.infer<typeof QuickScreenState>;

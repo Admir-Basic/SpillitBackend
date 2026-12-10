@@ -26,6 +26,8 @@ export const AppConfigResponse = z
       customQuestion: z.number().int(),
       packUnlockDefault: z.number().int(),
       streakSave: z.number().int(),
+      /** AI questions about the group (PLAN §3.15): coins for one batch. */
+      aiQuestions: z.number().int(),
     }),
     limits: z.object({
       minActiveMembers: z.number().int(),
@@ -53,6 +55,12 @@ export const AppConfigResponse = z
       quickCoinAnswersPerDay: z.number().int(),
       /** Quick game guests (PLAN §3.12): browser players per game who are not group members. */
       quickMaxGuests: z.number().int(),
+      /** Written answers (PLAN §3.14): max characters of one answer. */
+      writeAnswerMaxLength: z.number().int(),
+      /** AI questions (PLAN §3.15): questions per batch. */
+      aiQuestionsPerBatch: z.number().int(),
+      /** AI questions: batches per group per rolling 7 days. */
+      aiGenerationsPerWeek: z.number().int(),
       /** Weekly awards (PLAN §3.10): generated on Sunday from this group-local hour (0–23). */
       weeklyAwardsHour: z.number().int(),
       /** Photo challenge (PLAN §3.13): ISO weekday (1 = Mon … 7 = Sun) it arrives on; WEEKDAYS groups get it on Friday when this is 6 or 7. */
@@ -103,6 +111,7 @@ export const APP_CONFIG_DEFAULTS: AppConfigResponse = {
     customQuestion: 300,
     packUnlockDefault: 5000,
     streakSave: 200,
+    aiQuestions: 500,
   },
   limits: {
     minActiveMembers: 3,
@@ -121,6 +130,9 @@ export const APP_CONFIG_DEFAULTS: AppConfigResponse = {
     customQuestionsPerDay: 5,
     quickCoinAnswersPerDay: 15,
     quickMaxGuests: 10,
+    writeAnswerMaxLength: 140,
+    aiQuestionsPerBatch: 5,
+    aiGenerationsPerWeek: 2,
     weeklyAwardsHour: 18,
     photoChallengeWeekday: 6,
     photoRetentionDays: 90,
@@ -146,7 +158,7 @@ export const APP_CONFIG_DEFAULTS: AppConfigResponse = {
     premiumGroupProductId: 'premium_group',
   },
   features: {
-    widgets: false,
+    widgets: true,
     recap: false,
     packs: true,
     customQuestions: true,
@@ -163,5 +175,10 @@ export const APP_CONFIG_DEFAULTS: AppConfigResponse = {
     hotSeat: true,
     quickGuests: true,
     photoChallenge: true,
+    writeAnswers: true,
+    aiQuestions: true,
+    yearRecap: true,
+    tvScreen: true,
+    rivalries: true,
   },
 };

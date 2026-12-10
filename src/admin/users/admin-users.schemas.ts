@@ -27,7 +27,7 @@ export type AdminOk = z.infer<typeof AdminOk>;
 export const AdminReportBrief = z
   .object({
     id: z.uuid(),
-    targetType: z.enum(['USER', 'MESSAGE', 'QUESTION', 'GROUP', 'PHOTO']),
+    targetType: z.enum(['USER', 'MESSAGE', 'QUESTION', 'GROUP', 'PHOTO', 'ANSWER']),
     targetId: z.string(),
     reason: z.string(),
     status: z.enum(['OPEN', 'ACTIONED', 'DISMISSED']),

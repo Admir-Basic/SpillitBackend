@@ -9,7 +9,7 @@ import { RealtimeEmitter } from '../realtime/realtime.emitter.js';
 import { DispatchService } from '../questions/dispatch.service.js';
 import { QuestionsService } from '../questions/questions.service.js';
 import { PacksService } from '../packs/packs.service.js';
-import { PLAYABLE_TYPES, type RenderMember, type StoredOption } from '../questions/render.js';
+import { QUICK_PLAYABLE_TYPES, type RenderMember, type StoredOption } from '../questions/render.js';
 import type { MemberLite, PackBrief } from '../questions/questions.schemas.js';
 import { badRequest, conflict, forbidden, notFound } from '../common/errors.js';
 import { normalizeLocale, pickText } from '../common/i18n.js';
@@ -22,6 +22,7 @@ import {
   QUICK_QUESTION_COUNTS,
   buildKnowsBest,
   buildQuickSummary,
+  normalizeJoinCode,
   pickQuickTemplate,
   quickJoinCode,
   quickRenderMembers,
@@ -41,6 +42,7 @@ import type {
   QuickGameState,
   QuickGuestState,
   QuickOverview,
+  QuickScreenState,
   QuickSource,
   QuickSummary,
 } from './quick.schemas.js';
@@ -52,7 +54,7 @@ const isActiveStatus = (status: QuickGame['status']) => status === 'LOBBY' || st
 /** Everything a game view needs, in one query. */
 const GAME_INCLUDE = {
   pack: true,
-  group: { select: { locale: true, adminId: true, inviteCode: true } },
+  group: { select: { locale: true, adminId: true, inviteCode: true, name: true, deletedAt: true } },
   host: { select: { referralCode: true } },
   players: { orderBy: { joinedAt: 'asc' } },
 } satisfies Prisma.QuickGameInclude;
@@ -61,6 +63,12 @@ type GameRow = Prisma.QuickGameGetPayload<{ include: typeof GAME_INCLUDE }>;
 /** Web link a guest opens (PLAN §3.12): same host as the group invite links, `/q/<joinCode>`. */
 export const quickJoinUrl = (joinCode: string) => `${new URL(env().INVITE_BASE_URL).origin}/q/${joinCode}`;
 
+/** Spectator page of the same game (PLAN §3.17): `/tv/<joinCode>` on the same host. */
+export const quickScreenUrl = (joinCode: string) => `${new URL(env().INVITE_BASE_URL).origin}/tv/${joinCode}`;
+
+/** "Viewer" of the TV screen: nobody — never a player, so results only come with a CLOSED question. */
+const SPECTATOR_ID = '00000000-0000-0000-0000-000000000000';
+
 const ageRatingsOf = (group: Pick<Group, 'allowAdult'>): AgeRating[] =>
   group.allowAdult ? ['ALL', 'AGE_16', 'AGE_18'] : ['ALL', 'AGE_16'];
 
@@ -68,7 +76,7 @@ const ageRatingsOf = (group: Pick<Group, 'allowAdult'>): AgeRating[] =>
 const playableWhere = (packIds: string[], group: Pick<Group, 'allowAdult' | 'memberCount'>): Prisma.QuestionTemplateWhereInput => ({
   packId: { in: packIds },
   isActive: true,
-  type: { in: [...PLAYABLE_TYPES] },
+  type: { in: [...QUICK_PLAYABLE_TYPES] },
   ageRating: { in: ageRatingsOf(group) },
   minMembers: { lte: group.memberCount },
 });
@@ -444,6 +452,60 @@ export class QuickGameService {
     };
   }
 
+  // ───────────── TV screen (PLAN §3.17) ─────────────
+
+  /**
+   * The game for the public spectator page, found by its join code. Exists only while the host keeps the guest link
+   * on (`allowGuests`; it stays readable after the game ends, for the summary) and `features.tvScreen` — otherwise
+   * the same 404 as an unknown code. Built from the players' own view with a viewer who never voted, so the result
+   * rules stay in one place: nothing before the question is CLOSED, no voters on anonymous questions.
+   */
+  async screenState(code: string): Promise<QuickScreenState> {
+    const game = await this.prisma.quickGame.findUnique({ where: { joinCode: normalizeJoinCode(code) }, include: GAME_INCLUDE });
+    if (!game || !game.joinCode || !game.allowGuests || game.group.deletedAt) throw notFound('Quick game not found');
+    const { features } = await this.config.getPublicConfig();
+    if (features.tvScreen === false) throw notFound('Quick game not found');
+
+    const ctx = await this.viewContext(game.groupId, SPECTATOR_ID, game.group.locale, game.players);
+    const s = await this.stateOf(game, SPECTATOR_ID, ctx);
+    const q = s.current;
+    const closed = q?.status === 'CLOSED';
+    const answered = new Set(
+      q ? (await this.prisma.answer.findMany({ where: { groupQuestionId: q.id }, select: { userId: true } })).map((a) => a.userId) : [],
+    );
+    const guestIds = new Set(s.guestIds ?? []);
+    return {
+      code: game.joinCode,
+      joinUrl: isActiveStatus(game.status) ? quickJoinUrl(game.joinCode) : null,
+      status: game.status,
+      mode: game.mode,
+      target: s.target ?? null,
+      groupName: game.group.name,
+      pack: s.pack,
+      questionCount: game.questionCount,
+      currentIndex: game.currentIndex,
+      players: s.players.map((p) => ({ ...p, isGuest: guestIds.has(p.userId), answered: answered.has(p.userId) })),
+      playersCount: s.playersCount,
+      current: q
+        ? {
+            id: q.id,
+            status: closed ? 'CLOSED' : 'OPEN',
+            type: q.type,
+            text: q.text ?? '',
+            isAnonymous: q.isAnonymous,
+            multiSelect: q.multiSelect,
+            options: q.options,
+            assignees: q.assignees,
+            answeredCount: q.answersCount,
+            expectedCount: q.eligibleCount,
+            results: closed ? q.results : null,
+            hotSeatAnswer: closed ? (q.hotSeat?.answer ?? null) : null,
+          }
+        : null,
+      summary: s.summary,
+    };
+  }
+
   // ───────────── State ─────────────
 
   async get(groupId: string, gameId: string, userId: string): Promise<QuickGameState> {
@@ -464,6 +526,7 @@ export class QuickGameService {
     const active = game.players.filter((p) => isActivePlayer(p, ctx.active.has(p.userId)));
     const players = active.map((p) => ctx.person(p.userId));
     const guestsEnabled = game.allowGuests && isActiveStatus(game.status);
+    const { features } = await this.config.getPublicConfig();
 
     const current =
       game.status === 'PLAYING' && game.currentQuestionId
@@ -501,6 +564,7 @@ export class QuickGameService {
       guestsEnabled,
       joinUrl: guestsEnabled && game.joinCode ? quickJoinUrl(game.joinCode) : null,
       guestIds: active.filter((p) => p.guestNickname !== null && !ctx.active.has(p.userId)).map((p) => p.userId),
+      screenUrl: guestsEnabled && game.joinCode && features.tvScreen !== false ? quickScreenUrl(game.joinCode) : null,
     };
   }
 
@@ -527,7 +591,7 @@ export class QuickGameService {
       type: q.type,
       isAnonymous: q.isAnonymous,
       options: q.options as unknown as StoredOption[],
-      answers: q.answers.map((a) => ({ userId: a.userId, choice: a.choice as string[] })),
+      answers: q.answers.map((a) => ({ userId: a.userId, choice: Array.isArray(a.choice) ? (a.choice as string[]) : [] })),
     }));
     const data = buildQuickSummary(
       questions,
@@ -678,7 +742,8 @@ export class QuickGameService {
       }
     }
     return {
-      locales: [normalizeLocale(user?.locale), groupLocale],
+      // No such user (the TV screen's spectator): the group's language.
+      locales: user ? [normalizeLocale(user.locale), groupLocale] : [groupLocale],
       active: new Set(members.filter((m) => !m.leftAt).map((m) => m.userId)),
       person: (id, fallback = '?') => people.get(id) ?? { userId: id, nickname: fallback, avatarUrl: null },
     };

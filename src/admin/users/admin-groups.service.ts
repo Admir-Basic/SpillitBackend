@@ -136,8 +136,10 @@ export class AdminGroupsService {
       LEFT JOIN "GroupQuestion" mq ON mq.id = m."groupQuestionId"
       LEFT JOIN "PhotoSubmission" ps ON r."targetType" = 'PHOTO' AND ps.id::text = r."targetId"
       LEFT JOIN "PhotoChallenge" pc ON pc.id = ps."challengeId"
+      LEFT JOIN "Answer" an ON r."targetType" = 'ANSWER' AND an.id::text = r."targetId"
+      LEFT JOIN "GroupQuestion" aq ON aq.id = an."groupQuestionId"
       WHERE (r."targetType" = 'GROUP' AND r."targetId" = ${id}) OR q."groupId" = ${id}::uuid OR mq."groupId" = ${id}::uuid
-        OR pc."groupId" = ${id}::uuid
+        OR pc."groupId" = ${id}::uuid OR aq."groupId" = ${id}::uuid
       ORDER BY r."createdAt" DESC LIMIT 50`;
     const reports = await this.prisma.report.findMany({
       where: { id: { in: reportIds.map((r) => r.id) } },

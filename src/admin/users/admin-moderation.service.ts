@@ -6,6 +6,7 @@ import { conflict, notFound } from '../../common/errors.js';
 import { pickText } from '../../common/i18n.js';
 import { formatDate } from '../../common/time.js';
 import { PhotoChallengeService } from '../../photo/photo-challenge.service.js';
+import { parseWritten } from '../../questions/written.js';
 import type { AuthAdmin } from '../core/admin-auth.js';
 import { AuditService } from '../core/audit.service.js';
 import type {
@@ -31,6 +32,7 @@ const EMPTY_TARGET: AdminReportTarget = {
   message: null,
   question: null,
   photo: null,
+  answer: null,
 };
 
 /** Moderation (PLAN §10.7): report queue with resolved previews, resolve actions, worst-rated questions. */
@@ -238,10 +240,52 @@ export class AdminModerationService {
         effects.push(...res.effects);
         return;
       }
+      case 'ANSWER': {
+        // Written answer (PLAN §3.14): only the text goes. The Answer row stays, so answer counts, streaks and coins
+        // are untouched and the app shows "removed" in its place.
+        const a = isUuid(report.targetId)
+          ? await tx.answer.findUnique({
+              where: { id: report.targetId },
+              select: {
+                id: true,
+                userId: true,
+                choice: true,
+                groupQuestion: { select: { id: true, groupId: true, answersCount: true, group: { select: { memberCount: true } } } },
+              },
+            })
+          : null;
+        const written = parseWritten(a?.choice);
+        if (!a || !written) throw notFound('Answer not found');
+        if (written.removed) {
+          outcome.answerRemoved = false;
+          return;
+        }
+        // jsonb_set keeps the author's own "best answer" vote (likedAnswerId) in the same JSON.
+        await tx.$executeRaw`
+          UPDATE "Answer"
+          SET choice = jsonb_set(jsonb_set(choice, '{text}', '""'::jsonb), '{removed}', 'true'::jsonb)
+          WHERE id = ${a.id}::uuid`;
+        const q = a.groupQuestion;
+        await this.audit.log(adminId, 'answer.remove', 'answer', a.id, { ...reason, userId: a.userId, groupId: q.groupId, questionId: q.id }, tx);
+        outcome.answerRemoved = true;
+        // Same signal as a new vote: clients refetch the question.
+        effects.push(() =>
+          this.realtime.toGroup(q.groupId, 'answer:new', {
+            groupId: q.groupId,
+            questionId: q.id,
+            answersCount: q.answersCount,
+            memberCount: q.group.memberCount,
+          }),
+        );
+        return;
+      }
     }
   }
 
-  /** USER → that user; MESSAGE → its author; QUESTION → the member who wrote it (own questions only); PHOTO → its uploader. */
+  /**
+   * USER → that user; MESSAGE → its author; QUESTION → the member who wrote it (own questions only); PHOTO → its
+   * uploader; ANSWER → who wrote it.
+   */
   private async userToBan(tx: Prisma.TransactionClient, report: Report): Promise<string> {
     if (!isUuid(report.targetId)) throw notFound('Report target not found');
     switch (report.targetType) {
@@ -264,6 +308,11 @@ export class AdminModerationService {
         if (!p) throw conflict('INVALID_STATE', 'The photo no longer exists');
         return p.userId;
       }
+      case 'ANSWER': {
+        const a = await tx.answer.findUnique({ where: { id: report.targetId }, select: { userId: true } });
+        if (!a) throw conflict('INVALID_STATE', 'The answer no longer exists');
+        return a.userId;
+      }
     }
   }
 
@@ -278,9 +327,10 @@ export class AdminModerationService {
     const messageIds = ids('MESSAGE');
     const questionIds = ids('QUESTION');
     const photoIds = ids('PHOTO');
+    const answerIds = ids('ANSWER');
     const groupSel = { select: { id: true, name: true, locale: true, deletedAt: true } } as const;
 
-    const [users, groups, messages, questions, photos, openCounts] = await Promise.all([
+    const [users, groups, messages, questions, photos, answers, openCounts] = await Promise.all([
       userIds.length
         ? this.prisma.user.findMany({
             where: { id: { in: userIds } },
@@ -314,6 +364,15 @@ export class AdminModerationService {
             include: {
               user: { select: { id: true, displayName: true } },
               challenge: { select: { id: true, forDate: true, prompt: true, status: true, group: groupSel } },
+            },
+          })
+        : [],
+      answerIds.length
+        ? this.prisma.answer.findMany({
+            where: { id: { in: answerIds } },
+            include: {
+              user: { select: { id: true, displayName: true } },
+              groupQuestion: { select: { id: true, renderedText: true, isAnonymous: true, group: groupSel } },
             },
           })
         : [],
@@ -373,13 +432,40 @@ export class AdminModerationService {
         },
       });
     }
-    const nicknames = photos.length
+    const nicknameOf = [
+      ...photos.map((p) => ({ groupId: p.challenge.group.id, userId: p.userId })),
+      ...answers.map((a) => ({ groupId: a.groupQuestion.group.id, userId: a.userId })),
+    ];
+    const nicknames = nicknameOf.length
       ? await this.prisma.groupMember.findMany({
-          where: { OR: photos.map((p) => ({ groupId: p.challenge.group.id, userId: p.userId })) },
+          where: { OR: nicknameOf },
           select: { groupId: true, userId: true, nickname: true },
         })
       : [];
     const nickname = new Map(nicknames.map((n) => [`${n.groupId}:${n.userId}`, n.nickname]));
+    for (const a of answers) {
+      const written = parseWritten(a.choice);
+      if (!written) continue;
+      const g = a.groupQuestion.group;
+      const text = written.removed ? null : written.text;
+      targets.set(`ANSWER:${a.id}`, {
+        ...EMPTY_TARGET,
+        exists: true,
+        label: text,
+        group: toGroup(g),
+        answer: {
+          id: a.id,
+          text,
+          removed: written.removed,
+          author: { id: a.user.id, displayName: a.user.displayName },
+          authorNickname: nickname.get(`${g.id}:${a.userId}`) ?? null,
+          questionId: a.groupQuestion.id,
+          questionText: pickText(a.groupQuestion.renderedText, g.locale),
+          isAnonymous: a.groupQuestion.isAnonymous,
+          createdAt: iso(a.createdAt),
+        },
+      });
+    }
     for (const p of photos) {
       const prompt = pickText(p.challenge.prompt, p.challenge.group.locale);
       targets.set(`PHOTO:${p.id}`, {

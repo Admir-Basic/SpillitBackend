@@ -133,7 +133,7 @@ describe('Admin stats (e2e)', () => {
 
   it('economy stats: every coin reason, balances, top earners, rewarded ads per day', async () => {
     const res = await as('OWNER', '/v1/admin/stats/economy').expect(200);
-    expect(res.body.byReason).toHaveLength(14);
+    expect(res.body.byReason).toHaveLength(15);
     expect(res.body.totals.net).toBe(res.body.totals.issued - res.body.totals.spent);
     expect(res.body.rewardedAds).toHaveLength(30);
     expect(res.body.topEarners.length).toBeLessThanOrEqual(20);

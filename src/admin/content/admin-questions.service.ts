@@ -8,10 +8,12 @@ import { RenderError, renderQuestion, type RenderMember, type TemplateOption } f
 import {
   cleanI18n,
   defaultWeight,
+  NO_OPTIONS,
   QuestionImportRow,
   questionIssues,
   storedMinMembers,
   storedOptions,
+  WRITE_IN_QUICK_PACK,
   type AdminI18nText,
   type AdminQuestionOption,
   type AdminQuestionType,
@@ -133,8 +135,9 @@ export class AdminQuestionsService {
   }
 
   async create(adminId: string, packId: string, input: CreateQuestionRequest): Promise<AdminQuestion> {
-    await this.requirePack(packId);
+    const pack = await this.requirePack(packId);
     const issues = questionIssues(input);
+    if (pack.mode === 'QUICK' && input.type === 'WRITE') issues.push(WRITE_IN_QUICK_PACK);
     if (issues.length) throw invalid(issues);
     await this.assertUniqueText(packId, input.text);
     const t = await this.prisma.$transaction(async (tx) => {
@@ -150,7 +153,7 @@ export class AdminQuestionsService {
     if (!before) throw notFound('Question not found');
     const type = input.type ?? (before.type as AdminQuestionType);
     // Switching to a member-picking type drops the old options unless new ones are sent.
-    const typeTakesOptions = !['PICK_ONE', 'PICK_MANY', 'ROLE', 'DUEL_1V1', 'TEAM_2V2'].includes(type);
+    const typeTakesOptions = !NO_OPTIONS.includes(type);
     const options =
       input.options !== undefined ? input.options : typeTakesOptions ? (before.options as AdminQuestionOption[] | null) : null;
     const merged = {
@@ -160,6 +163,7 @@ export class AdminQuestionsService {
       minMembers: input.minMembers ?? before.minMembers,
     };
     const issues = questionIssues(merged);
+    if (type === 'WRITE' && (await this.requirePack(before.packId)).mode === 'QUICK') issues.push(WRITE_IN_QUICK_PACK);
     if (issues.length) throw invalid(issues);
     if (input.text) await this.assertUniqueText(before.packId, input.text, id);
 
@@ -208,7 +212,10 @@ export class AdminQuestionsService {
     let data: Prisma.QuestionTemplateUncheckedUpdateManyInput;
     if (input.action === 'move') {
       if (!input.packId) throw badRequest('INVALID_CHOICE', 'move needs packId');
-      await this.requirePack(input.packId);
+      const target = await this.requirePack(input.packId);
+      if (target.mode === 'QUICK' && (await this.prisma.questionTemplate.count({ where: { id: { in: ids }, type: 'WRITE' } })) > 0) {
+        throw invalid([WRITE_IN_QUICK_PACK]);
+      }
       data = { packId: input.packId };
     } else {
       data = { isActive: input.action === 'activate' };
@@ -253,7 +260,7 @@ export class AdminQuestionsService {
    * (skipping English texts already in the pack) — but only when no row has errors (400 IMPORT_INVALID otherwise).
    */
   async import(adminId: string, packId: string, input: ImportQuestionsRequest): Promise<AdminImportResult> {
-    await this.requirePack(packId);
+    const pack = await this.requirePack(packId);
     let rows: RawRow[];
     try {
       rows = input.format === 'csv' ? csvRows(input.content) : jsonRows(input.content);
@@ -277,6 +284,10 @@ export class AdminQuestionsService {
       const parsed = QuestionImportRow.safeParse(r.raw);
       if (!parsed.success) {
         for (const issue of parsed.error.issues) errors.push({ row: r.row, path: issue.path.join('.'), message: issue.message });
+        continue;
+      }
+      if (pack.mode === 'QUICK' && parsed.data.type === 'WRITE') {
+        errors.push({ row: r.row, ...WRITE_IN_QUICK_PACK });
         continue;
       }
       const key = textKey(parsed.data.text);
@@ -351,7 +362,7 @@ export class AdminQuestionsService {
   }
 
   private async requirePack(id: string) {
-    const pack = await this.prisma.pack.findUnique({ where: { id }, select: { id: true, slug: true } });
+    const pack = await this.prisma.pack.findUnique({ where: { id }, select: { id: true, slug: true, mode: true } });
     if (!pack) throw notFound('Pack not found');
     return pack;
   }

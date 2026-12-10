@@ -88,7 +88,11 @@ const ALLOWED_PLACEHOLDERS: Partial<Record<AdminQuestionType, string[]>> = {
   PREDICT: ['X'],
   TEAM_2V2: ['A', 'B', 'C', 'D'],
 };
-const NO_OPTIONS: AdminQuestionType[] = ['PICK_ONE', 'PICK_MANY', 'ROLE', 'DUEL_1V1', 'TEAM_2V2'];
+/** Types whose template stores no options (members are the answers, or — WRITE — everyone types an answer). */
+export const NO_OPTIONS: AdminQuestionType[] = ['PICK_ONE', 'PICK_MANY', 'ROLE', 'DUEL_1V1', 'TEAM_2V2', 'WRITE'];
+
+/** WRITE ("Napiši odgovor", PLAN §3.14) is never played in a quick game, so a QUICK pack cannot hold it. */
+export const WRITE_IN_QUICK_PACK: QuestionIssue = { path: 'type', message: 'WRITE questions cannot be in a quick game (QUICK) pack' };
 
 export const DEFAULT_YES_NO_OPTIONS: TemplateOption[] = [
   { key: 'yes', emoji: '👍', label: { en: 'Yes', bs: 'Da' } },
@@ -122,6 +126,9 @@ export function questionIssues(q: {
       break;
     case 'TEAMS':
       need(n === 2, 'TEAMS needs exactly 2 team options');
+      break;
+    case 'WRITE':
+      need(n === 0, 'WRITE takes no options (everyone writes an answer)');
       break;
     default:
       need(n === 0, `${q.type} takes no options (members are the answers)`);

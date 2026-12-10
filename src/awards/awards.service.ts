@@ -16,6 +16,7 @@ import {
   type StoredAward,
   type WeeklyAwardsData,
 } from './awards.stats.js';
+import { computeRivalries, RIVALRY_KEYS, type StoredPairAward } from './rivalry.stats.js';
 import type { WeeklyAwards, WeeklyAwardsBrief, WeeklyAwardsList } from './awards.schemas.js';
 
 const isUniqueViolation = (e: unknown) => e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002';
@@ -79,6 +80,7 @@ export class AwardsService {
       select: {
         id: true,
         type: true,
+        status: true,
         isAnonymous: true,
         options: true,
         revealedAt: true,
@@ -97,27 +99,33 @@ export class AwardsService {
       this.photoWinner(group, weekStart, opts.awardsHour, opts.now ?? new Date()),
     ]);
 
-    return computeWeeklyAwards(
+    const inputs = questions.map((q) => ({
+      id: q.id,
+      type: q.type,
+      status: q.status,
+      isAnonymous: q.isAnonymous,
+      options: (Array.isArray(q.options) ? q.options : []) as unknown as StoredOption[],
+      startedAt: q.revealedAt ?? q.openedAt,
+      answers: q.answers.map((a) => ({
+        userId: a.userId,
+        choice: Array.isArray(a.choice) ? (a.choice as string[]) : [],
+        createdAt: a.createdAt,
+        predictionCorrect: a.predictionCorrect,
+      })),
+    }));
+    const data = computeWeeklyAwards(
       {
-        questions: questions.map((q) => ({
-          id: q.id,
-          type: q.type,
-          isAnonymous: q.isAnonymous,
-          options: (Array.isArray(q.options) ? q.options : []) as unknown as StoredOption[],
-          startedAt: q.revealedAt ?? q.openedAt,
-          answers: q.answers.map((a) => ({
-            userId: a.userId,
-            choice: Array.isArray(a.choice) ? (a.choice as string[]) : [],
-            createdAt: a.createdAt,
-            predictionCorrect: a.predictionCorrect,
-          })),
-        })),
+        questions: inputs,
         messages: messages.map((m) => ({ userId: m.userId, isAnonymousQuestion: m.groupQuestion.isAnonymous })),
         members,
         photo,
       },
       { minQuestions: opts.minQuestions },
     );
+    // Rivals and duos (PLAN §3.19): CLOSED, non-anonymous questions only — computeRivalries filters both itself.
+    const { features } = await this.config.getPublicConfig();
+    if (data && features.rivalries !== false) data.pairs = computeRivalries(inputs);
+    return data;
   }
 
   /**
@@ -278,8 +286,13 @@ export class AwardsService {
 
   /** Names/avatars at read time: only current members keep theirs (left / deleted → nickname null = "former member"). */
   private async resolve(groupId: string, rows: WeeklyAward[]): Promise<WeeklyAwards[]> {
-    const stored = rows.map((row) => ({ row, data: parseData(row.data) }));
-    const ids = new Set(stored.flatMap((s) => s.data.awards.map((a) => a.userId)));
+    const { features } = await this.config.getPublicConfig();
+    const showPairs = features.rivalries !== false;
+    const stored = rows.map((row) => {
+      const data = parseData(row.data);
+      return { row, data, pairs: showPairs ? (data.pairs ?? []) : [] };
+    });
+    const ids = new Set(stored.flatMap((s) => [...s.data.awards.map((a) => a.userId), ...s.pairs.flatMap((p) => [p.a, p.b])]));
     const people = new Map<string, { nickname: string; avatarUrl: string | null }>();
     if (ids.size > 0) {
       const members = await this.prisma.groupMember.findMany({
@@ -293,11 +306,19 @@ export class AwardsService {
       nickname: people.get(userId)?.nickname ?? null,
       avatarUrl: people.get(userId)?.avatarUrl ?? null,
     });
-    return stored.map(({ row, data }) => ({
+    return stored.map(({ row, data, pairs }) => ({
       ...toAwardsBrief(row),
       groupId: row.groupId,
       totals: data.totals,
       awards: data.awards.map((a) => ({ key: a.key, member: member(a.userId), value: a.value })),
+      pairs: pairs.map((p) => ({
+        key: p.key,
+        a: member(p.a),
+        b: member(p.b),
+        shared: p.shared,
+        matches: p.matches,
+        percent: p.percent,
+      })),
     }));
   }
 }
@@ -309,6 +330,18 @@ export function parseData(raw: unknown): WeeklyAwardsData {
     (a): a is StoredAward =>
       !!a && typeof a.userId === 'string' && typeof a.value === 'number' && (AWARD_KEYS as readonly string[]).includes(a.key),
   );
+  const isCount = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+  const pairs = (Array.isArray(d.pairs) ? d.pairs : []).filter(
+    (p): p is StoredPairAward =>
+      !!p &&
+      (RIVALRY_KEYS as readonly string[]).includes(p.key) &&
+      typeof p.a === 'string' &&
+      typeof p.b === 'string' &&
+      p.a !== p.b &&
+      isCount(p.shared) &&
+      isCount(p.matches) &&
+      isCount(p.percent),
+  );
   return {
     version: d.version ?? 1,
     totals: {
@@ -317,6 +350,7 @@ export function parseData(raw: unknown): WeeklyAwardsData {
       participationPct: d.totals?.participationPct ?? 0,
     },
     awards,
+    pairs,
   };
 }
 

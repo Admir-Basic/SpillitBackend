@@ -337,7 +337,13 @@ export class AdminStatsService {
 
   async economy(q: EconomyStatsQuery): Promise<AdminEconomyStats> {
     const p = resolvePeriod(q);
-    const [reasons, balances, top, ads] = await Promise.all([
+    const [aiRows, reasons, balances, top, ads] = await Promise.all([
+      this.prisma.aiGeneration.groupBy({
+        by: ['status'],
+        where: { createdAt: { gte: p.start, lt: p.end } },
+        _count: { _all: true },
+        _sum: { inputTokens: true, outputTokens: true },
+      }),
       this.prisma.$queryRaw<{ reason: string; issued: number; spent: number; n: number }[]>`
         SELECT "reason"::text AS "reason",
           COALESCE(sum("amount") FILTER (WHERE "amount" > 0), 0)::float8 AS "issued",
@@ -375,6 +381,7 @@ export class AdminStatsService {
       const r = byReason.get(reason);
       return { reason, issued: Math.round(r?.issued ?? 0), spent: Math.round(r?.spent ?? 0), transactions: r?.n ?? 0 };
     });
+    const aiCount = (status: string) => aiRows.find((r) => r.status === status)?._count._all ?? 0;
     const issued = rows.reduce((s, r) => s + r.issued, 0);
     const spent = rows.reduce((s, r) => s + r.spent, 0);
     const b = balances[0]!;
@@ -392,6 +399,14 @@ export class AdminStatsService {
         isPremium: u.isPremium,
       })),
       rewardedAds: ads.map((a) => ({ date: a.date, views: a.views, coins: Math.round(a.coins) })),
+      ai: {
+        generations: aiRows.reduce((s, r) => s + r._count._all, 0),
+        ok: aiCount('OK'),
+        failed: aiCount('FAILED'),
+        rejected: aiCount('REJECTED'),
+        inputTokens: aiRows.reduce((s, r) => s + (r._sum.inputTokens ?? 0), 0),
+        outputTokens: aiRows.reduce((s, r) => s + (r._sum.outputTokens ?? 0), 0),
+      },
     };
   }
 }

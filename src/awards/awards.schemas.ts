@@ -3,6 +3,7 @@ import { MemberLite } from '../questions/questions.schemas.js';
 import { RecapMember } from '../recaps/recaps.schemas.js';
 import { AWARD_KEYS } from './awards.stats.js';
 import { TITLE_KEYS } from './member-card.stats.js';
+import { RIVALRY_KEYS } from './rivalry.stats.js';
 
 /**
  * Weekly awards (PLAN §3.10) and the member card (PLAN §3.11). Dates are group-local calendar dates "YYYY-MM-DD";
@@ -37,6 +38,29 @@ export const WeeklyAwardEntry = z
   .meta({ id: 'WeeklyAwardEntry' });
 export type WeeklyAwardEntry = z.infer<typeof WeeklyAwardEntry>;
 
+export const WeeklyPairAwardKey = z.enum(RIVALRY_KEYS).meta({ id: 'WeeklyPairAwardKey' });
+
+/**
+ * Rivals and duos (PLAN §3.19) — awards that go to two members. Only CLOSED, non-anonymous questions of the week count.
+ * `duo` (agree most often) / `rivals` (agree least often): `a` and `b` in no particular order, `shared` = questions both
+ * answered, `matches` = questions they chose the same on.
+ * `fan`: `a` is the fan and `b` the member they vote for; `shared` = questions `a` answered where `b` could be picked,
+ * `matches` = votes of `a` for `b`.
+ */
+export const WeeklyPairAward = z
+  .object({
+    key: WeeklyPairAwardKey,
+    /** Resolved when read; `nickname: null` = former member. */
+    a: RecapMember,
+    b: RecapMember,
+    shared: z.number().int(),
+    matches: z.number().int(),
+    /** round(100 × matches / shared), 0–100. */
+    percent: z.number().int(),
+  })
+  .meta({ id: 'WeeklyPairAward' });
+export type WeeklyPairAward = z.infer<typeof WeeklyPairAward>;
+
 export const WeeklyAwards = z
   .object({
     id: z.uuid(),
@@ -54,6 +78,8 @@ export const WeeklyAwards = z
     }),
     /** Any award can be missing. Anonymous questions never count per person. */
     awards: z.array(WeeklyAwardEntry),
+    /** At most one of each key, order duo → fan → rivals; empty for older weeks or with `features.rivalries` off. */
+    pairs: z.array(WeeklyPairAward).optional(),
   })
   .meta({ id: 'WeeklyAwards' });
 export type WeeklyAwards = z.infer<typeof WeeklyAwards>;
@@ -77,6 +103,18 @@ export const MemberCardTopWin = z
   })
   .meta({ id: 'MemberCardTopWin' });
 
+export const MemberCardAgreement = z
+  .object({
+    member: MemberLite,
+    /** Closed, non-anonymous questions both answered (at least 3). */
+    shared: z.number().int(),
+    /** Shared questions where both chose the same. */
+    matches: z.number().int(),
+    /** round(100 × matches / shared), 0–100. */
+    percent: z.number().int(),
+  })
+  .meta({ id: 'MemberCardAgreement' });
+
 export const MemberCard = z
   .object({
     member: MemberLite.extend({ role: z.enum(['ADMIN', 'MEMBER']), joinedAt: z.iso.datetime() }),
@@ -98,6 +136,11 @@ export const MemberCard = z
     topWins: z.array(MemberCardTopWin),
     /** Titles this member currently holds (one holder per title in the group); texts live in the app. */
     titles: z.array(MemberTitleKey),
+    /**
+     * "Agrees most with" (PLAN §3.19): up to 3 current members, highest agreement first. ONLY on the requester's own
+     * card — null on anyone else's card and with `features.rivalries` off. Anonymous questions never count.
+     */
+    agreesWith: z.array(MemberCardAgreement).nullable().optional(),
   })
   .meta({ id: 'MemberCard' });
 export type MemberCard = z.infer<typeof MemberCard>;

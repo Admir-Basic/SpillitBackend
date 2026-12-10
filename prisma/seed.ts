@@ -39,6 +39,8 @@ const questionSchema = z.object({
     'PREDICT',
     'TEAMS',
     'ROLE',
+    /** "Napiši odgovor" (PLAN §3.14): no options, everyone writes a short answer. Not allowed in QUICK packs. */
+    'WRITE',
   ]),
   text: i18n,
   options: z.array(optionSchema).optional(),
@@ -115,6 +117,11 @@ async function main() {
     const pack = packSchema.parse(
       JSON.parse(readFileSync(join(contentDir, 'packs', file), 'utf8')),
     );
+    const withOptions = pack.questions.find((q) => q.type === 'WRITE' && q.options?.length);
+    if (withOptions) throw new Error(`${file}: WRITE question "${withOptions.text.en}" must not have options`);
+    if (pack.mode === 'QUICK' && pack.questions.some((q) => q.type === 'WRITE')) {
+      throw new Error(`${file}: WRITE questions are not allowed in a QUICK pack`);
+    }
     const sectionId = pack.section ? sectionIds.get(pack.section) : undefined;
     if (pack.section && !sectionId) throw new Error(`${file}: unknown section "${pack.section}"`);
 

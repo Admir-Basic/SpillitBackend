@@ -2,6 +2,7 @@ import type { QuestionType } from '../generated/prisma/enums.js';
 import { addDays } from '../common/time.js';
 import type { StoredOption } from '../questions/render.js';
 import { tally } from '../questions/results.js';
+import type { StoredPairAward } from './rivalry.stats.js';
 
 /**
  * Weekly awards (PLAN §3.10). Pure aggregation over one week (Monday..Sunday, group-local) — unit-tested in
@@ -58,6 +59,8 @@ export interface WeeklyAwardsData {
     participationPct: number;
   };
   awards: StoredAward[];
+  /** Rivals and duos (PLAN §3.19): `duo`, `fan`, `rivals`. Missing in awards stored before the feature (or with it off). */
+  pairs?: StoredPairAward[];
 }
 
 const bump = (m: Map<string, number>, key: string, by = 1) => m.set(key, (m.get(key) ?? 0) + by);
@@ -105,7 +108,8 @@ export function questionOutcome(q: {
     percentByKey: new Map(),
     votesByKey: new Map(),
   };
-  if (q.isAnonymous || q.type === 'TEAMS') return out;
+  // WRITE (PLAN §3.14) has no options, so nobody is picked and nothing wins.
+  if (q.isAnonymous || q.type === 'TEAMS' || q.type === 'WRITE') return out;
 
   const t = tally(q.options, q.answers, { isAnonymous: false, anonymousMinVotes: 0 });
   const memberByKey = new Map(q.options.flatMap((o) => (o.kind === 'member' ? [[o.key, o.userId] as const] : [])));

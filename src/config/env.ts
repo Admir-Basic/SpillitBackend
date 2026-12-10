@@ -54,6 +54,10 @@ const envSchema = z.object({
     .default('false')
     .transform((v) => v === 'true'),
 
+  /** "Pitanja o vašoj ekipi" (PLAN §3.15): Anthropic API key. Unset = feature off (`features.aiQuestions = false`). */
+  ANTHROPIC_API_KEY: z.string().optional(),
+  AI_MODEL: z.string().min(1).default('claude-opus-5-5'),
+
   EXPO_ACCESS_TOKEN: z.string().optional(),
   SENTRY_DSN: z.string().optional(),
 });

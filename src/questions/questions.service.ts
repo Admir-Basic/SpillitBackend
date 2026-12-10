@@ -16,6 +16,8 @@ import { DAILY_SLOT, DispatchService } from './dispatch.service.js';
 import { activePlayersCount, emitQuickUpdated, isActivePlayer, lockQuickGame, pendingPlayersCount } from '../quick/quick.state.js';
 import { MULTI_SELECT_TYPES, TEAMS_SEPARATOR, renderQuestion, teamsParts, type StoredOption, type TemplateOption } from './render.js';
 import { tally, tallyTeams } from './results.js';
+import { env } from '../config/env.js';
+import { buildWrittenAnswers, cleanWrittenText, maskAnswerId, parseWritten } from './written.js';
 import type {
   AnswerRequest,
   CustomQuestionRequest,
@@ -52,13 +54,16 @@ interface ViewContext {
 }
 
 const kindOf = (q: Pick<GroupQuestion, 'source'>) =>
-  q.source === 'PACK' ? 'PACK' : q.source === 'CUSTOM' ? 'CUSTOM' : q.source === 'QUICK' ? 'QUICK' : 'DAILY';
+  q.source === 'PACK' ? 'PACK' : q.source === 'CUSTOM' || q.source === 'AI' ? 'CUSTOM' : q.source === 'QUICK' ? 'QUICK' : 'DAILY';
 /** Quick game questions (PLAN §3.7) never show up in slots, history, reminders or the recap. */
 const NOT_QUICK = { not: 'QUICK' } as const;
 const isDailySlot = (q: Pick<GroupQuestion, 'slotKey'>) => q.slotKey === DAILY_SLOT;
 const nudgeKey = (questionId: string, userId: string) => `nudge:${questionId}:${userId}`;
 /** "Pogodi ishod" (PLAN §3.9): every question except quick game ones and TEAMS takes a prediction with the vote. */
-const supportsPrediction = (q: Pick<GroupQuestion, 'source' | 'type'>) => q.source !== 'QUICK' && q.type !== 'TEAMS';
+const supportsPrediction = (q: Pick<GroupQuestion, 'source' | 'type'>) =>
+  q.source !== 'QUICK' && q.type !== 'TEAMS' && q.type !== 'WRITE';
+/** Likes of written answers per member per minute (same budget as chat reactions). */
+const LIKES_PER_MINUTE = 60;
 
 /** TEAMS answer "<userId>=<teamKey>" list → Map. */
 function parseAssignment(choice: string[]): Map<string, string> {
@@ -169,8 +174,8 @@ export class QuestionsService {
       });
     }
 
-    // Custom questions asked by members (Faza 3).
-    for (const q of current.filter((c) => c.source === 'CUSTOM')) {
+    // Custom questions asked by members (Faza 3) and AI-written ones (PLAN §3.15).
+    for (const q of current.filter((c) => c.source === 'CUSTOM' || c.source === 'AI')) {
       slots.push({ slotKey: q.slotKey, kind: 'CUSTOM', state: stateOf(q), question: summary(q), pack: null, nextAt: null, membersNeeded: null });
     }
 
@@ -254,9 +259,20 @@ export class QuestionsService {
     if (q.status === 'WAITING') throw badRequest('QUESTION_NOT_OPEN', 'Reveal the question first');
     if (q.status === 'CLOSED') throw conflict('QUESTION_CLOSED', 'Voting is closed');
 
-    const choice = this.validateChoice(q, userId, [...new Set(input.choice)]);
     const quickGameId = q.source === 'QUICK' ? q.quickGameId : null;
     const { limits, features } = await this.config.getPublicConfig();
+    let choice: string[] | { text: string };
+    if (q.type === 'WRITE') {
+      // "Napiši odgovor" (PLAN §3.14): free text instead of option keys, no prediction, never in a quick game.
+      if (quickGameId) throw badRequest('INVALID_CHOICE', 'Written answers are not available in a quick game');
+      if (input.prediction) throw badRequest('INVALID_CHOICE', 'A written-answer question takes no prediction');
+      const text = cleanWrittenText(input.text, limits.writeAnswerMaxLength);
+      if (!text) throw badRequest('INVALID_CHOICE', `Write an answer of 1–${limits.writeAnswerMaxLength} characters`);
+      await this.assertCleanText([text]);
+      choice = { text };
+    } else {
+      choice = this.validateChoice(q, userId, [...new Set(input.choice)]);
+    }
     const quickCap = quickGameId ? limits.quickCoinAnswersPerDay : undefined;
     // Prediction (PLAN §3.9): silently ignored where it does not apply (feature off, quick game, TEAMS).
     let prediction: string | null = null;
@@ -588,6 +604,61 @@ export class QuestionsService {
     };
   }
 
+  // ───────────── Written answers: "best answer" vote (PLAN §3.14) ─────────────
+
+  /**
+   * One like per member per WRITE question, stored in the liker's own answer row (`choice.likedAnswerId`), so only
+   * members who answered can like. `answerId` = public id of someone else's answer; null = take my like back.
+   * Only while the question is OPEN.
+   */
+  async likeWrittenAnswer(groupId: string, questionId: string, userId: string, answerId: string | null): Promise<Question> {
+    const { group } = await this.access.requireMember(groupId, userId);
+    const q = await this.load(groupId, questionId);
+    if (q.type !== 'WRITE') throw notFound('Answer not found');
+    if (q.status === 'WAITING') throw badRequest('QUESTION_NOT_OPEN', 'Reveal the question first');
+    if (q.status === 'CLOSED') throw conflict('QUESTION_CLOSED', 'Voting is closed');
+    await this.rateLimit.hit(`write-like:${userId}`, LIKES_PER_MINUTE, 60);
+
+    const mine = await this.prisma.answer.findUnique({
+      where: { groupQuestionId_userId: { groupQuestionId: q.id, userId } },
+      select: { id: true },
+    });
+    if (!mine) throw badRequest('CHAT_LOCKED', 'Send your own answer first');
+
+    let changed: number;
+    if (answerId === null) {
+      changed = await this.prisma.$executeRaw`
+        UPDATE "Answer" a SET choice = a.choice - 'likedAnswerId'
+        FROM "GroupQuestion" q
+        WHERE a.id = ${mine.id}::uuid AND q.id = a."groupQuestionId" AND q.status = 'OPEN'`;
+    } else {
+      const targetId = maskAnswerId(answerId, env().JWT_ACCESS_SECRET);
+      const target = await this.prisma.answer.findFirst({
+        where: { id: targetId, groupQuestionId: q.id },
+        select: { id: true, userId: true, choice: true },
+      });
+      const written = parseWritten(target?.choice);
+      if (!target || !written || written.removed) throw notFound('Answer not found');
+      if (target.userId === userId) throw badRequest('INVALID_CHOICE', 'You cannot pick your own answer');
+      // One atomic statement: the like never overwrites a concurrent moderation of my own text, and it cannot land
+      // after the question closed.
+      changed = await this.prisma.$executeRaw`
+        UPDATE "Answer" a SET choice = jsonb_set(a.choice, '{likedAnswerId}', to_jsonb(${target.id}::text))
+        FROM "GroupQuestion" q
+        WHERE a.id = ${mine.id}::uuid AND q.id = a."groupQuestionId" AND q.status = 'OPEN'`;
+    }
+    if (changed === 0) throw conflict('QUESTION_CLOSED', 'Voting is closed');
+
+    // Same signal as a new vote: clients refetch the question (never who liked what).
+    this.realtime.toGroup(groupId, 'answer:new', {
+      groupId,
+      questionId: q.id,
+      answersCount: q.answersCount,
+      memberCount: group.memberCount,
+    });
+    return this.view(await this.load(groupId, questionId), userId, group.locale);
+  }
+
   /** Chat, rating: available once I voted or when the question is closed. */
   async requireChatAccess(q: Pick<GroupQuestion, 'id' | 'status'>, userId: string): Promise<void> {
     if (q.status === 'CLOSED') return;
@@ -617,6 +688,7 @@ export class QuestionsService {
 
     const multi = MULTI_SELECT_TYPES.includes(q.type);
     if (!multi && choice.length !== 1) throw badRequest('INVALID_CHOICE', 'Pick exactly one option');
+    if (choice.length === 0) throw badRequest('INVALID_CHOICE', 'Pick at least one option');
     const keys = new Set(options.map((o) => o.key));
     if (choice.some((c) => !keys.has(c))) throw badRequest('INVALID_CHOICE', 'Unknown option');
     if (q.template && !q.template.allowSelf && choice.includes(userId)) {
@@ -685,7 +757,8 @@ export class QuestionsService {
     ]);
     return {
       userId,
-      locales: [normalizeLocale(user?.locale), groupLocale],
+      // No such user (spectator of a quick game's TV screen, PLAN §3.17): the group's language.
+      locales: user ? [normalizeLocale(user.locale), groupLocale] : [groupLocale],
       people: new Map(members.map((m) => [m.userId, { userId: m.userId, nickname: m.nickname, avatarUrl: m.user.avatarUrl }])),
       activeUserIds: members.filter((m) => !m.leftAt).map((m) => m.userId),
     };
@@ -717,6 +790,7 @@ export class QuestionsService {
       revealedBy: q.revealedById ? this.person(ctx, q.revealedById) : null,
       messagesCount: q.messagesCount,
       author: q.customById ? this.person(ctx, q.customById) : null,
+      ai: q.source === 'AI',
     };
   }
 
@@ -753,10 +827,19 @@ export class QuestionsService {
 
     const [answers, rating] = await Promise.all([
       waiting
-        ? Promise.resolve([] as { userId: string; choice: unknown; prediction: string | null; predictionCorrect: boolean | null }[])
+        ? Promise.resolve(
+            [] as {
+              id: string;
+              userId: string;
+              choice: unknown;
+              prediction: string | null;
+              predictionCorrect: boolean | null;
+              createdAt: Date;
+            }[],
+          )
         : this.prisma.answer.findMany({
             where: { groupQuestionId: q.id },
-            select: { userId: true, choice: true, prediction: true, predictionCorrect: true },
+            select: { id: true, userId: true, choice: true, prediction: true, predictionCorrect: true, createdAt: true },
           }),
       this.prisma.questionRating.findUnique({
         where: { groupQuestionId_userId: { groupQuestionId: q.id, userId } },
@@ -764,7 +847,9 @@ export class QuestionsService {
       }),
     ]);
     const mine = answers.find((a) => a.userId === userId);
-    const myAnswer = mine ? (mine.choice as string[]) : null;
+    const isWrite = q.type === 'WRITE';
+    // WRITE (PLAN §3.14): `choice` is `{ text }`, not option keys — the text is returned in `writtenAnswers`.
+    const myAnswer = mine ? (Array.isArray(mine.choice) ? (mine.choice as string[]) : []) : null;
     const answered = new Set(answers.map((a) => a.userId));
     // Quick game: the players (members still in the group + guests not removed, PLAN §3.12) are who is expected to
     // vote, not the whole group. Guests are shown under their guest nickname.
@@ -795,9 +880,34 @@ export class QuestionsService {
     const notAnswered = eligibleIds.filter((id) => !answered.has(id)).map((id) => this.person(ctx, id));
 
     let results: Question['results'] = null;
+    let writtenAnswers: Question['writtenAnswers'] = null;
     if (myAnswer || q.status === 'CLOSED') {
       const voters = (ids: string[]) => ids.map((id) => this.person(ctx, id));
-      if (isTeams) {
+      if (isWrite) {
+        // Same rule as an anonymous aggregate: with too few answers it is obvious who wrote what.
+        const hidden = q.isAnonymous && answers.length < limits.anonymousResultsMinVotes;
+        results = {
+          totalVotes: answers.length,
+          hidden,
+          minVotesToShow: q.isAnonymous ? limits.anonymousResultsMinVotes : 0,
+          options: [],
+          winnerKeys: [],
+          notAnswered,
+          teamSplit: [],
+        };
+        const secret = env().JWT_ACCESS_SECRET;
+        writtenAnswers = buildWrittenAnswers(answers, {
+          viewerId: userId,
+          isAnonymous: q.isAnonymous,
+          closed: q.status === 'CLOSED',
+          onlyMine: hidden,
+          publicId: (id) => maskAnswerId(id, secret),
+        }).map(({ authorId, createdAt, ...a }) => ({
+          ...a,
+          author: authorId ? this.person(ctx, authorId) : null,
+          createdAt: createdAt?.toISOString() ?? null,
+        }));
+      } else if (isTeams) {
         const t = tallyTeams(
           teams.map((o) => o.key),
           assignees.map((a) => a.userId),
@@ -815,7 +925,7 @@ export class QuestionsService {
       } else {
         const t = tally(
           stored,
-          answers.map((a) => ({ userId: a.userId, choice: a.choice as string[] })),
+          answers.map((a) => ({ userId: a.userId, choice: Array.isArray(a.choice) ? (a.choice as string[]) : [] })),
           { isAnonymous: q.isAnonymous, anonymousMinVotes: limits.anonymousResultsMinVotes },
         );
         results = {
@@ -877,6 +987,7 @@ export class QuestionsService {
       chatUnlocked,
       canNudge,
       author: q.customById ? this.person(ctx, q.customById) : null,
+      ai: q.source === 'AI',
       quickGameId: q.quickGameId,
       canPredict: features.predictions !== false && supportsPrediction(q),
       myPrediction: mine?.prediction ?? null,
@@ -884,6 +995,7 @@ export class QuestionsService {
       predictionSettled,
       predictionStats,
       hotSeat,
+      writtenAnswers,
     };
   }
 }

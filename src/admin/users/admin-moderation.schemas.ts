@@ -3,7 +3,7 @@ import { AdminUserRef, AdminUserStatus, PageQuery } from './admin-users.schemas.
 
 // ───────────── Moderation (PLAN §10.7) ─────────────
 
-const TargetType = z.enum(['USER', 'MESSAGE', 'QUESTION', 'GROUP', 'PHOTO']);
+const TargetType = z.enum(['USER', 'MESSAGE', 'QUESTION', 'GROUP', 'PHOTO', 'ANSWER']);
 const ReportStatus = z.enum(['OPEN', 'ACTIONED', 'DISMISSED']);
 
 export const AdminReportsQuery = z.object({
@@ -36,7 +36,7 @@ export const AdminReportTarget = z
       .object({
         id: z.uuid(),
         text: z.string(),
-        source: z.enum(['DAILY', 'PACK', 'CUSTOM', 'PINNED', 'QUICK']),
+        source: z.enum(['DAILY', 'PACK', 'CUSTOM', 'PINNED', 'QUICK', 'AI']),
         templateId: z.uuid().nullable(),
         templateActive: z.boolean().nullable(),
         packSlug: z.string().nullable(),
@@ -63,6 +63,25 @@ export const AdminReportTarget = z
         createdAt: z.iso.datetime(),
       })
       .nullable(),
+    /** Written answer of a WRITE question (PLAN §3.14); `group` is its group, `label` the answer text. */
+    answer: z
+      .object({
+        /** Answer id (= the report's targetId). */
+        id: z.uuid(),
+        /** null once the text was removed. */
+        text: z.string().nullable(),
+        removed: z.boolean(),
+        /** Shown to moderators also for anonymous questions (the app never shows it there). */
+        author: AdminUserRef,
+        /** The author's nickname in that group. */
+        authorNickname: z.string().nullable(),
+        questionId: z.uuid(),
+        questionText: z.string(),
+        isAnonymous: z.boolean(),
+        createdAt: z.iso.datetime(),
+      })
+      .nullable()
+      .optional(),
   })
   .meta({ id: 'AdminReportTarget' });
 export type AdminReportTarget = z.infer<typeof AdminReportTarget>;
@@ -94,7 +113,8 @@ export const AdminResolveReportRequest = z
     /**
      * DISMISS: nothing wrong. DELETE_CONTENT: MESSAGE → soft-delete, QUESTION → deactivate its template,
      * USER → delete the account, GROUP → delete the group, PHOTO → remove the photo (file deleted, its votes
-     * dropped). BAN_USER: ban the reported user / the message, custom question or photo author.
+     * dropped), ANSWER → blank the written answer (the vote itself stays, the app shows it as removed).
+     * BAN_USER: ban the reported user / the message, custom question, photo or written answer author.
      */
     action: z.enum(['DISMISS', 'DELETE_CONTENT', 'BAN_USER']),
     note: z.string().trim().max(500).optional(),

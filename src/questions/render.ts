@@ -51,7 +51,14 @@ export const PLAYABLE_TYPES = [
   'ROLE',
   'TEAM_2V2',
   'TEAMS',
+  'WRITE',
 ] as const satisfies readonly QuestionType[];
+
+/**
+ * WRITE ("Napiši odgovor", PLAN §3.14) has no options: everyone types a short answer. It is never played in a quick
+ * game (QUICK packs must not contain it; replays of daily packs skip it).
+ */
+export const QUICK_PLAYABLE_TYPES = PLAYABLE_TYPES.filter((t) => t !== 'WRITE');
 
 export const MULTI_SELECT_TYPES: readonly QuestionType[] = ['PICK_MANY'];
 
@@ -146,6 +153,9 @@ export function renderQuestion(
       if (members.length < 4) throw new RenderError('TEAMS needs 4 members');
       return { text: template.text, options: [...templateOptions(template.options), ...byName.map(memberOption)] };
     }
+
+    case 'WRITE':
+      return { text: template.text, options: [] };
 
     default:
       throw new RenderError(`Type ${template.type} is not playable yet`);

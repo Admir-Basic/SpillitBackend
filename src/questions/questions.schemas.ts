@@ -13,6 +13,7 @@ export const QuestionTypeSchema = z
     'TEAMS',
     'ROLE',
     'CUSTOM',
+    'WRITE',
   ])
   .meta({ id: 'QuestionType' });
 export const QuestionStatusSchema = z.enum(['WAITING', 'OPEN', 'CLOSED']).meta({ id: 'QuestionStatus' });
@@ -89,6 +90,31 @@ export const PredictionStats = z
   .meta({ id: 'PredictionStats' });
 export type PredictionStats = z.infer<typeof PredictionStats>;
 
+/** One written answer of a WRITE question (PLAN §3.14). */
+export const WrittenAnswer = z
+  .object({
+    /**
+     * Public id of the answer — use it for the like endpoints and for `POST /reports` (`targetType: ANSWER`).
+     * It is an opaque UUID (not the database id), so it carries no information about when the answer was written.
+     */
+    id: z.uuid(),
+    /** null once a moderator removed it (`removed: true`). */
+    text: z.string().nullable(),
+    /** Who wrote it. Always null on an anonymous question. */
+    author: MemberLite.nullable(),
+    /** "Best answer" votes. */
+    likes: z.number().int(),
+    likedByMe: z.boolean(),
+    isMine: z.boolean(),
+    /** Most likes (ties included, at least one like). Only set once the question is CLOSED. */
+    isBest: z.boolean(),
+    removed: z.boolean(),
+    /** null on an anonymous question (the list order is then random but stable). */
+    createdAt: z.iso.datetime().nullable(),
+  })
+  .meta({ id: 'WrittenAnswer' });
+export type WrittenAnswer = z.infer<typeof WrittenAnswer>;
+
 export const Question = z
   .object({
     id: z.uuid(),
@@ -111,7 +137,7 @@ export const Question = z
     answersCount: z.number().int(),
     /** Current member count of the group (quick game: players still in the group). */
     eligibleCount: z.number().int(),
-    /** My selected option keys, null if I haven't voted. */
+    /** My selected option keys, null if I haven't voted. WRITE: `[]` once I sent my answer (the text is in `writtenAnswers`). */
     myAnswer: z.array(z.string()).nullable(),
     /** Only when I voted or the question is CLOSED (PLAN §3.1, §5.3). */
     results: QuestionResults.nullable(),
@@ -126,6 +152,8 @@ export const Question = z
     canNudge: z.boolean(),
     /** Own question (PLAN §3.5): who asked it. */
     author: MemberLite.nullable().optional(),
+    /** Written by AI for this group (PLAN §3.15) — kind is CUSTOM, no author; the app shows an "AI" badge. */
+    ai: z.boolean().optional(),
     /** Only in the answer response: coins this vote earned (+1, +5 first of the day, streak bonus). */
     coinsEarned: z.number().int().optional(),
     /** Quick game this question belongs to (kind QUICK). */
@@ -145,6 +173,13 @@ export const Question = z
      * the question is CLOSED, the option key(s) they chose themselves (null before that or if they did not vote).
      */
     hotSeat: z.object({ member: MemberLite, answer: z.array(z.string()).nullable() }).nullable().optional(),
+    /**
+     * WRITE questions (PLAN §3.14) only — null for every other type and while I may not see the answers (I have not
+     * answered and the question is still open). Anonymous question: no authors; while `results.hidden` is true (too
+     * few answers) the list holds only my own answer. `options` is empty and `results.options` / `winnerKeys` stay
+     * empty for WRITE.
+     */
+    writtenAnswers: z.array(WrittenAnswer).nullable().optional(),
   })
   .meta({ id: 'Question' });
 export type Question = z.infer<typeof Question>;
@@ -162,6 +197,8 @@ export const QuestionSummary = z
     messagesCount: z.number().int(),
     /** Own question: who asked it. */
     author: MemberLite.nullable().optional(),
+    /** Written by AI for this group (PLAN §3.15). */
+    ai: z.boolean().optional(),
   })
   .meta({ id: 'QuestionSummary' });
 export type QuestionSummary = z.infer<typeof QuestionSummary>;
@@ -207,10 +244,16 @@ export type NudgeResult = z.infer<typeof NudgeResult>;
 
 export const AnswerRequest = z
   .object({
-    choice: z.array(z.string().min(1).max(64)).min(1).max(30),
+    /** Option keys. Leave out (or send `[]`) for a WRITE question. */
+    choice: z.array(z.string().min(1).max(64)).max(30).default([]),
+    /**
+     * WRITE questions (PLAN §3.14): the written answer — trimmed, 1..`limits.writeAnswerMaxLength` characters, checked
+     * against the banned words (400 `TEXT_NOT_ALLOWED`). It cannot be changed afterwards.
+     */
+    text: z.string().max(2000).optional(),
     /**
      * "Pogodi ishod" (PLAN §3.9): key of the option I think will win. Optional, sent with the vote, never changeable.
-     * Ignored when the question does not take predictions (`canPredict: false`).
+     * Ignored when the question does not take predictions (`canPredict: false`); rejected for a WRITE question.
      */
     prediction: z.string().min(1).max(64).nullable().optional(),
   })

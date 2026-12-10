@@ -16,6 +16,7 @@ export const CoinReasonSchema = z
     'ADMIN_ADJUSTMENT',
     'PREDICTION',
     'PHOTO_WIN',
+    'AI_QUESTIONS',
   ])
   .meta({ id: 'CoinReason' });
 

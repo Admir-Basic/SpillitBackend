@@ -89,7 +89,7 @@ export interface RecapData {
 
 /** Member options of a non-anonymous question; null when the question is not about members. TEAMS is excluded. */
 function memberKeys(q: RecapQuestionInput): Set<string> | null {
-  if (q.isAnonymous || q.type === 'TEAMS') return null;
+  if (q.isAnonymous || q.type === 'TEAMS' || q.type === 'WRITE') return null;
   const keys = q.options.filter((o) => o.kind === 'member').map((o) => o.key);
   return keys.length ? new Set(keys) : null;
 }
@@ -113,7 +113,7 @@ export function median(values: number[]): number {
 }
 
 function winnersOf(q: RecapQuestionInput): RecapWinner[] {
-  if (q.isAnonymous || q.type === 'TEAMS') return [];
+  if (q.isAnonymous || q.type === 'TEAMS' || q.type === 'WRITE') return [];
   const t = tally(q.options, q.answers, { isAnonymous: false, anonymousMinVotes: 0 });
   const byKey = new Map(q.options.map((o) => [o.key, o]));
   return t.winnerKeys.flatMap((key): RecapWinner[] => {

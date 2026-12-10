@@ -19,6 +19,7 @@ export const COIN_REASONS = [
   'ADMIN_ADJUSTMENT',
   'PREDICTION',
   'PHOTO_WIN',
+  'AI_QUESTIONS',
 ] as const;
 
 export const AdminStore = z.enum(STORES).meta({ id: 'AdminStore' });
@@ -205,6 +206,17 @@ export const AdminEconomyStats = z
       }),
     ),
     rewardedAds: z.array(z.object({ date: Day, views: z.number().int(), coins: z.number().int() })),
+    /** AI question generations in the period (PLAN §3.15): provider calls by outcome and the tokens they used. */
+    ai: z
+      .object({
+        generations: z.number().int(),
+        ok: z.number().int(),
+        failed: z.number().int(),
+        rejected: z.number().int(),
+        inputTokens: z.number().int(),
+        outputTokens: z.number().int(),
+      })
+      .optional(),
   })
   .meta({ id: 'AdminEconomyStats' });
 export type AdminEconomyStats = z.infer<typeof AdminEconomyStats>;

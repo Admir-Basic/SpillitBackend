@@ -326,6 +326,84 @@ describe('Predictions, weekly awards, member card (e2e)', () => {
     expect(mine.body.titles).toEqual(['inSync', 'weeklyChamp']);
   });
 
+  it('rivals and duos: pair awards from closed, non-anonymous questions (PLAN §3.19)', async () => {
+    // Awards stored before the feature have no `pairs` → still readable, empty list.
+    const before = await prisma.weeklyAward.findUniqueOrThrow({ where: { id: awardId } });
+    const { pairs: _dropped, ...legacy } = before.data as Record<string, unknown>;
+    await prisma.weeklyAward.update({ where: { id: awardId }, data: { data: legacy as object } });
+    const old = await api(app, ana).get(`/v1/groups/${groupId}/awards/${awardId}`).expect(200);
+    expect(old.body.pairs).toEqual([]);
+    expect(old.body.awards).toHaveLength(5);
+
+    // One more member question: Ana votes for Sara a third time.
+    const revealedAt = new Date(Date.now() - 3_600_000);
+    const row = await prisma.groupQuestion.create({
+      data: {
+        groupId,
+        source: 'PINNED',
+        slotKey: 'TEST:q4',
+        forDate: localDate(TZ),
+        status: 'OPEN',
+        type: 'PICK_ONE',
+        renderedText: { en: 'Question q4', bs: 'Pitanje q4' },
+        options: [member(ana, 'Ana'), member(sara, 'Sara'), member(mirza, 'Mirza')] as object[],
+        revealedAt,
+        openedAt: revealedAt,
+      },
+    });
+    q.q4 = row.id;
+    await answer(ana, 'q4', [sara.userId]).expect(200);
+    await answer(sara, 'q4', [mirza.userId]).expect(200);
+    await answer(mirza, 'q4', [ana.userId]).expect(200);
+
+    // Still open → q4 is not in the pair stats yet (Ana → Sara is at 2 votes: no fan).
+    await http().post(`/v1/admin/groups/${groupId}/awards`).set('Authorization', `Bearer ${ownerToken}`).expect(200);
+    const open = await api(app, ana).get(`/v1/groups/${groupId}/awards/${awardId}`).expect(200);
+    expect(open.body.pairs.map((p: { key: string }) => p.key)).toEqual(['duo', 'rivals']);
+    expect(open.body.pairs[0]).toMatchObject({ shared: 3, matches: 2, percent: 67 });
+
+    await close(['q4']);
+    const res = await http().post(`/v1/admin/groups/${groupId}/awards`).set('Authorization', `Bearer ${ownerToken}`).expect(200);
+    expect(res.body.awardId).toBe(awardId);
+    const { body: a } = await api(app, sara).get(`/v1/groups/${groupId}/awards/${awardId}`).expect(200);
+    const who = (u: TestUser, nickname: string) => ({ userId: u.userId, nickname, avatarUrl: null });
+    const sorted = (x: ReturnType<typeof who>, y: ReturnType<typeof who>) => (x.userId < y.userId ? { a: x, b: y } : { a: y, b: x });
+    expect(a.pairs).toEqual([
+      // Ana and Mirza chose the same on q1 and q2 (of q1–q4).
+      { key: 'duo', ...sorted(who(ana, 'Ana'), who(mirza, 'Mirza')), shared: 4, matches: 2, percent: 50 },
+      // Ana voted for Sara on q1, q2 and q4.
+      { key: 'fan', a: who(ana, 'Ana'), b: who(sara, 'Sara'), shared: 3, matches: 3, percent: 100 },
+      // Sara and Mirza never agreed. The anonymous question (where Ana and Sara did agree) counts nowhere.
+      { key: 'rivals', ...sorted(who(sara, 'Sara'), who(mirza, 'Mirza')), shared: 4, matches: 0, percent: 0 },
+    ]);
+    const list = await api(app, mirza).get(`/v1/groups/${groupId}/awards`).expect(200);
+    expect(list.body.items[0].pairs).toEqual(a.pairs);
+
+    // Ids only in the stored JSON.
+    const stored = await prisma.weeklyAward.findUniqueOrThrow({ where: { id: awardId } });
+    expect((stored.data as { pairs: unknown[] }).pairs).toHaveLength(3);
+    expect(JSON.stringify(stored.data)).not.toMatch(/Sara|Mirza|Ana/);
+  });
+
+  it('member card: "agrees most with" only on the own card, anonymous questions never counted', async () => {
+    const mine = await api(app, ana).get(`/v1/groups/${groupId}/members/${ana.userId}/card`).expect(200);
+    // q1–q4; the anonymous question (Ana and Sara both picked Mirza) would make Sara 2 of 5.
+    expect(mine.body.agreesWith).toEqual([
+      { member: { userId: mirza.userId, nickname: 'Mirza', avatarUrl: null }, shared: 4, matches: 2, percent: 50 },
+      { member: { userId: sara.userId, nickname: 'Sara', avatarUrl: null }, shared: 4, matches: 1, percent: 25 },
+    ]);
+    // Someone else's card never shows who they agree with — not even to the member it would mention.
+    for (const viewer of [sara, mirza]) {
+      const other = await api(app, viewer).get(`/v1/groups/${groupId}/members/${ana.userId}/card`).expect(200);
+      expect(other.body.agreesWith).toBeNull();
+    }
+    const saras = await api(app, sara).get(`/v1/groups/${groupId}/members/${sara.userId}/card`).expect(200);
+    // Sara never agreed with Mirza → only Ana is listed.
+    expect(saras.body.agreesWith).toEqual([
+      { member: { userId: ana.userId, nickname: 'Ana', avatarUrl: null }, shared: 4, matches: 1, percent: 25 },
+    ]);
+  });
+
   it('member card: members only, current members only', async () => {
     await api(app, outsider).get(`/v1/groups/${groupId}/members/${sara.userId}/card`).expect(404);
     await api(app, ana).get(`/v1/groups/${groupId}/members/${outsider.userId}/card`).expect(404);
@@ -337,10 +415,17 @@ describe('Predictions, weekly awards, member card (e2e)', () => {
     await api(app, sara).get(`/v1/groups/${groupId}/members/${ana.userId}/card`).expect(403);
     const { body: a } = await api(app, ana).get(`/v1/groups/${groupId}/awards/${awardId}`).expect(200);
     expect(a.awards).toHaveLength(5);
-    expect(a.awards[0]).toEqual({ key: 'star', member: { userId: sara.userId, nickname: null, avatarUrl: null }, value: 4 });
+    // 4 votes on q1 + q2, one more on q4.
+    expect(a.awards[0]).toEqual({ key: 'star', member: { userId: sara.userId, nickname: null, avatarUrl: null }, value: 5 });
+    // Pair awards keep the id of a former member, without the name; she is gone from "agrees most with".
+    expect(a.pairs.find((p: { key: string }) => p.key === 'fan')).toMatchObject({
+      a: { userId: ana.userId, nickname: 'Ana' },
+      b: { userId: sara.userId, nickname: null, avatarUrl: null },
+    });
     expect(a.awards[1].member).toMatchObject({ userId: ana.userId, nickname: 'Ana' });
     // Titles only go to current members: the star title is free until someone else has enough votes.
     const mine = await api(app, ana).get(`/v1/groups/${groupId}/members/${ana.userId}/card`).expect(200);
     expect(mine.body.titles).toEqual(['inSync', 'weeklyChamp']);
+    expect(mine.body.agreesWith.map((p: { member: { userId: string } }) => p.member.userId)).toEqual([mirza.userId]);
   });
 });

@@ -66,6 +66,8 @@ enum QuestionType {
   TEAMS
   ROLE
   CUSTOM
+  /// Written answer, revealed together ("Napiši odgovor", PLAN §3.14). Answer.choice = { text }.
+  WRITE
 }
 
 enum QuestionSource {
@@ -75,6 +77,8 @@ enum QuestionSource {
   PINNED
   /// Quick game round (never a daily slot, never in today / history / reminders / recap).
   QUICK
+  /// Written by AI about this group (PLAN §3.15); queued and served like a custom question.
+  AI
 }
 
 /// DAILY = questions arrive as a daily slot (PLAN §3.6). QUICK = "Party" pack for quick games only (PLAN §3.7).
@@ -138,6 +142,8 @@ enum CoinReason {
   PREDICTION
   /// Won the weekly photo challenge (PLAN §3.13).
   PHOTO_WIN
+  /// Spent on AI questions about the group (PLAN §3.15).
+  AI_QUESTIONS
 }
 
 enum Store {
@@ -200,6 +206,8 @@ enum ReportTargetType {
   GROUP
   /// A PhotoSubmission (photo challenge).
   PHOTO
+  /// A written Answer to a WRITE question (PLAN §3.14).
+  ANSWER
 }
 
 enum ReportStatus {
@@ -358,6 +366,7 @@ model Group {
   tickets      SupportTicket[]
   quickGames   QuickGame[]
   weeklyAwards WeeklyAward[]
+  aiGenerations AiGeneration[]
   photoChallenges PhotoChallenge[]
 
   @@index([dailyTime, timezone])
@@ -800,9 +809,16 @@ model PromoRedemption {
 
 // ───────────────────────────── Recap ─────────────────────────────
 
+enum RecapKind {
+  MONTH
+  /// Year in review (PLAN §3.16); periodStart = 1 Jan.
+  YEAR
+}
+
 model Recap {
   id          String   @id @default(uuid(7)) @db.Uuid
   groupId     String   @db.Uuid
+  kind        RecapKind @default(MONTH)
   periodStart DateTime @db.Date
   periodEnd   DateTime @db.Date
   data        Json
@@ -810,7 +826,25 @@ model Recap {
 
   group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
 
-  @@unique([groupId, periodStart])
+  @@unique([groupId, kind, periodStart])
+}
+
+/// One AI generation of questions about a group (PLAN §3.15): rate limit + audit. No prompt/response text is stored.
+model AiGeneration {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  groupId       String   @db.Uuid
+  userId        String   @db.Uuid
+  /// OK | FAILED | REJECTED
+  status        String
+  questionCount Int      @default(0)
+  model         String?
+  inputTokens   Int      @default(0)
+  outputTokens  Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@index([groupId, createdAt])
 }
 
 /// Weekly awards (PLAN §3.10): Monday–Sunday of the group's local week, generated on Sunday evening.

@@ -13,8 +13,10 @@ export type PushKind =
   | 'chatMessage'
   | 'packUnlocked'
   | 'customQuestion'
+  | 'aiQuestions'
   | 'referralReward'
   | 'recapReady'
+  | 'yearRecap'
   | 'awardsReady'
   | 'photoChallenge'
   | 'photoWinner'
@@ -66,6 +68,10 @@ const MESSAGES: Record<PushKind, Record<Locale, { one: PushText; many?: PushText
     en: { one: { title: '{group}', body: '{name} is asking the group something 🤔' } },
     bs: { one: { title: '{group}', body: '{name} pita grupu nešto 🤔' } },
   },
+  aiQuestions: {
+    en: { one: { title: '{group}', body: 'New questions written just for your crew ✨' } },
+    bs: { one: { title: '{group}', body: 'Stigla su pitanja napisana baš za vašu ekipu ✨' } },
+  },
   supportReply: {
     en: { one: { title: 'Spillit support', body: 'Support replied to your ticket 💬' } },
     bs: { one: { title: 'Spillit podrška', body: 'Podrška ti je odgovorila 💬' } },
@@ -78,6 +84,11 @@ const MESSAGES: Record<PushKind, Record<Locale, { one: PushText; many?: PushText
   recapReady: {
     en: { one: { title: '{group}', body: 'Your monthly recap for {group} is ready 🎉' } },
     bs: { one: { title: '{group}', body: 'Mjesečni recap ekipe {group} je spreman 🎉' } },
+  },
+  /** Year in review (PLAN §3.16): {count} = the year. */
+  yearRecap: {
+    en: { one: { title: '{group}', body: 'Your {count} in review for {group} is ready ✨' } },
+    bs: { one: { title: '{group}', body: 'Vaša {count}. godina u pregledu je spremna — {group} ✨' } },
   },
   /** Photo challenge (PLAN §3.13): {text} = the prompt, in the recipient's language (`textByLocale`). */
   photoChallenge: {

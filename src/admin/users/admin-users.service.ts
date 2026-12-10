@@ -151,7 +151,10 @@ export class AdminUsersService {
       WHERE m."userId" = ${id}::uuid
       UNION ALL
       SELECT r.id FROM "Report" r JOIN "PhotoSubmission" p ON r."targetType" = 'PHOTO' AND p.id::text = r."targetId"
-      WHERE p."userId" = ${id}::uuid`;
+      WHERE p."userId" = ${id}::uuid
+      UNION ALL
+      SELECT r.id FROM "Report" r JOIN "Answer" a ON r."targetType" = 'ANSWER' AND a.id::text = r."targetId"
+      WHERE a."userId" = ${id}::uuid`;
 
     const [ledger, purchases, tickets, reportsBy, reportsAgainst, invited, spent] = await Promise.all([
       this.prisma.coinTransaction.findMany({ where: { userId: id }, orderBy: { createdAt: 'desc' }, take: 50 }),

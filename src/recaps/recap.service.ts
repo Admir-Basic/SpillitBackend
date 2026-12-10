@@ -106,7 +106,7 @@ export class RecapService {
     opts: { replace?: boolean } = {},
   ): Promise<GeneratedRecap | null> {
     if (!opts.replace) {
-      const existing = await this.prisma.recap.findUnique({ where: { groupId_periodStart: { groupId, periodStart } } });
+      const existing = await this.prisma.recap.findUnique({ where: { groupId_kind_periodStart: { groupId, kind: 'MONTH', periodStart } } });
       if (existing) return { recap: existing, created: false };
     }
     const data = await this.compute(groupId, periodStart, periodEnd);
@@ -115,7 +115,7 @@ export class RecapService {
 
     if (opts.replace) {
       const recap = await this.prisma.recap.upsert({
-        where: { groupId_periodStart: { groupId, periodStart } },
+        where: { groupId_kind_periodStart: { groupId, kind: 'MONTH', periodStart } },
         create: { groupId, periodStart, periodEnd, data: json },
         update: { periodEnd, data: json, createdAt: new Date() },
       });
@@ -126,7 +126,7 @@ export class RecapService {
       return { recap, created: true };
     } catch (e) {
       if (!isUniqueViolation(e)) throw e;
-      const recap = await this.prisma.recap.findUniqueOrThrow({ where: { groupId_periodStart: { groupId, periodStart } } });
+      const recap = await this.prisma.recap.findUniqueOrThrow({ where: { groupId_kind_periodStart: { groupId, kind: 'MONTH', periodStart } } });
       return { recap, created: false };
     }
   }
@@ -164,7 +164,7 @@ export class RecapService {
     if (due.length === 0) return 0;
 
     const existing = await this.prisma.recap.findMany({
-      where: { OR: due.map((g) => ({ groupId: g.id, periodStart: g.period.start })) },
+      where: { kind: 'MONTH', OR: due.map((g) => ({ groupId: g.id, periodStart: g.period.start })) },
       select: { groupId: true, periodStart: true },
     });
     const done = new Set(existing.map((r) => `${r.groupId}:${formatDate(r.periodStart)}`));
@@ -189,7 +189,8 @@ export class RecapService {
 
   async list(groupId: string): Promise<RecapList> {
     const rows = await this.prisma.recap.findMany({
-      where: { groupId },
+      // Monthly only: year recaps (PLAN §3.16) have their own endpoints, old app versions never see them here.
+      where: { groupId, kind: 'MONTH' },
       orderBy: { periodStart: 'desc' },
       select: { id: true, periodStart: true, periodEnd: true, createdAt: true },
     });
@@ -198,7 +199,8 @@ export class RecapService {
 
   async latest(groupId: string): Promise<RecapBrief | null> {
     const row = await this.prisma.recap.findFirst({
-      where: { groupId },
+      // Monthly only: year recaps (PLAN §3.16) have their own endpoints, old app versions never see them here.
+      where: { groupId, kind: 'MONTH' },
       orderBy: { periodStart: 'desc' },
       select: { id: true, periodStart: true, periodEnd: true, createdAt: true },
     });
@@ -206,7 +208,7 @@ export class RecapService {
   }
 
   async detail(groupId: string, recapId: string, viewerId: string): Promise<GroupRecap> {
-    const recap = await this.prisma.recap.findFirst({ where: { id: recapId, groupId }, include: { group: true } });
+    const recap = await this.prisma.recap.findFirst({ where: { id: recapId, groupId, kind: 'MONTH' }, include: { group: true } });
     if (!recap) throw notFound('Recap not found');
     const data = recap.data as unknown as RecapData;
     const viewer = await this.prisma.user.findUnique({ where: { id: viewerId }, select: { locale: true } });
