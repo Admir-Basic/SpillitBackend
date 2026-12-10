@@ -1,0 +1,135 @@
+{
+  "slug": "quick-starter",
+  "isSystem": false,
+  "section": "quick-play",
+  "mode": "QUICK",
+  "emoji": "🎯",
+  "color": ["#FFE53B", "#FF2E63"],
+  "priceCoins": 0,
+  "questionsPerPurchase": 25,
+  "dailyQuota": 1,
+  "ageRating": "ALL",
+  "minMembers": 3,
+  "isNew": true,
+  "name": { "en": "Quick start", "bs": "Brzi start" },
+  "subtitle": { "en": "A free taste of quick play", "bs": "Besplatna proba brze igre" },
+  "description": {
+    "en": "A little bit of everything for your first quick round. Get the group together, start a round and vote fast — results pop up as soon as everyone has voted.",
+    "bs": "Pomalo od svega za vašu prvu brzu rundu. Okupite ekipu, pokrenite rundu i glasajte brzo — rezultati iskaču čim svi glasaju."
+  },
+  "examples": {
+    "en": [
+      "Who would laugh at the worst possible moment?",
+      "Who would lock themselves out wearing only a towel?",
+      "Would you rather glow when you lie or squeak when you are nervous?"
+    ],
+    "bs": [
+      "Ko bi prasnuo u smijeh u najgorem mogućem trenutku?",
+      "Ko bi se zaključao napolju samo u peškiru?",
+      "Šta bi radije: da svijetliš kad lažeš ili da cijukaš od treme?"
+    ]
+  },
+  "questions": [
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would laugh at the worst possible moment?", "bs": "Ko bi prasnuo u smijeh u najgorem mogućem trenutku?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would lose a staring contest to a cat?", "bs": "Ko bi izgubio od mačke u gledanju bez treptanja?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who has the most random hidden talent?", "bs": "Ko ima najčudniji skriveni talenat?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would eat pizza for breakfast, lunch and dinner?", "bs": "Ko bi jeo picu za doručak, ručak i večeru?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would trip over absolutely nothing?", "bs": "Ko bi se spotakao ni o šta?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who sings in the shower loud enough for the neighbours?", "bs": "Ko pjeva pod tušem toliko glasno da čuju komšije?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would answer a riddle with total confidence — and be wrong?", "bs": "Ko bi na zagonetku odgovorio sto posto sigurno — i pogriješio?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would lock themselves out wearing only a towel?", "bs": "Ko bi se zaključao napolju samo u peškiru?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would give their car a name?", "bs": "Ko bi svom autu dao ime?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who has the most convincing fake laugh?", "bs": "Ko najuvjerljivije glumi smijeh?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would accidentally start a new dance craze?", "bs": "Ko bi slučajno pokrenuo novi plesni hit?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would eat a whole jar of Nutella in one sitting?", "bs": "Ko bi u jednom dahu pojeo cijelu teglu Nutelle?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would get scared by their own reflection?", "bs": "Ko bi se prepao vlastitog odraza u ogledalu?" } },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Do you sleep with socks on?", "bs": "Spavaš li u čarapama?" },
+      "options": [
+        { "key": "yes", "emoji": "🧦", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🦶", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Do you talk to yourself out loud?", "bs": "Pričaš li naglas sa sobom?" },
+      "options": [
+        { "key": "yes", "emoji": "🗣️", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🤐", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Do you pour the milk before the cereal?", "bs": "Sipaš li mlijeko prije pahuljica?" },
+      "options": [
+        { "key": "yes", "emoji": "🥛", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🥣", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Have you ever fallen asleep in the cinema?", "bs": "Je li ti se ikad desilo da zaspiš u kinu?" },
+      "options": [
+        { "key": "yes", "emoji": "😴", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🍿", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather glow when you lie or squeak when you are nervous?", "bs": "Šta bi radije: da svijetliš kad lažeš ili da cijukaš od treme?" },
+      "options": [
+        { "key": "glow", "emoji": "💡", "label": { "en": "Glow when lying", "bs": "Svijetliti kad lažem" } },
+        { "key": "squeak", "emoji": "🐭", "label": { "en": "Squeak when nervous", "bs": "Cijukati od treme" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather spend a month with no phone or no fridge?", "bs": "Šta bi radije: mjesec bez mobitela ili bez frižidera?" },
+      "options": [
+        { "key": "phone", "emoji": "📵", "label": { "en": "No phone", "bs": "Bez mobitela" } },
+        { "key": "fridge", "emoji": "🧊", "label": { "en": "No fridge", "bs": "Bez frižidera" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have hiccups for a day or the giggles for a day?", "bs": "Šta bi radije: cijeli dan štucati ili se cijeli dan kikotati?" },
+      "options": [
+        { "key": "hiccups", "emoji": "😮", "label": { "en": "Hiccups", "bs": "Štucanje" } },
+        { "key": "giggles", "emoji": "🤭", "label": { "en": "Giggles", "bs": "Kikotanje" } }
+      ]
+    },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} or {B}: who wins a thumb war?", "bs": "{A} ili {B}: ko pobjeđuje u ratu palčevima?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} or {B}: who cries first at a sad film?", "bs": "{A} ili {B}: ko prvi zaplače na tužnom filmu?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} or {B}: who tells the better bedtime story?", "bs": "{A} ili {B}: ko priča bolju priču za laku noć?" } },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} gets a mystery parcel in the post. What's inside?", "bs": "{X} dobije tajanstveni paket poštom. Šta je unutra?" },
+      "options": [
+        { "key": "shoes", "emoji": "👟", "label": { "en": "Yet another pair of trainers", "bs": "Još jedne patike" } },
+        { "key": "night", "emoji": "🌙", "label": { "en": "Something ordered at 3 a.m.", "bs": "Nešto naručeno u 3 ujutro" } },
+        { "key": "gift", "emoji": "🎁", "label": { "en": "A gift for one of us", "bs": "Poklon za nekog od nas" } },
+        { "key": "snacks", "emoji": "🍫", "label": { "en": "Snacks from abroad", "bs": "Grickalice iz inostranstva" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} has to sing karaoke. Which song?", "bs": "{X} mora pjevati karaoke. Koju pjesmu bira?" },
+      "options": [
+        { "key": "ballad", "emoji": "🎻", "label": { "en": "A dramatic ballad", "bs": "Dramatičnu baladu" } },
+        { "key": "nineties", "emoji": "📼", "label": { "en": "A 90s hit", "bs": "Hit iz devedesetih" } },
+        { "key": "folk", "emoji": "🪗", "label": { "en": "A folk banger", "bs": "Narodnjak" } },
+        { "key": "rap", "emoji": "🎤", "label": { "en": "A rap verse", "bs": "Rep" } }
+      ]
+    }
+  ]
+}

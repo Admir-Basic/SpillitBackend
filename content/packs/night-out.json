@@ -1,0 +1,205 @@
+{
+  "slug": "night-out",
+  "isSystem": false,
+  "section": "special",
+  "emoji": "🍻",
+  "color": ["#6200EA", "#00E5FF"],
+  "priceCoins": 5000,
+  "iapProductId": "pack_night_out",
+  "questionsPerPurchase": 15,
+  "dailyQuota": 1,
+  "ageRating": "AGE_18",
+  "minMembers": 3,
+  "isNew": false,
+  "name": { "en": "Night out", "bs": "Izlazak" },
+  "subtitle": { "en": "Parties, drinks and the morning after", "bs": "Žurke, pića i jutro poslije" },
+  "description": {
+    "en": "Everything that happens between the first round and the sunrise. Who's first on the dance floor, and who loses their keys?",
+    "bs": "Sve što se desi između prve runde i svitanja. Ko je prvi na plesnom podiju, a ko gubi ključeve?"
+  },
+  "examples": {
+    "en": [
+      "Who says \"just one drink\" and comes home at sunrise?",
+      "Who would be first on the dance floor?",
+      "Who would send drunk voice messages to the group chat?"
+    ],
+    "bs": [
+      "Ko kaže \"samo jedno piće\" i vrati se kući u zoru?",
+      "Ko bi prvi izašao na plesni podij?",
+      "Ko bi slao pijane glasovne poruke u grupni chat?"
+    ]
+  },
+  "questions": [
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would be first on the dance floor?", "bs": "Ko bi prvi izašao na plesni podij?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would lose their jacket, keys and phone in a single night?", "bs": "Ko bi u jednoj noći izgubio i jaknu, i ključeve, i telefon?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who says \"just one drink\" and comes home at sunrise?", "bs": "Ko kaže \"samo jedno piće\" i vrati se kući u zoru?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would end up best friends with the DJ?", "bs": "Ko bi se do kraja noći skroz sprijateljio s DJ-em?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would buy a round of shots for complete strangers?", "bs": "Ko bi častio rundu šotova potpuno nepoznatim ljudima?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would end up at an afterparty in a stranger's flat?", "bs": "Ko bi završio na afterpartiju u stanu nepoznatih ljudi?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would slip out of the club without saying goodbye?", "bs": "Ko bi se iskrao iz kluba bez pozdrava?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who is the one making sure everyone gets home safe?", "bs": "Ko uvijek pazi da svi stignu kući živi i zdravi?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would cry in the club bathroom and come out with five new best friends?", "bs": "Ko bi zaplakao u WC-u kluba i izašao s pet novih najboljih prijatelja?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would order food at 4 a.m. and fall asleep before it arrives?", "bs": "Ko bi naručio hranu u 4 ujutro i zaspao prije nego što stigne?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would ask the DJ for the same song five times?", "bs": "Ko bi pet puta tražio od DJ-a istu pjesmu?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would wake up with a mysterious stamp on their hand and no idea where it's from?", "bs": "Ko bi se probudio s misterioznim pečatom na ruci, bez pojma odakle je?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would talk their way into the VIP area without knowing anyone?", "bs": "Ko bi se samo pričom ubacio u VIP zonu, a da nikoga ne zna?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has the most dramatic hangover the next day?", "bs": "Ko sutradan ima najdramatičniji mamurluk?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would start a dance train across the whole party?", "bs": "Ko bi pokrenuo \"vozić\" kroz cijelu žurku?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would send drunk voice messages to the group chat?", "bs": "Ko bi slao pijane glasovne poruke u grupni chat?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who is known by name to every bouncer in town?", "bs": "Koga svi izbacivači u gradu znaju po imenu?" } },
+    { "type": "PICK_MANY", "ageRating": "AGE_18", "text": { "en": "Pick everyone you'd want with you on a night that ends at sunrise", "bs": "Izaberi sve s kojima je izlazak do zore zagarantovan" } },
+    { "type": "PICK_MANY", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Pick everyone who would definitely end up dancing on a table", "bs": "Izaberi sve koji bi sigurno završili plešući na stolu" } },
+    {
+      "type": "PREDICT",
+      "tone": "SPICY",
+      "ageRating": "AGE_18",
+      "text": { "en": "{X} wakes up after a big night out. What's the first move?", "bs": "{X} se probudi nakon velikog izlaska. Šta prvo uradi?" },
+      "options": [
+        { "key": "water", "emoji": "💧", "label": { "en": "Drinks a litre of water", "bs": "Popije litar vode" } },
+        { "key": "messages", "emoji": "📱", "label": { "en": "Checks what they texted last night", "bs": "Provjerava sinoćnje poruke" } },
+        { "key": "food", "emoji": "🍔", "label": { "en": "Orders something greasy", "bs": "Naruči nešto masno" } },
+        { "key": "again", "emoji": "🎉", "label": { "en": "Plans the next night out", "bs": "Planira sljedeći izlazak" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever woken up still wearing last night's outfit?", "bs": "Je li ti se ikad desilo da se probudiš u odjeći od sinoć?" },
+      "options": [
+        { "key": "yes", "emoji": "👗", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🛌", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever deleted messages the morning after?", "bs": "Je li ti se ikad desilo da ujutro brišeš poruke od sinoć?" },
+      "options": [
+        { "key": "yes", "emoji": "🗑️", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😎", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever lied about how much you had to drink?", "bs": "Je li ti se ikad desilo da lažeš o tome koliko je pića bilo?" },
+      "options": [
+        { "key": "yes", "emoji": "🍹", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🥤", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "ageRating": "AGE_18",
+      "text": { "en": "The best part of a night out is…", "bs": "Najbolji dio izlaska je…" },
+      "options": [
+        { "key": "getready", "emoji": "💄", "label": { "en": "Getting ready together", "bs": "Spremanje s ekipom" } },
+        { "key": "dance", "emoji": "💃", "label": { "en": "The dancing", "bs": "Ples" } },
+        { "key": "food", "emoji": "🌯", "label": { "en": "Late-night food", "bs": "Hrana u sitne sate" } },
+        { "key": "stories", "emoji": "🗣️", "label": { "en": "The stories the next day", "bs": "Priče sutradan" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "ageRating": "AGE_18",
+      "text": { "en": "The best hangover cure is…", "bs": "Najbolji lijek za mamurluk je…" },
+      "options": [
+        { "key": "sleep", "emoji": "😴", "label": { "en": "Sleeping all day", "bs": "Spavanje cijeli dan" } },
+        { "key": "breakfast", "emoji": "🍳", "label": { "en": "A huge greasy breakfast", "bs": "Ogroman mastan doručak" } },
+        { "key": "soup", "emoji": "🍲", "label": { "en": "A bowl of soup", "bs": "Tanjir čorbe" } },
+        { "key": "air", "emoji": "🌳", "label": { "en": "A walk in fresh air", "bs": "Šetnja na svježem zraku" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "ageRating": "AGE_18",
+      "text": { "en": "Would you rather go clubbing or throw a house party?", "bs": "Šta bi radije: izlazak u klub ili žurku kod kuće?" },
+      "options": [
+        { "key": "club", "emoji": "🪩", "label": { "en": "Go clubbing", "bs": "Klub" } },
+        { "key": "house", "emoji": "🏠", "label": { "en": "House party", "bs": "Žurka kod kuće" } }
+      ]
+    },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would show up for pre-drinks and never make it to the club?", "bs": "Ko bi došao na zagrijavanje i nikad ne bi stigao do kluba?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would start singing in the taxi on the way home?", "bs": "Ko bi zapjevao u taksiju na putu kući?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would take the most selfies with strangers in one night?", "bs": "Ko bi u jednoj noći napravio najviše selfija s nepoznatim ljudima?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would buy a rose from the street seller for everyone at the table?", "bs": "Ko bi kupio ružu od uličnog prodavača za svakoga za stolom?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would leave their card behind the bar and only remember a week later?", "bs": "Ko bi ostavio karticu za šankom i sjetio se tek sedmicu kasnije?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would still be going strong at 6 a.m.?", "bs": "Ko bi u 6 ujutro još bio pun energije?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would lose the group and end up partying with a stranger's hen party?", "bs": "Ko bi izgubio ekipu i završio na tuđem djevojačkom?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would swear they're never drinking again — and be out the next night?", "bs": "Ko bi se zakleo da više nikad neće piti, a sljedeće večeri opet bio vani?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would order the most complicated cocktail at the busiest bar?", "bs": "Ko bi u najprepunijem baru naručio najkomplikovaniji koktel?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would get into a deep philosophical talk with the bouncer?", "bs": "Ko bi s izbacivačem zapodjenuo duboki filozofski razgovor?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who gives the best motivational speeches after midnight?", "bs": "Ko drži najbolje motivacione govore poslije ponoći?" } },
+    { "type": "PICK_MANY", "ageRating": "AGE_18", "text": { "en": "Pick everyone who would get the whole bar singing along", "bs": "Izaberi sve koji bi cijeli bar natjerali da pjeva s njima" } },
+    { "type": "PICK_MANY", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Pick everyone who becomes a completely different person after midnight", "bs": "Izaberi sve koji su poslije ponoći potpuno druga osoba" } },
+    {
+      "type": "PREDICT",
+      "ageRating": "AGE_18",
+      "text": { "en": "{X} picks tonight's spot. Where do we end up?", "bs": "{X} bira gdje večeras izlazimo. Gdje završimo?" },
+      "options": [
+        { "key": "club", "emoji": "🪩", "label": { "en": "A packed club", "bs": "U prepunom klubu" } },
+        { "key": "bar", "emoji": "🍺", "label": { "en": "A cheap old bar", "bs": "U staroj jeftinoj birtiji" } },
+        { "key": "kafana", "emoji": "🎻", "label": { "en": "A tavern with live music", "bs": "U kafani sa živom muzikom" } },
+        { "key": "home", "emoji": "🏠", "label": { "en": "Someone's living room", "bs": "U nečijem dnevnom boravku" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "ageRating": "AGE_18",
+      "text": { "en": "{X} takes over the music at the party. What plays?", "bs": "{X} preuzme muziku na žurci. Šta svira?" },
+      "options": [
+        { "key": "hits", "emoji": "🔥", "label": { "en": "Non-stop hits", "bs": "Hitovi bez prestanka" } },
+        { "key": "folk", "emoji": "🪗", "label": { "en": "Folk bangers", "bs": "Narodnjaci" } },
+        { "key": "sad", "emoji": "😢", "label": { "en": "Sad songs at 2 a.m.", "bs": "Tužne pjesme u 2 ujutro" } },
+        { "key": "own", "emoji": "🎧", "label": { "en": "Their own \"mixtape\"", "bs": "Lični \"miks\" koji niko nije tražio" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever lost a shoe on a night out?", "bs": "Je li ti se ikad desilo da u izlasku izgubiš cipelu?" },
+      "options": [
+        { "key": "yes", "emoji": "👠", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "👟", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever called in sick after a big night out?", "bs": "Je li ti se ikad desilo da se nakon velikog izlaska javiš na bolovanje?" },
+      "options": [
+        { "key": "yes", "emoji": "🤒", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "💼", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "ageRating": "AGE_18",
+      "text": { "en": "The perfect end to a night out is…", "bs": "Savršen kraj izlaska je…" },
+      "options": [
+        { "key": "pastry", "emoji": "🥐", "label": { "en": "A greasy pastry at dawn", "bs": "Burek u zoru" } },
+        { "key": "sunrise", "emoji": "🌅", "label": { "en": "Watching the sunrise", "bs": "Gledanje izlaska sunca" } },
+        { "key": "taxi", "emoji": "🚕", "label": { "en": "A quick taxi home", "bs": "Brzi taksi do kuće" } },
+        { "key": "afterparty", "emoji": "🎉", "label": { "en": "The after-party", "bs": "Afterparty" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "ageRating": "AGE_18",
+      "text": { "en": "Would you rather be the designated driver forever or always pay for the first round?", "bs": "Šta bi radije: zauvijek biti vozač koji ne pije ili uvijek plaćati prvu rundu?" },
+      "options": [
+        { "key": "driver", "emoji": "🚗", "label": { "en": "Forever the driver", "bs": "Zauvijek vozač" } },
+        { "key": "round", "emoji": "🍻", "label": { "en": "Always the first round", "bs": "Uvijek prva runda" } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "slug": "quick-after-dark",
+  "isSystem": false,
+  "section": "quick-play",
+  "mode": "QUICK",
+  "emoji": "🌙",
+  "color": ["#1B1464", "#FF3CAC"],
+  "priceCoins": 6000,
+  "iapProductId": "pack_quick_after_dark",
+  "questionsPerPurchase": 60,
+  "dailyQuota": 1,
+  "ageRating": "AGE_18",
+  "minMembers": 3,
+  "isNew": true,
+  "name": { "en": "After dark", "bs": "Poslije ponoći" },
+  "subtitle": { "en": "Flirty and wild — for a night out (18+)", "bs": "Flert i provod — za večernji izlazak (18+)" },
+  "description": {
+    "en": "Quick, cheeky questions about flirting, dating and nights that end at sunrise. For groups where everyone is 18 or older — some answers stay anonymous.",
+    "bs": "Brza, drska pitanja o flertu, izlascima i noćima koje se završe u svitanje. Za ekipe u kojima svi imaju 18 i više godina — neki odgovori ostaju anonimni."
+  },
+  "examples": {
+    "en": [
+      "Who would get a phone number before we even order drinks?",
+      "Who wakes up with a new contact saved as \"Don't answer\"?",
+      "Who would be the best wingman tonight?"
+    ],
+    "bs": [
+      "Ko bi dobio nečiji broj prije nego što uopšte naručimo piće?",
+      "Ko se probudi s novim kontaktom pod imenom \"Ne javljaj se\"?",
+      "Ko bi večeras bio najbolji \"wingman\"?"
+    ]
+  },
+  "questions": [
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would get a phone number before we even order drinks?", "bs": "Ko bi dobio nečiji broj prije nego što uopšte naručimo piće?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would flirt with the bouncer to skip the queue?", "bs": "Ko bi flertovao s izbacivačem da preskoči red?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would leave the party with someone they just met?", "bs": "Ko bi otišao sa žurke s nekim koga je tek upoznao?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would start a karaoke duet with a total stranger?", "bs": "Ko bi zapjevao karaoke duet s potpunim strancem?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would end up kissing someone in the cloakroom queue?", "bs": "Ko bi se izljubio s nekim u redu za garderobu?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would send a drink to their crush across the bar?", "bs": "Ko bi simpatiji na drugom kraju šanka poslao piće?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has the most embarrassing signature dance move?", "bs": "Ko ima najsramotniji zaštitni plesni pokret?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would make out at a bus stop at 3 a.m.?", "bs": "Ko bi se ljubio na autobuskoj stanici u 3 ujutro?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would give a fake name at the bar?", "bs": "Ko bi u kafiću rekao lažno ime?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who wakes up with a new contact saved as \"Don't answer\"?", "bs": "Ko se probudi s novim kontaktom pod imenom \"Ne javljaj se\"?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would flirt with two people in the same bar?", "bs": "Ko bi flertovao s dvoje ljudi u istom kafiću?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would come home with the most new numbers?", "bs": "Ko bi se vratio kući s najviše novih brojeva?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would turn a first date into an all-nighter?", "bs": "Ko bi prvi sastanak pretvorio u provod do jutra?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would pocket a glass from the club as a souvenir?", "bs": "Ko bi iz kluba ponio čašu za uspomenu?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would challenge the bartender to a shot contest?", "bs": "Ko bi izazvao šankera na takmičenje u šotovima?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who ends every night out with a burek at sunrise?", "bs": "Ko svaki izlazak završi burekom u svitanje?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would kiss their crush on a dare?", "bs": "Ko bi na izazov poljubio simpatiju?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has the best excuses the morning after?", "bs": "Ko ima najbolje izgovore jutro poslije?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who becomes a love guru after two drinks?", "bs": "Ko nakon dva pića postane ljubavni savjetnik?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would go on a date with someone they met five minutes ago?", "bs": "Ko bi otišao na sastanak s nekim koga zna pet minuta?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would accidentally wink at the wrong person?", "bs": "Ko bi slučajno namignuo pogrešnoj osobi?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would send a flirty text and then switch their phone off?", "bs": "Ko bi poslao flert poruku pa ugasio mobitel?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would plan a holiday with someone they met tonight?", "bs": "Ko bi isplanirao ljetovanje s nekim koga zna od večeras?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would be the best wingman tonight?", "bs": "Ko bi večeras bio najbolji \"wingman\"?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would leave a love note on a bar napkin?", "bs": "Ko bi ostavio ljubavnu poruku na salveti u kafiću?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who is the least subtle at checking people out?", "bs": "Ko najmanje diskretno odmjerava ljude?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would follow a great perfume across the whole club?", "bs": "Ko bi pratio dobar parfem kroz cijeli klub?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would kiss someone just to make an ex jealous?", "bs": "Ko bi poljubio nekoga samo da bivšoj ljubavi napravi ljubomoru?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would end up on the club's Instagram?", "bs": "Ko bi završio na Instagramu kluba?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would get a matching tattoo on a night out?", "bs": "Ko bi u izlasku s nekim napravio istu tetovažu?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would flirt in a language they don't even speak?", "bs": "Ko bi flertovao na jeziku koji uopšte ne zna?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has the most unread \"last night was fun\" texts?", "bs": "Ko ima najviše nepročitanih poruka \"sinoć je bilo lijepo\"?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would slow dance to a fast song?", "bs": "Ko bi plesao lagano uz brzu pjesmu?" } },
+    {
+      "type": "YES_NO", "isAnonymous": true, "ageRating": "AGE_18",
+      "text": { "en": "Have you ever given someone a fake number?", "bs": "Je li ti se ikad desilo da nekome daš lažan broj?" },
+      "options": [
+        { "key": "yes", "emoji": "📵", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "tone": "SPICY", "isAnonymous": true, "ageRating": "AGE_18",
+      "text": { "en": "Have you ever kissed someone in this group?", "bs": "Je li ti se ikad desilo da se poljubiš s nekim iz ove ekipe?" },
+      "options": [
+        { "key": "yes", "emoji": "💋", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "tone": "SPICY", "isAnonymous": true, "ageRating": "AGE_18",
+      "text": { "en": "Have you ever pretended to be single on a night out?", "bs": "Je li ti se ikad desilo da u izlasku glumiš da nemaš nikoga?" },
+      "options": [
+        { "key": "yes", "emoji": "🎭", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "ageRating": "AGE_18",
+      "text": { "en": "Have you ever stayed out until the bakery opened?", "bs": "Je li ti se ikad desilo da ostaneš vani dok ne otvori pekara?" },
+      "options": [
+        { "key": "yes", "emoji": "🥐", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🛌", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "ageRating": "AGE_18",
+      "text": { "en": "Have you ever gone home in someone else's jacket by mistake?", "bs": "Je li ti se ikad desilo da greškom odeš kući u tuđoj jakni?" },
+      "options": [
+        { "key": "yes", "emoji": "🧥", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "tone": "SPICY", "isAnonymous": true, "ageRating": "AGE_18",
+      "text": { "en": "Have you ever sent a selfie meant for one person to a group?", "bs": "Je li ti se ikad desilo da selfi namijenjen jednoj osobi pošalješ u grupu?" },
+      "options": [
+        { "key": "yes", "emoji": "🤳", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😮‍💨", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "tone": "SPICY", "isAnonymous": true, "ageRating": "AGE_18",
+      "text": { "en": "Have you ever kissed a stranger at a concert?", "bs": "Je li ti se ikad desilo da se poljubiš sa strancem na koncertu?" },
+      "options": [
+        { "key": "yes", "emoji": "🎸", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "ageRating": "AGE_18",
+      "text": { "en": "Do you believe in love at first sight?", "bs": "Vjeruješ li u ljubav na prvi pogled?" },
+      "options": [
+        { "key": "yes", "emoji": "💘", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🤨", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "tone": "SPICY", "isAnonymous": true, "ageRating": "AGE_18",
+      "text": { "en": "Do you flirt more after midnight?", "bs": "Flertuješ li više poslije ponoći?" },
+      "options": [
+        { "key": "yes", "emoji": "🌙", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER", "ageRating": "AGE_18",
+      "text": { "en": "Would you rather go on a blind date or a speed-dating night?", "bs": "Šta bi radije: sastanak naslijepo ili veče brzih upoznavanja?" },
+      "options": [
+        { "key": "blind", "emoji": "🙈", "label": { "en": "Blind date", "bs": "Sastanak naslijepo" } },
+        { "key": "speed", "emoji": "⏱️", "label": { "en": "Speed dating", "bs": "Brza upoznavanja" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER", "ageRating": "AGE_18",
+      "text": { "en": "Would you rather kiss in the rain or under fireworks?", "bs": "Šta bi radije: poljubac na kiši ili ispod vatrometa?" },
+      "options": [
+        { "key": "rain", "emoji": "🌧️", "label": { "en": "In the rain", "bs": "Na kiši" } },
+        { "key": "fireworks", "emoji": "🎆", "label": { "en": "Under fireworks", "bs": "Ispod vatrometa" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER", "ageRating": "AGE_18",
+      "text": { "en": "Would you rather end the night on a rooftop or on a beach?", "bs": "Šta bi radije: završiti noć na krovu zgrade ili na plaži?" },
+      "options": [
+        { "key": "rooftop", "emoji": "🏙️", "label": { "en": "Rooftop", "bs": "Na krovu" } },
+        { "key": "beach", "emoji": "🏖️", "label": { "en": "Beach", "bs": "Na plaži" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER", "ageRating": "AGE_18",
+      "text": { "en": "Would you rather your crush see you dance or hear you sing karaoke?", "bs": "Šta bi radije: da te simpatija vidi kako plešeš ili čuje kako pjevaš karaoke?" },
+      "options": [
+        { "key": "dance", "emoji": "💃", "label": { "en": "See me dance", "bs": "Da me vidi kako plešem" } },
+        { "key": "sing", "emoji": "🎤", "label": { "en": "Hear me sing", "bs": "Da me čuje kako pjevam" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER", "ageRating": "AGE_18",
+      "text": { "en": "Would you rather date someone who can cook or someone who can dance?", "bs": "Šta bi radije: da ti partner zna kuhati ili da zna plesati?" },
+      "options": [
+        { "key": "cook", "emoji": "🍝", "label": { "en": "Can cook", "bs": "Zna kuhati" } },
+        { "key": "dance", "emoji": "💃", "label": { "en": "Can dance", "bs": "Zna plesati" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER", "ageRating": "AGE_18",
+      "text": { "en": "Would you rather have a wild night out or a cosy night in for two?", "bs": "Šta bi radije: ludi izlazak ili mirno veče udvoje?" },
+      "options": [
+        { "key": "out", "emoji": "🪩", "label": { "en": "Wild night out", "bs": "Ludi izlazak" } },
+        { "key": "in", "emoji": "🛋️", "label": { "en": "Cosy night in", "bs": "Mirno veče udvoje" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER", "isAnonymous": true, "ageRating": "AGE_18",
+      "text": { "en": "Would you rather read what your ex or your crush says about you?", "bs": "Šta bi radije pročitati: šta o tebi piše bivša ljubav ili simpatija?" },
+      "options": [
+        { "key": "ex", "emoji": "💔", "label": { "en": "My ex", "bs": "Bivša ljubav" } },
+        { "key": "crush", "emoji": "💘", "label": { "en": "My crush", "bs": "Simpatija" } }
+      ]
+    },
+    { "type": "DUEL_1V1", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "{A} or {B}: who has the better pick-up lines?", "bs": "{A} ili {B}: ko ima bolje fore za muvanje?" } },
+    { "type": "DUEL_1V1", "ageRating": "AGE_18", "text": { "en": "{A} or {B}: who gets louder after midnight?", "bs": "{A} ili {B}: ko postane glasniji poslije ponoći?" } },
+    { "type": "DUEL_1V1", "ageRating": "AGE_18", "text": { "en": "{A} or {B}: who gets the bartender's attention first?", "bs": "{A} ili {B}: ko prvi dobije pažnju šankera?" } },
+    { "type": "DUEL_1V1", "ageRating": "AGE_18", "text": { "en": "{A} or {B}: who blushes faster when someone flirts?", "bs": "{A} ili {B}: ko brže pocrveni od flerta?" } },
+    { "type": "DUEL_1V1", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "{A} or {B}: who handles a hangover better?", "bs": "{A} ili {B}: ko bolje podnosi mamurluk?" } },
+    { "type": "DUEL_1V1", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "{A} or {B}: who writes the better flirty text?", "bs": "{A} ili {B}: ko piše bolje flert poruke?" } },
+    {
+      "type": "PREDICT", "tone": "SPICY", "ageRating": "AGE_18",
+      "text": { "en": "{X} spots an ex across the bar. What happens?", "bs": "{X} ugleda bivšu ljubav preko puta šanka. Šta se dešava?" },
+      "options": [
+        { "key": "hi", "emoji": "👋", "label": { "en": "Walks over to say hi", "bs": "Priđe da se pozdravi" } },
+        { "key": "hide", "emoji": "🫣", "label": { "en": "Hides behind the group", "bs": "Sakrije se iza ekipe" } },
+        { "key": "flirt", "emoji": "😏", "label": { "en": "Starts flirting with someone nearby", "bs": "Počne flertovati s nekim u blizini" } },
+        { "key": "leave", "emoji": "🚪", "label": { "en": "Leaves immediately", "bs": "Odmah ode" } }
+      ]
+    },
+    {
+      "type": "PREDICT", "ageRating": "AGE_18",
+      "text": { "en": "A stranger sends {X} a drink. Next move?", "bs": "Stranac pošalje piće za {X}. Sljedeći potez?" },
+      "options": [
+        { "key": "thanks", "emoji": "🥂", "label": { "en": "Goes over to say thanks", "bs": "Ode da se zahvali" } },
+        { "key": "back", "emoji": "🔁", "label": { "en": "Sends one back", "bs": "Pošalje piće nazad" } },
+        { "key": "ignore", "emoji": "🙈", "label": { "en": "Pretends nothing happened", "bs": "Pravi se da se ništa nije desilo" } },
+        { "key": "vote", "emoji": "🗳️", "label": { "en": "Asks the group what to do", "bs": "Pita ekipu šta da radi" } }
+      ]
+    },
+    {
+      "type": "PREDICT", "ageRating": "AGE_18",
+      "text": { "en": "{X} has a date at 9 p.m. What actually happens?", "bs": "{X} ima sastanak u 21h. Šta se zaista desi?" },
+      "options": [
+        { "key": "early", "emoji": "⏰", "label": { "en": "Shows up ten minutes early", "bs": "Pojavi se deset minuta ranije" } },
+        { "key": "late", "emoji": "🏃", "label": { "en": "Turns up at 9:30 with an excuse", "bs": "Stigne u 21:30 s izgovorom" } },
+        { "key": "cancel", "emoji": "📱", "label": { "en": "Cancels by text", "bs": "Otkaže porukom" } },
+        { "key": "group", "emoji": "👯", "label": { "en": "Brings the whole group", "bs": "Dovede cijelu ekipu" } }
+      ]
+    },
+    {
+      "type": "PREDICT", "ageRating": "AGE_18",
+      "text": { "en": "It's 4 a.m. and the club is closing. What does {X} do?", "bs": "Četiri je ujutro i klub se zatvara. Šta {X} radi?" },
+      "options": [
+        { "key": "after", "emoji": "🎉", "label": { "en": "Finds an afterparty", "bs": "Nađe afterparty" } },
+        { "key": "taxi", "emoji": "🚕", "label": { "en": "Orders taxis for everyone", "bs": "Naruči taksi za sve" } },
+        { "key": "breakfast", "emoji": "🍳", "label": { "en": "Heads out for breakfast", "bs": "Ide na doručak" } },
+        { "key": "song", "emoji": "🎶", "label": { "en": "Begs the DJ for one more song", "bs": "Moli DJ-a za još jednu pjesmu" } }
+      ]
+    },
+    {
+      "type": "PREDICT", "tone": "SPICY", "ageRating": "AGE_18",
+      "text": { "en": "{X} is dared to flirt with the next person who walks in. What happens?", "bs": "{X} dobije izazov da flertuje s prvom osobom koja uđe. Šta se dešava?" },
+      "options": [
+        { "key": "number", "emoji": "📲", "label": { "en": "Nails it and gets a number", "bs": "Rasturi i dobije broj" } },
+        { "key": "panic", "emoji": "🍹", "label": { "en": "Panics and orders a drink", "bs": "Panično naruči piće" } },
+        { "key": "show", "emoji": "🎭", "label": { "en": "Turns it into a comedy show", "bs": "Pretvori to u stand-up" } },
+        { "key": "refuse", "emoji": "💸", "label": { "en": "Refuses and pays the forfeit", "bs": "Odbije i plati kaznu" } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1048 @@
+// Spillit — data model (PLAN.md §9.2). All timestamps are UTC.
+// A group's "day" (forDate) is computed in Group.timezone.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum Platform {
+  IOS
+  ANDROID
+  WEB
+}
+
+enum AuthProvider {
+  APPLE
+  GOOGLE
+}
+
+enum PremiumSource {
+  IAP
+  REFERRAL
+  PROMO
+  ADMIN
+}
+
+enum MemberRole {
+  ADMIN
+  MEMBER
+}
+
+enum JoinRequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+enum QuestionDays {
+  EVERY_DAY
+  WEEKDAYS
+}
+
+enum AgeRating {
+  ALL
+  AGE_16
+  AGE_18
+}
+
+enum QuestionType {
+  PICK_ONE
+  PICK_MANY
+  YES_NO
+  OPTIONS
+  WOULD_YOU_RATHER
+  DUEL_1V1
+  TEAM_2V2
+  PREDICT
+  TEAMS
+  ROLE
+  CUSTOM
+}
+
+enum QuestionSource {
+  DAILY
+  PACK
+  CUSTOM
+  PINNED
+  /// Quick game round (never a daily slot, never in today / history / reminders / recap).
+  QUICK
+}
+
+/// DAILY = questions arrive as a daily slot (PLAN §3.6). QUICK = "Party" pack for quick games only (PLAN §3.7).
+enum PackMode {
+  DAILY
+  QUICK
+}
+
+/// CLASSIC = normal round. HOT_SEAT = every question is about one member (`QuickGame.targetUserId`), PLAN §3.8.
+enum QuickGameMode {
+  CLASSIC
+  HOT_SEAT
+}
+
+/// Tone of a question / of a group's free daily pool (PLAN §5.4): MILD = kind, NORMAL = teasing, SPICY = roast.
+enum QuestionTone {
+  MILD
+  NORMAL
+  SPICY
+}
+
+enum PhotoChallengeStatus {
+  OPEN
+  CLOSED
+}
+
+enum QuickGameStatus {
+  LOBBY
+  PLAYING
+  FINISHED
+  CANCELLED
+}
+
+enum QuestionStatus {
+  WAITING
+  OPEN
+  CLOSED
+}
+
+enum PaidWith {
+  COINS
+  IAP
+  FREE
+  PROMO
+}
+
+enum CoinReason {
+  FIRST_ANSWER_OF_DAY
+  ANSWER
+  REWARDED_AD
+  REFERRAL
+  STREAK_BONUS
+  PROMO_CODE
+  IAP_PURCHASE
+  IAP_REFUND
+  CUSTOM_QUESTION
+  PACK_UNLOCK
+  STREAK_SAVE
+  ADMIN_ADJUSTMENT
+  /// Guessed the winning option of a question ("Pogodi ishod", PLAN §3.9).
+  PREDICTION
+  /// Won the weekly photo challenge (PLAN §3.13).
+  PHOTO_WIN
+}
+
+enum Store {
+  APP_STORE
+  PLAY_STORE
+}
+
+enum ProductType {
+  COINS
+  PACK
+  PREMIUM_PROFILE
+  PREMIUM_GROUP
+}
+
+enum PurchaseStatus {
+  COMPLETED
+  REFUNDED
+}
+
+enum EntitlementType {
+  PREMIUM_PROFILE
+  PREMIUM_GROUP
+}
+
+enum TicketCategory {
+  BUG
+  FEEDBACK
+  CONTACT
+  PACK_PROBLEM
+  REPORT_USER
+  REPORT_QUESTION
+  PAYMENT
+  DELETE_ACCOUNT
+}
+
+enum TicketStatus {
+  OPEN
+  PENDING_USER
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum MessageAuthorType {
+  USER
+  ADMIN
+  SYSTEM
+}
+
+enum ReportTargetType {
+  USER
+  MESSAGE
+  QUESTION
+  GROUP
+  /// A PhotoSubmission (photo challenge).
+  PHOTO
+}
+
+enum ReportStatus {
+  OPEN
+  ACTIONED
+  DISMISSED
+}
+
+enum AdminRole {
+  OWNER
+  ADMIN
+  SUPPORT
+  CONTENT
+}
+
+// ───────────────────────────── Users ─────────────────────────────
+
+model User {
+  id               String         @id @default(uuid(7)) @db.Uuid
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  displayName      String?
+  avatarUrl        String?
+  locale           String         @default("en")
+  timezone         String         @default("UTC")
+  isAdult          Boolean        @default(false)
+  coinBalance      Int            @default(0)
+  totalCoinsEarned Int            @default(0)
+  isPremium        Boolean        @default(false)
+  premiumSource    PremiumSource?
+  referralCode     String         @unique
+  referredById     String?        @db.Uuid
+  bannedAt         DateTime?
+  deletedAt        DateTime?
+  lastSeenAt       DateTime?
+
+  referredBy       User?            @relation("UserReferrals", fields: [referredById], references: [id])
+  referredUsers    User[]           @relation("UserReferrals")
+  identities       AuthIdentity[]
+  devices          Device[]
+  refreshTokens    RefreshToken[]
+  memberships      GroupMember[]
+  adminOfGroups    Group[]          @relation("GroupAdmin")
+  joinRequests     JoinRequest[]    @relation("JoinRequester")
+  decidedRequests  JoinRequest[]    @relation("JoinDecider")
+  answers          Answer[]
+  messages         Message[]
+  reactions        MessageReaction[]
+  ratings          QuestionRating[]
+  coinTransactions CoinTransaction[]
+  purchases        Purchase[]
+  entitlements     Entitlement[]
+  boughtPacks      GroupPack[]
+  revealed         GroupQuestion[]  @relation("QuestionRevealer")
+  customQuestions  GroupQuestion[]  @relation("QuestionAuthor")
+  hostedQuickGames QuickGame[]
+  quickGamesPlayed QuickGamePlayer[]
+  referralsSent    Referral[]       @relation("ReferralInviter")
+  referralReceived Referral?        @relation("ReferralInvitee")
+  promoRedemptions PromoRedemption[]
+  supportTickets   SupportTicket[]
+  reports          Report[]
+  photoSubmissions PhotoSubmission[]
+  photoVotes       PhotoVote[]
+
+  @@index([createdAt])
+  @@index([lastSeenAt])
+}
+
+/// Linked Apple / Google sign-in (account recovery on a new phone).
+model AuthIdentity {
+  id             String       @id @default(uuid(7)) @db.Uuid
+  userId         String       @db.Uuid
+  provider       AuthProvider
+  providerUserId String
+  email          String?
+  createdAt      DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@index([userId])
+}
+
+model Device {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  userId     String   @db.Uuid
+  installId  String   @unique
+  platform   Platform
+  pushToken  String?
+  appVersion String?
+  locale     String?
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model RefreshToken {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  userId     String    @db.Uuid
+  tokenHash  String    @unique
+  deviceId   String?   @db.Uuid
+  createdAt  DateTime  @default(now())
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  replacedBy String?   @db.Uuid
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ───────────────────────────── Groups ─────────────────────────────
+
+model Group {
+  id                 String    @id @default(uuid(7)) @db.Uuid
+  name               String
+  /// Invite link code (spillit.app/j/<inviteCode>); rotatable.
+  inviteCode         String    @unique
+  /// Short human-typable ID for manual join requests.
+  shortId            String    @unique
+  adminId            String    @db.Uuid
+  /// Local time "HH:mm" in `timezone` when the daily slots are filled.
+  dailyTime          String
+  timezone           String
+  dailyTimeChangedAt DateTime?
+  /// EVERY_DAY or WEEKDAYS (Mon–Fri in `timezone`) — e.g. coworkers who only meet on workdays.
+  questionDays       QuestionDays @default(EVERY_DAY)
+  /// Last local date the dispatcher filled this group's slots (one dispatch per local day).
+  lastDispatchedDate DateTime?    @db.Date
+  allowAdult         Boolean   @default(false)
+  requireApproval    Boolean   @default(false)
+  isPremium          Boolean   @default(false)
+  locale             String    @default("en")
+  memberCount        Int       @default(0)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  lastActivityAt     DateTime  @default(now())
+  recapAnchorDate    DateTime  @db.Date
+  /// Tone of the free daily pool (PLAN §5.4): MILD = only MILD questions, NORMAL = MILD + NORMAL, SPICY = everything.
+  tone               QuestionTone @default(NORMAL)
+  deletedAt          DateTime?
+
+  admin        User            @relation("GroupAdmin", fields: [adminId], references: [id])
+  members      GroupMember[]
+  joinRequests JoinRequest[]
+  packs        GroupPack[]
+  questions    GroupQuestion[]
+  purchases    Purchase[]
+  entitlements Entitlement[]
+  referrals    Referral[]
+  recaps       Recap[]
+  tickets      SupportTicket[]
+  quickGames   QuickGame[]
+  weeklyAwards WeeklyAward[]
+  photoChallenges PhotoChallenge[]
+
+  @@index([dailyTime, timezone])
+}
+
+model GroupMember {
+  id               String     @id @default(uuid(7)) @db.Uuid
+  groupId          String     @db.Uuid
+  userId           String     @db.Uuid
+  nickname         String
+  role             MemberRole @default(MEMBER)
+  joinedAt         DateTime   @default(now())
+  leftAt           DateTime?
+  streak           Int        @default(0)
+  bestStreak       Int        @default(0)
+  /// Last group-local date the member answered the question of the day.
+  lastAnsweredDate DateTime?  @db.Date
+  /// Streak lost at the last close (PLAN §7.1 "Spasi streak"): restorable for limits.streakSaveHours.
+  lostStreak       Int?
+  /// forDate of the question of the day that was missed.
+  lostStreakDate   DateTime?  @db.Date
+  lostStreakAt     DateTime?
+  notifyDaily      Boolean    @default(true)
+  notifyChat       Boolean    @default(true)
+  notifyReminders  Boolean    @default(true)
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, userId])
+  @@index([userId])
+}
+
+model JoinRequest {
+  id          String            @id @default(uuid(7)) @db.Uuid
+  groupId     String            @db.Uuid
+  userId      String            @db.Uuid
+  /// Nickname the requester wants in the group (used when the request is accepted).
+  nickname    String
+  status      JoinRequestStatus @default(PENDING)
+  createdAt   DateTime          @default(now())
+  decidedAt   DateTime?
+  decidedById String?           @db.Uuid
+
+  group     Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user      User  @relation("JoinRequester", fields: [userId], references: [id], onDelete: Cascade)
+  decidedBy User? @relation("JoinDecider", fields: [decidedById], references: [id])
+
+  @@index([groupId, status])
+}
+
+// ───────────────────────────── Content ─────────────────────────────
+
+model PackSection {
+  id       String  @id @default(uuid(7)) @db.Uuid
+  key      String  @unique
+  /// i18n: { "en": "...", "bs": "..." }
+  name     Json
+  emoji    String?
+  order    Int     @default(0)
+  isActive Boolean @default(true)
+
+  packs Pack[]
+}
+
+model Pack {
+  id                   String    @id @default(uuid(7)) @db.Uuid
+  slug                 String    @unique
+  sectionId            String?   @db.Uuid
+  /// i18n json fields: { "en": "...", "bs": "..." }
+  name                 Json
+  subtitle             Json?
+  description          Json?
+  /// i18n: { "en": ["...", "...", "..."] }
+  examples             Json?
+  emoji                String?
+  iconUrl              String?
+  /// Card gradient, e.g. ["#FF4F4F", "#FF9A3D"]
+  color                Json?
+  priceCoins           Int       @default(5000)
+  iapProductId         String?
+  questionsPerPurchase Int       @default(20)
+  /// Questions opened per day per active GroupPack (one slot on the group screen, PLAN §3.6).
+  dailyQuota           Int       @default(1)
+  ageRating            AgeRating @default(ALL)
+  minMembers           Int       @default(3)
+  /// System pack: DAILY = the free "question of the day" pool.
+  isSystem             Boolean   @default(false)
+  /// DAILY = daily slot pack; QUICK = bought once per group, played only in quick games (PLAN §3.7).
+  mode                 PackMode  @default(DAILY)
+  isNew                Boolean   @default(false)
+  isOffer              Boolean   @default(false)
+  offerEndsAt          DateTime?
+  isActive             Boolean   @default(true)
+  order                Int       @default(0)
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  section    PackSection?       @relation(fields: [sectionId], references: [id])
+  templates  QuestionTemplate[]
+  groupPacks GroupPack[]
+  promoCodes PromoCode[]
+  quickGames QuickGame[]
+}
+
+model QuestionTemplate {
+  id          String       @id @default(uuid(7)) @db.Uuid
+  packId      String       @db.Uuid
+  type        QuestionType
+  /// i18n with placeholders {A} {B} {X}: { "en": "...", "bs": "..." }
+  text        Json
+  /// [{ "key": "yes", "emoji": "👍", "label": { "en": "Yes", "bs": "Da" } }]
+  options     Json?
+  isAnonymous Boolean      @default(false)
+  allowSelf   Boolean      @default(true)
+  minMembers  Int          @default(3)
+  ageRating   AgeRating    @default(ALL)
+  /// MILD = kind / neutral, NORMAL = teasing, SPICY = roast / embarrassing (PLAN §5.4).
+  tone        QuestionTone @default(NORMAL)
+  tags        String[]
+  weight      Float        @default(1)
+  ratingUp    Int          @default(0)
+  ratingDown  Int          @default(0)
+  timesUsed   Int          @default(0)
+  isActive    Boolean      @default(true)
+  /// Optional date (UTC midnight) on which this question is pinned as question of the day for all groups.
+  pinnedFor   DateTime?    @db.Date
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  pack      Pack             @relation(fields: [packId], references: [id], onDelete: Cascade)
+  questions GroupQuestion[]
+  ratings   QuestionRating[]
+
+  @@index([packId, isActive])
+  @@index([pinnedFor])
+}
+
+/// A pack unlocked for a group. Each active GroupPack is one question slot on the group screen (PLAN §3.6).
+model GroupPack {
+  id                 String   @id @default(uuid(7)) @db.Uuid
+  groupId            String   @db.Uuid
+  packId             String   @db.Uuid
+  boughtById         String?  @db.Uuid
+  paidWith           PaidWith
+  purchaseId         String?  @unique @db.Uuid
+  boughtAt           DateTime @default(now())
+  totalQuestions     Int
+  remainingQuestions Int
+
+  group     Group           @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  pack      Pack            @relation(fields: [packId], references: [id])
+  boughtBy  User?           @relation(fields: [boughtById], references: [id])
+  purchase  Purchase?       @relation(fields: [purchaseId], references: [id])
+  questions GroupQuestion[]
+
+  @@index([groupId, remainingQuestions])
+}
+
+// ───────────────────────────── Play ─────────────────────────────
+
+model GroupQuestion {
+  id           String         @id @default(uuid(7)) @db.Uuid
+  groupId      String         @db.Uuid
+  templateId   String?        @db.Uuid
+  groupPackId  String?        @db.Uuid
+  customById   String?        @db.Uuid
+  /// Quick game round this question belongs to (source = QUICK).
+  quickGameId  String?        @db.Uuid
+  source       QuestionSource
+  /// Which slot on the group screen this question fills (PLAN §3.6):
+  /// "DAILY", "PACK:<groupPackId>:<n>", "CUSTOM:<id>" or "QUICK:<gameId>:<n>". Unique per group-local day → idempotent dispatcher.
+  slotKey      String
+  /// Group-local calendar date (Group.timezone).
+  forDate      DateTime       @db.Date
+  status       QuestionStatus @default(WAITING)
+  type         QuestionType
+  /// Rendered text per locale with member names filled in.
+  renderedText Json
+  /// Rendered options: members / pairs / custom options.
+  options      Json
+  isAnonymous  Boolean        @default(false)
+  revealedById String?        @db.Uuid
+  revealedAt   DateTime?
+  createdAt    DateTime       @default(now())
+  openedAt     DateTime       @default(now())
+  closesAt     DateTime?
+  closedAt     DateTime?
+  answersCount Int            @default(0)
+  /// "Haven't voted yet" reminder (+N h after the question arrived) — sent once.
+  reminderSentAt      DateTime?
+  /// "Your streak expires soon" warning — sent once, shortly before closesAt.
+  streakWarningSentAt DateTime?
+  messagesCount       Int       @default(0)
+  /// "Pogodi ishod" (PLAN §3.9): set once the predictions of this CLOSED question were scored and paid.
+  predictionsSettledAt DateTime?
+
+  group      Group             @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  template   QuestionTemplate? @relation(fields: [templateId], references: [id])
+  groupPack  GroupPack?        @relation(fields: [groupPackId], references: [id])
+  customBy   User?             @relation("QuestionAuthor", fields: [customById], references: [id])
+  revealedBy User?             @relation("QuestionRevealer", fields: [revealedById], references: [id])
+  quickGame  QuickGame?        @relation(fields: [quickGameId], references: [id], onDelete: SetNull)
+  answers    Answer[]
+  messages   Message[]
+  ratings    QuestionRating[]
+
+  @@unique([groupId, forDate, slotKey])
+  @@index([groupId, status])
+  @@index([status, closesAt])
+  @@index([status, closedAt])
+  @@index([quickGameId])
+}
+
+/// Quick game (PLAN §3.7): the group admin plays a round of questions right now; results as soon as everyone voted.
+/// One active game (LOBBY / PLAYING) per group — enforced with a row lock on the group when creating.
+model QuickGame {
+  id                String          @id @default(uuid(7)) @db.Uuid
+  groupId           String          @db.Uuid
+  packId            String          @db.Uuid
+  hostId            String          @db.Uuid
+  status            QuickGameStatus @default(LOBBY)
+  mode              QuickGameMode   @default(CLASSIC)
+  /// HOT_SEAT: the member every question is about (plain id, no FK).
+  targetUserId      String?         @db.Uuid
+  /// Guests (PLAN §3.12): short code of the web join link spillit.app/q/<joinCode>; null = no guest link.
+  joinCode          String?         @unique
+  allowGuests       Boolean         @default(false)
+  /// Questions in this round (5 / 10 / 15, capped by the pack's playable pool).
+  questionCount     Int
+  /// 0-based index of the current question; -1 in the lobby.
+  currentIndex      Int             @default(-1)
+  /// The GroupQuestion being played (plain id, no FK — GroupQuestion already points at the game).
+  currentQuestionId String?         @db.Uuid
+  lastActivityAt    DateTime        @default(now())
+  startedAt         DateTime?
+  finishedAt        DateTime?
+  createdAt         DateTime        @default(now())
+
+  group     Group             @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  pack      Pack              @relation(fields: [packId], references: [id])
+  host      User              @relation(fields: [hostId], references: [id], onDelete: Cascade)
+  players   QuickGamePlayer[]
+  questions GroupQuestion[]
+
+  @@index([groupId, status])
+  @@index([status, lastActivityAt])
+}
+
+model QuickGamePlayer {
+  gameId   String   @db.Uuid
+  userId   String   @db.Uuid
+  joinedAt DateTime @default(now())
+  /// Guest (PLAN §3.12): a player who is NOT a group member, joined in the browser with this nickname.
+  guestNickname String?
+  /// Guest removed by the host: no longer counted or allowed to vote.
+  removedAt     DateTime?
+
+  game QuickGame @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, userId])
+  @@index([userId])
+}
+
+model Answer {
+  id              String   @id @default(uuid(7)) @db.Uuid
+  groupQuestionId String   @db.Uuid
+  userId          String   @db.Uuid
+  /// Selected option keys / member ids / team assignment.
+  choice          Json
+  /// "Pogodi ishod" (PLAN §3.9): option key the voter thinks will win; scored when the question closes.
+  prediction        String?
+  /// null until settled (or when the result was void: no votes / hidden anonymous aggregate).
+  predictionCorrect Boolean?
+  createdAt       DateTime @default(now())
+
+  groupQuestion GroupQuestion @relation(fields: [groupQuestionId], references: [id], onDelete: Cascade)
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupQuestionId, userId])
+  @@index([userId])
+}
+
+model Message {
+  id              String    @id @default(uuid(7)) @db.Uuid
+  groupQuestionId String    @db.Uuid
+  userId          String?   @db.Uuid
+  text            String?
+  gifUrl          String?
+  gifProvider     String?
+  gifWidth        Int?
+  gifHeight       Int?
+  replyToId       String?   @db.Uuid
+  createdAt       DateTime  @default(now())
+  deletedAt       DateTime?
+
+  groupQuestion GroupQuestion     @relation(fields: [groupQuestionId], references: [id], onDelete: Cascade)
+  user          User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+  replyTo       Message?          @relation("MessageReplies", fields: [replyToId], references: [id])
+  replies       Message[]         @relation("MessageReplies")
+  reactions     MessageReaction[]
+
+  @@index([groupQuestionId, createdAt])
+}
+
+model MessageReaction {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  messageId String   @db.Uuid
+  userId    String   @db.Uuid
+  emoji     String
+  createdAt DateTime @default(now())
+
+  message Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId, emoji])
+}
+
+model QuestionRating {
+  id              String   @id @default(uuid(7)) @db.Uuid
+  groupQuestionId String   @db.Uuid
+  templateId      String?  @db.Uuid
+  userId          String   @db.Uuid
+  /// +1 or -1
+  value           Int
+  createdAt       DateTime @default(now())
+
+  groupQuestion GroupQuestion     @relation(fields: [groupQuestionId], references: [id], onDelete: Cascade)
+  template      QuestionTemplate? @relation(fields: [templateId], references: [id])
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupQuestionId, userId])
+}
+
+// ───────────────────────────── Economy ─────────────────────────────
+
+/// Coin ledger. Balance = sum(amount); cached on User.coinBalance inside the same DB transaction.
+model CoinTransaction {
+  id             String     @id @default(uuid(7)) @db.Uuid
+  userId         String     @db.Uuid
+  amount         Int
+  reason         CoinReason
+  refType        String?
+  refId          String?
+  /// Idempotency key (webhook event id, ad SSV transaction id, ...).
+  idempotencyKey String?    @unique
+  balanceAfter   Int
+  createdAt      DateTime   @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([reason, createdAt])
+}
+
+model Purchase {
+  id            String         @id @default(uuid(7)) @db.Uuid
+  userId        String         @db.Uuid
+  groupId       String?        @db.Uuid
+  store         Store
+  productId     String
+  productType   ProductType
+  transactionId String         @unique
+  priceAmount   Decimal?       @db.Decimal(12, 2)
+  currency      String?
+  priceUsd      Decimal?       @db.Decimal(12, 2)
+  country       String?
+  status        PurchaseStatus @default(COMPLETED)
+  rcEventId     String?        @unique
+  createdAt     DateTime       @default(now())
+  refundedAt    DateTime?
+
+  user      User       @relation(fields: [userId], references: [id])
+  group     Group?     @relation(fields: [groupId], references: [id])
+  groupPack GroupPack?
+
+  @@index([createdAt])
+  @@index([userId])
+}
+
+model Entitlement {
+  id        String          @id @default(uuid(7)) @db.Uuid
+  userId    String?         @db.Uuid
+  groupId   String?         @db.Uuid
+  type      EntitlementType
+  source    PremiumSource
+  grantedAt DateTime        @default(now())
+  revokedAt DateTime?
+
+  user  User?  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group Group? @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([groupId])
+}
+
+model Referral {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  inviterId   String    @db.Uuid
+  inviteeId   String    @unique @db.Uuid
+  groupId     String?   @db.Uuid
+  createdAt   DateTime  @default(now())
+  qualifiedAt DateTime?
+  rewardedAt  DateTime?
+
+  inviter User   @relation("ReferralInviter", fields: [inviterId], references: [id], onDelete: Cascade)
+  invitee User   @relation("ReferralInvitee", fields: [inviteeId], references: [id], onDelete: Cascade)
+  group   Group? @relation(fields: [groupId], references: [id], onDelete: SetNull)
+
+  @@index([inviterId])
+}
+
+model PromoCode {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  code      String    @unique
+  coins     Int?
+  packId    String?   @db.Uuid
+  premium   Boolean   @default(false)
+  maxUses   Int       @default(1)
+  usedCount Int       @default(0)
+  expiresAt DateTime?
+  createdAt DateTime  @default(now())
+
+  pack        Pack?             @relation(fields: [packId], references: [id])
+  redemptions PromoRedemption[]
+}
+
+model PromoRedemption {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  promoCodeId String   @db.Uuid
+  userId      String   @db.Uuid
+  createdAt   DateTime @default(now())
+
+  promoCode PromoCode @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([promoCodeId, userId])
+}
+
+// ───────────────────────────── Recap ─────────────────────────────
+
+model Recap {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  groupId     String   @db.Uuid
+  periodStart DateTime @db.Date
+  periodEnd   DateTime @db.Date
+  data        Json
+  createdAt   DateTime @default(now())
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, periodStart])
+}
+
+/// Weekly awards (PLAN §3.10): Monday–Sunday of the group's local week, generated on Sunday evening.
+model WeeklyAward {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  groupId   String   @db.Uuid
+  /// Monday (group-local date).
+  weekStart DateTime @db.Date
+  /// Exclusive: the following Monday.
+  weekEnd   DateTime @db.Date
+  /// Only user ids + numbers (nicknames are resolved when read, like Recap.data).
+  data      Json
+  createdAt DateTime @default(now())
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, weekStart])
+}
+
+// ───────────────────────────── Photo challenge (PLAN §3.13) ─────────────────────────────
+
+/// Prompt pool for the weekly photo challenge (seeded from content/photo-prompts.json).
+model PhotoPrompt {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  key       String   @unique
+  /// i18n: { "en": "...", "bs": "..." }
+  text      Json
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+/// One photo challenge per group per local day (in practice once a week). Members submit one photo and give one vote.
+model PhotoChallenge {
+  id                 String               @id @default(uuid(7)) @db.Uuid
+  groupId            String               @db.Uuid
+  /// Group-local calendar date.
+  forDate            DateTime             @db.Date
+  promptKey          String
+  /// Snapshot of the prompt text: { "en": "...", "bs": "..." }
+  prompt             Json
+  status             PhotoChallengeStatus @default(OPEN)
+  closesAt           DateTime
+  closedAt           DateTime?
+  /// Set at close when there is a winner (plain id, no FK).
+  winnerSubmissionId String?              @db.Uuid
+  submissionsCount   Int                  @default(0)
+  createdAt          DateTime             @default(now())
+
+  group       Group             @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  submissions PhotoSubmission[]
+  votes       PhotoVote[]
+
+  @@unique([groupId, forDate])
+  @@index([status, closesAt])
+}
+
+model PhotoSubmission {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  challengeId String    @db.Uuid
+  userId      String    @db.Uuid
+  imageUrl    String
+  width       Int
+  height      Int
+  votesCount  Int       @default(0)
+  createdAt   DateTime  @default(now())
+  /// Removed by moderation (dashboard) — hidden everywhere, file deleted.
+  removedAt   DateTime?
+
+  challenge PhotoChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  votes     PhotoVote[]
+
+  @@unique([challengeId, userId])
+  @@index([userId])
+}
+
+/// One (changeable) vote per member per challenge.
+model PhotoVote {
+  challengeId  String   @db.Uuid
+  userId       String   @db.Uuid
+  submissionId String   @db.Uuid
+  createdAt    DateTime @default(now())
+
+  challenge  PhotoChallenge  @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  submission PhotoSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@id([challengeId, userId])
+  @@index([submissionId])
+}
+
+// ───────────────────────────── Support & moderation ─────────────────────────────
+
+model SupportTicket {
+  id              String         @id @default(uuid(7)) @db.Uuid
+  userId          String?        @db.Uuid
+  /// Contact email for tickets from the web (e.g. /delete-account) without an app session.
+  contactEmail    String?
+  category        TicketCategory
+  subject         String
+  status          TicketStatus   @default(OPEN)
+  priority        TicketPriority @default(NORMAL)
+  appVersion      String?
+  platform        Platform?
+  deviceInfo      Json?
+  groupId         String?        @db.Uuid
+  refType         String?
+  refId           String?
+  assignedAdminId String?        @db.Uuid
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  lastMessageAt   DateTime       @default(now())
+
+  user          User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  group         Group?           @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  assignedAdmin AdminUser?       @relation(fields: [assignedAdminId], references: [id])
+  messages      SupportMessage[]
+
+  @@index([status, lastMessageAt])
+  @@index([userId])
+}
+
+model SupportMessage {
+  id          String            @id @default(uuid(7)) @db.Uuid
+  ticketId    String            @db.Uuid
+  authorType  MessageAuthorType
+  authorId    String?           @db.Uuid
+  text        String
+  /// Internal note visible only in the dashboard.
+  isInternal  Boolean           @default(false)
+  attachments Json?
+  createdAt   DateTime          @default(now())
+  readAt      DateTime?
+
+  ticket SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId, createdAt])
+}
+
+model Report {
+  id         String           @id @default(uuid(7)) @db.Uuid
+  reporterId String           @db.Uuid
+  targetType ReportTargetType
+  targetId   String
+  reason     String
+  status     ReportStatus     @default(OPEN)
+  createdAt  DateTime         @default(now())
+  resolvedAt DateTime?
+
+  reporter User @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
+}
+
+model BannedWord {
+  id     String @id @default(uuid(7)) @db.Uuid
+  locale String
+  word   String
+
+  @@unique([locale, word])
+}
+
+// ───────────────────────────── Admin ─────────────────────────────
+
+model AdminUser {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  email        String    @unique
+  passwordHash String
+  role         AdminRole @default(SUPPORT)
+  totpSecret   String?
+  createdAt    DateTime  @default(now())
+  lastLoginAt  DateTime?
+  disabledAt   DateTime?
+
+  auditLogs AuditLog[]
+  tickets   SupportTicket[]
+}
+
+model AuditLog {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  adminId   String   @db.Uuid
+  action    String
+  entity    String
+  entityId  String?
+  diff      Json?
+  createdAt DateTime @default(now())
+
+  admin AdminUser @relation(fields: [adminId], references: [id])
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+}
+
+/// Support macros: saved replies admins insert into a ticket answer (PLAN §10.6).
+model SavedReply {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  title     String
+  body      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Broadcast {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  title       String
+  body        String
+  /// Audience filter: { locale?, platform?, premium?, inactiveDays? }
+  audience    Json
+  scheduledAt DateTime?
+  sentAt      DateTime?
+  sentCount   Int       @default(0)
+  createdAt   DateTime  @default(now())
+}
+
+/// Runtime config served by GET /v1/config (prices, rewards, limits, ads, minAppVersion, feature flags).
+model AppConfig {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+/// Nightly aggregates for the dashboard.
+model DailyStats {
+  date          DateTime @id @db.Date
+  dau           Int      @default(0)
+  newUsers      Int      @default(0)
+  newGroups     Int      @default(0)
+  answers       Int      @default(0)
+  revenueUsd    Decimal  @default(0) @db.Decimal(12, 2)
+  rewardedAds   Int      @default(0)
+  coinsIssued   Int      @default(0)
+  coinsSpent    Int      @default(0)
+  createdAt     DateTime @default(now())
+}

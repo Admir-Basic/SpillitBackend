@@ -1,0 +1,261 @@
+{
+  "slug": "quick-office",
+  "isSystem": false,
+  "section": "quick-play",
+  "mode": "QUICK",
+  "emoji": "☕",
+  "color": ["#FFB86B", "#5B6CFF"],
+  "priceCoins": 4000,
+  "iapProductId": "pack_quick_office",
+  "questionsPerPurchase": 60,
+  "dailyQuota": 1,
+  "ageRating": "ALL",
+  "minMembers": 3,
+  "isNew": true,
+  "name": { "en": "Coffee break", "bs": "Pauza za kafu" },
+  "subtitle": { "en": "Work-safe fun for the whole team", "bs": "Zabava za cijeli tim, bez neugodnih pitanja" },
+  "description": {
+    "en": "Quick questions for colleagues — perfect for a team lunch, the office party or a coffee break. Funny, friendly and safe to play in front of the boss.",
+    "bs": "Brza pitanja za kolege — idealna za timski ručak, proslavu firme ili pauzu za kafu. Smiješna, prijateljska i sigurna za igranje pred šefom."
+  },
+  "examples": {
+    "en": [
+      "Who says \"quick question\" and then talks for half an hour?",
+      "Who could fix the printer with one well-aimed kick?",
+      "Would you rather have endless meetings or endless emails?"
+    ],
+    "bs": [
+      "Ko kaže \"samo kratko pitanje\" pa priča pola sata?",
+      "Ko bi popravio printer jednim dobro odmjerenim udarcem?",
+      "Šta bi radije: beskrajne sastanke ili beskrajne mejlove?"
+    ]
+  },
+  "questions": [
+    { "type": "PICK_ONE", "text": { "en": "Who has the messiest desk?", "bs": "Ko ima najneuredniji radni sto?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who has a secret chocolate stash at work?", "bs": "Ko na poslu ima tajnu zalihu čokolade?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would survive a whole workday without internet?", "bs": "Ko bi preživio cijeli radni dan bez interneta?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who says \"quick question\" and then talks for half an hour?", "bs": "Ko kaže \"samo kratko pitanje\" pa priča pola sata?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who knows where absolutely everything in the office is?", "bs": "Ko zna gdje je baš sve u kancelariji?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would win an office chair race?", "bs": "Ko bi pobijedio u trci kancelarijskim stolicama?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who forgets their password every single Monday?", "bs": "Ko svakog ponedjeljka zaboravi svoju šifru?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who could fix the printer with one well-aimed kick?", "bs": "Ko bi popravio printer jednim dobro odmjerenim udarcem?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who is first in the office every morning?", "bs": "Ko svako jutro prvi stigne na posao?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who has the loudest keyboard?", "bs": "Ko ima najglasniju tastaturu?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would turn a coffee break into a lecture?", "bs": "Ko bi pauzu za kafu pretvorio u predavanje?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who uses the most emojis in the work chat?", "bs": "Ko koristi najviše emojija u poslovnom chatu?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who always grabs the best chair in the meeting room?", "bs": "Ko uvijek zauzme najbolju stolicu u sali za sastanke?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would sign up for every training course going?", "bs": "Ko bi se prijavio na baš svaku edukaciju?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would win the office bake-off?", "bs": "Ko bi pobijedio na takmičenju u pečenju kolača u firmi?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would organise the office Secret Santa?", "bs": "Ko bi organizovao tajnog Djeda Mraza u firmi?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who has the most colourful sticky notes?", "bs": "Ko ima najšarenije papiriće za podsjetnike?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would make a spreadsheet to plan their holiday?", "bs": "Ko bi napravio Excel tabelu za planiranje godišnjeg?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who could explain what we do to their grandma?", "bs": "Ko bi baki najbolje objasnio čime se mi bavimo?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who replies \"noted\" to absolutely everything?", "bs": "Ko na sve odgovara sa \"primljeno k znanju\"?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would decorate the office first for the holidays?", "bs": "Ko bi prvi okitio kancelariju za praznike?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would lose the office keys?", "bs": "Ko bi izgubio ključeve od kancelarije?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would win an award for the best mood on the team?", "bs": "Ko bi dobio nagradu za najbolje raspoloženje u timu?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who could sit through a three-hour meeting without yawning?", "bs": "Ko bi izdržao trosatni sastanak bez zijevanja?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would be the calmest during a fire drill?", "bs": "Ko bi bio najsmireniji na vježbi evakuacije?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who always has a spare phone charger?", "bs": "Ko uvijek ima rezervni punjač za mobitel?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who brings the best-smelling lunch?", "bs": "Ko donosi ručak koji najljepše miriše?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who writes emails that need a summary?", "bs": "Ko piše mejlove kojima treba sažetak?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who has the most complicated coffee order?", "bs": "Ko naručuje najkomplikovaniju kafu?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would become the boss's favourite within a week?", "bs": "Ko bi za sedmicu postao šefov miljenik?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would be the best mentor for a new colleague?", "bs": "Ko bi bio najbolji mentor novom kolegi?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would clean the office fridge without being asked?", "bs": "Ko bi očistio frižider u kancelariji, a da niko ne traži?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would win a typing speed contest?", "bs": "Ko bi pobijedio u takmičenju u brzom kucanju?" } },
+    {
+      "type": "YES_NO", "isAnonymous": true,
+      "text": { "en": "Have you ever pretended to type when the boss walked by?", "bs": "Je li ti se ikad desilo da glumiš kucanje kad prođe šef?" },
+      "options": [
+        { "key": "yes", "emoji": "⌨️", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Do you eat lunch at your desk?", "bs": "Ručaš li za radnim stolom?" },
+      "options": [
+        { "key": "yes", "emoji": "🥪", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🚶", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "tone": "MILD", "isAnonymous": true,
+      "text": { "en": "Have you ever posted a message in the wrong work chat?", "bs": "Je li ti se ikad desilo da poruku pošalješ u pogrešan poslovni chat?" },
+      "options": [
+        { "key": "yes", "emoji": "🙈", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😎", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Do you read work emails on holiday?", "bs": "Čitaš li poslovne mejlove na godišnjem?" },
+      "options": [
+        { "key": "yes", "emoji": "📧", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🏖️", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "isAnonymous": true,
+      "text": { "en": "Have you ever hidden in the bathroom just for a break?", "bs": "Je li ti se ikad desilo da se skloniš u WC samo da predahneš?" },
+      "options": [
+        { "key": "yes", "emoji": "🚽", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "isAnonymous": true,
+      "text": { "en": "Have you ever forgotten a colleague's name?", "bs": "Je li ti se ikad desilo da zaboraviš ime kolege?" },
+      "options": [
+        { "key": "yes", "emoji": "🫣", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🧠", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Do you use dark mode on everything?", "bs": "Koristiš li tamni način rada na svemu?" },
+      "options": [
+        { "key": "yes", "emoji": "🌙", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "☀️", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have endless meetings or endless emails?", "bs": "Šta bi radije: beskrajne sastanke ili beskrajne mejlove?" },
+      "options": [
+        { "key": "meetings", "emoji": "📅", "label": { "en": "Endless meetings", "bs": "Beskrajni sastanci" } },
+        { "key": "emails", "emoji": "📧", "label": { "en": "Endless emails", "bs": "Beskrajni mejlovi" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather start at 6 a.m. or work until 10 p.m.?", "bs": "Šta bi radije: počinjati u 6 ujutro ili raditi do 10 navečer?" },
+      "options": [
+        { "key": "early", "emoji": "🌅", "label": { "en": "Start at 6 a.m.", "bs": "Od 6 ujutro" } },
+        { "key": "late", "emoji": "🌃", "label": { "en": "Until 10 p.m.", "bs": "Do 10 navečer" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have a nap room or a free gym at work?", "bs": "Šta bi radije na poslu: sobu za spavanje ili besplatnu teretanu?" },
+      "options": [
+        { "key": "nap", "emoji": "😴", "label": { "en": "Nap room", "bs": "Soba za spavanje" } },
+        { "key": "gym", "emoji": "🏋️", "label": { "en": "Free gym", "bs": "Besplatna teretana" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather present to 500 people or to the CEO alone?", "bs": "Šta bi radije: prezentaciju pred 500 ljudi ili nasamo pred direktorom?" },
+      "options": [
+        { "key": "crowd", "emoji": "🎤", "label": { "en": "500 people", "bs": "Pred 500 ljudi" } },
+        { "key": "ceo", "emoji": "👔", "label": { "en": "Just the CEO", "bs": "Samo pred direktorom" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather get free lunch or free coffee forever?", "bs": "Šta bi radije zauvijek: besplatan ručak ili besplatnu kafu?" },
+      "options": [
+        { "key": "lunch", "emoji": "🍱", "label": { "en": "Free lunch", "bs": "Besplatan ručak" } },
+        { "key": "coffee", "emoji": "☕", "label": { "en": "Free coffee", "bs": "Besplatna kafa" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather sit by the window or by the kitchen?", "bs": "Šta bi radije: sto pored prozora ili pored kuhinje?" },
+      "options": [
+        { "key": "window", "emoji": "🪟", "label": { "en": "By the window", "bs": "Pored prozora" } },
+        { "key": "kitchen", "emoji": "🍪", "label": { "en": "By the kitchen", "bs": "Pored kuhinje" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather always have your camera on or never speak in calls?", "bs": "Šta bi radije: uvijek uključenu kameru ili da nikad ne pričaš na pozivima?" },
+      "options": [
+        { "key": "camera", "emoji": "📹", "label": { "en": "Camera always on", "bs": "Kamera uvijek uključena" } },
+        { "key": "silent", "emoji": "🤐", "label": { "en": "Never speak", "bs": "Nikad ne pričati" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather get a standing desk or a massage chair?", "bs": "Šta bi radije: sto za rad na stojećki ili masažnu stolicu?" },
+      "options": [
+        { "key": "standing", "emoji": "🧍", "label": { "en": "Standing desk", "bs": "Sto na stojećki" } },
+        { "key": "massage", "emoji": "💆", "label": { "en": "Massage chair", "bs": "Masažna stolica" } }
+      ]
+    },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} or {B}: who wins a paper-plane contest?", "bs": "{A} ili {B}: ko pobjeđuje u bacanju papirnih aviončića?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} or {B}: who has the tidier inbox?", "bs": "{A} ili {B}: ko ima uredniji inbox?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} or {B}: who finds a free parking spot first?", "bs": "{A} ili {B}: ko prvi nađe slobodno parking mjesto?" } },
+    { "type": "DUEL_1V1", "text": { "en": "{A} or {B}: who gives the better presentation?", "bs": "{A} ili {B}: ko drži bolju prezentaciju?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} or {B}: who takes better meeting notes?", "bs": "{A} ili {B}: ko vodi bolje bilješke na sastanku?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} or {B}: who survives Monday morning better?", "bs": "{A} ili {B}: ko bolje preživi ponedjeljak ujutro?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} or {B}: who survives a day on the support hotline?", "bs": "{A} ili {B}: ko bi preživio dan na korisničkoj podršci?" } },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} runs the next team meeting. How does it go?", "bs": "{X} vodi sljedeći sastanak tima. Kako prolazi?" },
+      "options": [
+        { "key": "fast", "emoji": "⏱️", "label": { "en": "Done in 10 minutes", "bs": "Gotovo za 10 minuta" } },
+        { "key": "game", "emoji": "🎲", "label": { "en": "Opens with an icebreaker game", "bs": "Počne igrom za opuštanje" } },
+        { "key": "snacks", "emoji": "🍩", "label": { "en": "Brings snacks and slides", "bs": "Donese grickalice i slajdove" } },
+        { "key": "long", "emoji": "⏳", "label": { "en": "Runs an hour over", "bs": "Otegne se sat duže" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} is invited to the boss's birthday. What happens?", "bs": "{X} dobije poziv na šefov rođendan. Šta se dešava?" },
+      "options": [
+        { "key": "gift", "emoji": "🎁", "label": { "en": "Brings the best gift", "bs": "Donese najbolji poklon" } },
+        { "key": "song", "emoji": "🎶", "label": { "en": "Leads the birthday song", "bs": "Predvodi pjevanje \"Sretan rođendan\"" } },
+        { "key": "quick", "emoji": "🏃", "label": { "en": "Stays for five minutes", "bs": "Ostane pet minuta" } },
+        { "key": "family", "emoji": "🤝", "label": { "en": "Befriends the boss's whole family", "bs": "Sprijatelji se s cijelom šefovom porodicom" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} picks where the team goes for lunch. Where do we end up?", "bs": "{X} bira gdje tim ide na ručak. Gdje završimo?" },
+      "options": [
+        { "key": "same", "emoji": "🔁", "label": { "en": "The same place as always", "bs": "Isto mjesto kao i uvijek" } },
+        { "key": "new", "emoji": "✨", "label": { "en": "The new place everyone talks about", "bs": "Novo mjesto o kojem svi pričaju" } },
+        { "key": "street", "emoji": "🚚", "label": { "en": "A street-food truck", "bs": "Ulična hrana iz kombija" } },
+        { "key": "delivery", "emoji": "📦", "label": { "en": "Orders in, nobody leaves", "bs": "Naruči dostavu, niko ne izlazi" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} has to give a speech at the company celebration. How does it go?", "bs": "{X} mora održati govor na proslavi firme. Kako prolazi?" },
+      "options": [
+        { "key": "tears", "emoji": "🥹", "label": { "en": "Moves everyone to tears", "bs": "Rasplače sve prisutne" } },
+        { "key": "comedy", "emoji": "😂", "label": { "en": "Pure stand-up comedy", "bs": "Čisti stand-up" } },
+        { "key": "thanks", "emoji": "🙏", "label": { "en": "Thanks everyone by name", "bs": "Zahvali svima poimenično" } },
+        { "key": "short", "emoji": "⚡", "label": { "en": "Over in ten seconds", "bs": "Gotovo za deset sekundi" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} gets a new colleague at the next desk. What happens?", "bs": "{X} dobije novog kolegu za susjednim stolom. Šta se dešava?" },
+      "options": [
+        { "key": "friends", "emoji": "🤝", "label": { "en": "Best friends by Friday", "bs": "Do petka najbolji prijatelji" } },
+        { "key": "guide", "emoji": "🧭", "label": { "en": "Shows them every shortcut", "bs": "Pokaže mu sve prečice" } },
+        { "key": "headphones", "emoji": "🎧", "label": { "en": "Headphones on, not a word", "bs": "Slušalice na uši, ni riječi" } },
+        { "key": "story", "emoji": "📖", "label": { "en": "Knows their life story by lunch", "bs": "Do ručka zna cijelu njegovu životnu priču" } }
+      ]
+    }
+  ]
+}

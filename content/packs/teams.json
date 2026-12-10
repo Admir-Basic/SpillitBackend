@@ -1,0 +1,454 @@
+{
+  "slug": "teams",
+  "isSystem": false,
+  "section": "new-modes",
+  "emoji": "🛡️",
+  "color": ["#FF6D00", "#FFD600"],
+  "priceCoins": 5000,
+  "iapProductId": "pack_teams",
+  "questionsPerPurchase": 15,
+  "dailyQuota": 1,
+  "ageRating": "ALL",
+  "minMembers": 4,
+  "isNew": false,
+  "name": { "en": "Teams", "bs": "Timovi" },
+  "subtitle": { "en": "Split the group in two — pick a side for everyone", "bs": "Podijeli ekipu na dva tima — svakome odredi stranu" },
+  "description": {
+    "en": "Every question splits your group into two camps. Heroes or villains, cat people or dog people — who ends up where?",
+    "bs": "Svako pitanje dijeli ekipu na dva tabora. Heroji ili negativci, mačke ili psi — ko završi gdje?"
+  },
+  "examples": {
+    "en": [
+      "Heist movie: who's on the crew and who's the police?",
+      "Pineapple on pizza: yes or never?",
+      "Alien invasion: who welcomes them and who fights back?"
+    ],
+    "bs": [
+      "Film o pljački: ko je u ekipi, a ko je policija?",
+      "Ananas na pizzi: da ili nikad?",
+      "Invazija vanzemaljaca: ko ih dočekuje, a ko se bori?"
+    ]
+  },
+  "questions": [
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Heist movie: who's on the crew and who's the police?", "bs": "Film o pljački: ko je u ekipi, a ko je policija?" },
+      "options": [
+        { "key": "crew", "emoji": "🦹", "label": { "en": "The crew", "bs": "Ekipa pljačkaša" } },
+        { "key": "police", "emoji": "🚓", "label": { "en": "The police", "bs": "Policija" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Horror movie: who survives and who doesn't make it past the opening scene?", "bs": "Horor film: ko preživi, a ko ne preživi ni prvu scenu?" },
+      "options": [
+        { "key": "survivors", "emoji": "🔦", "label": { "en": "Survivors", "bs": "Preživjeli" } },
+        { "key": "victims", "emoji": "👻", "label": { "en": "First victims", "bs": "Prve žrtve" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Split the crew: cat people vs dog people", "bs": "Podijeli ekipu: ljubitelji mačaka protiv ljubitelja pasa" },
+      "options": [
+        { "key": "cats", "emoji": "🐈", "label": { "en": "Cat people", "bs": "Ljubitelji mačaka" } },
+        { "key": "dogs", "emoji": "🐕", "label": { "en": "Dog people", "bs": "Ljubitelji pasa" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Holiday time: team beach vs team mountains", "bs": "Vrijeme za odmor: tim more protiv tima planina" },
+      "options": [
+        { "key": "beach", "emoji": "🏖️", "label": { "en": "Team beach", "bs": "Tim more" } },
+        { "key": "mountains", "emoji": "🏔️", "label": { "en": "Team mountains", "bs": "Tim planina" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Snack attack: sweet tooth vs savoury fans", "bs": "Napad gladi: slatkoljupci protiv ljubitelja slanog" },
+      "options": [
+        { "key": "sweet", "emoji": "🍩", "label": { "en": "Sweet tooth", "bs": "Slatko" } },
+        { "key": "savoury", "emoji": "🥨", "label": { "en": "Savoury", "bs": "Slano" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Pineapple on pizza: yes or never?", "bs": "Ananas na pizzi: da ili nikad?" },
+      "options": [
+        { "key": "yes", "emoji": "🍍", "label": { "en": "Yes, please", "bs": "Da, molim" } },
+        { "key": "never", "emoji": "🚫", "label": { "en": "Never", "bs": "Nikad" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Split the crew: texters vs callers", "bs": "Podijeli ekipu: oni koji pišu protiv onih koji zovu" },
+      "options": [
+        { "key": "texters", "emoji": "💬", "label": { "en": "Texters", "bs": "Pišu poruke" } },
+        { "key": "callers", "emoji": "📞", "label": { "en": "Callers", "bs": "Zovu" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Shower time: morning people vs evening people", "bs": "Tuširanje: jutarnji tim protiv večernjeg tima" },
+      "options": [
+        { "key": "morning", "emoji": "🌞", "label": { "en": "Morning shower", "bs": "Ujutro" } },
+        { "key": "evening", "emoji": "🌙", "label": { "en": "Evening shower", "bs": "Navečer" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Fantasy war: wizards vs warriors", "bs": "Fantazijski rat: čarobnjaci protiv ratnika" },
+      "options": [
+        { "key": "wizards", "emoji": "🧙", "label": { "en": "Wizards", "bs": "Čarobnjaci" } },
+        { "key": "warriors", "emoji": "⚔️", "label": { "en": "Warriors", "bs": "Ratnici" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "High seas: who are the pirates and who is the navy?", "bs": "Otvoreno more: ko su pirati, a ko mornarica?" },
+      "options": [
+        { "key": "pirates", "emoji": "🏴‍☠️", "label": { "en": "Pirates", "bs": "Pirati" } },
+        { "key": "navy", "emoji": "⚓", "label": { "en": "Navy", "bs": "Mornarica" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Alien invasion: who welcomes them and who fights back?", "bs": "Invazija vanzemaljaca: ko ih dočekuje, a ko se bori?" },
+      "options": [
+        { "key": "welcome", "emoji": "👽", "label": { "en": "Welcome committee", "bs": "Odbor za doček" } },
+        { "key": "resistance", "emoji": "🛡️", "label": { "en": "Resistance", "bs": "Pokret otpora" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Comic book world: superheroes vs villains", "bs": "Svijet stripa: superheroji protiv negativaca" },
+      "options": [
+        { "key": "heroes", "emoji": "🦸", "label": { "en": "Superheroes", "bs": "Superheroji" } },
+        { "key": "villains", "emoji": "🦹", "label": { "en": "Villains", "bs": "Negativci" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Bedroom check: creative chaos vs spotless", "bs": "Provjera sobe: kreativni haos protiv sobe kao iz kataloga" },
+      "options": [
+        { "key": "chaos", "emoji": "🌪️", "label": { "en": "Creative chaos", "bs": "Kreativni haos" } },
+        { "key": "spotless", "emoji": "✨", "label": { "en": "Spotless", "bs": "Kao iz kataloga" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Split the crew: summer lovers vs winter lovers", "bs": "Podijeli ekipu: ljubitelji ljeta protiv ljubitelja zime" },
+      "options": [
+        { "key": "summer", "emoji": "☀️", "label": { "en": "Summer", "bs": "Ljeto" } },
+        { "key": "winter", "emoji": "⛄", "label": { "en": "Winter", "bs": "Zima" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Story time: book first or movie first?", "bs": "Vrijeme za priču: prvo knjiga ili prvo film?" },
+      "options": [
+        { "key": "book", "emoji": "📚", "label": { "en": "Book first", "bs": "Prvo knjiga" } },
+        { "key": "movie", "emoji": "🎬", "label": { "en": "Movie first", "bs": "Prvo film" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Payday: spenders vs savers", "bs": "Dan plate: oni koji troše protiv onih koji štede" },
+      "options": [
+        { "key": "spenders", "emoji": "🛍️", "label": { "en": "Spenders", "bs": "Troše" } },
+        { "key": "savers", "emoji": "🐷", "label": { "en": "Savers", "bs": "Štede" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Lost in the woods: follow the map or follow your gut?", "bs": "Izgubljeni u šumi: pratiš mapu ili osjećaj?" },
+      "options": [
+        { "key": "map", "emoji": "🗺️", "label": { "en": "Follow the map", "bs": "Mapa" } },
+        { "key": "gut", "emoji": "🧭", "label": { "en": "Follow the gut", "bs": "Osjećaj" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "At the party: dance floor crew vs bar crew", "bs": "Na žurci: ekipa s plesnog podija protiv ekipe sa šanka" },
+      "options": [
+        { "key": "dancefloor", "emoji": "💃", "label": { "en": "Dance floor", "bs": "Plesni podij" } },
+        { "key": "bar", "emoji": "🍹", "label": { "en": "At the bar", "bs": "Za šankom" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Spice level: team extra hot vs team mild", "bs": "Ljutina: tim extra ljuto protiv tima blago" },
+      "options": [
+        { "key": "hot", "emoji": "🌶️", "label": { "en": "Extra hot", "bs": "Extra ljuto" } },
+        { "key": "mild", "emoji": "🥛", "label": { "en": "Mild", "bs": "Blago" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Movie night: big screen vs own couch", "bs": "Filmska večer: veliko platno protiv vlastitog kauča" },
+      "options": [
+        { "key": "cinema", "emoji": "🎟️", "label": { "en": "Cinema", "bs": "Kino" } },
+        { "key": "couch", "emoji": "🛋️", "label": { "en": "Couch", "bs": "Kauč" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Murder mystery dinner: who are the detectives and who are the suspects?", "bs": "Misteriozna večera: ko su detektivi, a ko osumnjičeni?" },
+      "options": [
+        { "key": "detectives", "emoji": "🔍", "label": { "en": "Detectives", "bs": "Detektivi" } },
+        { "key": "suspects", "emoji": "🕵️", "label": { "en": "Suspects", "bs": "Osumnjičeni" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Space mission: who flies to Mars and who stays at mission control?", "bs": "Svemirska misija: ko leti na Mars, a ko ostaje u kontroli leta?" },
+      "options": [
+        { "key": "astronauts", "emoji": "🚀", "label": { "en": "Astronauts", "bs": "Astronauti" } },
+        { "key": "control", "emoji": "🖥️", "label": { "en": "Mission control", "bs": "Kontrola leta" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Snowball fight: who attacks and who builds the fort?", "bs": "Grudanje: ko napada, a ko gradi tvrđavu?" },
+      "options": [
+        { "key": "attack", "emoji": "❄️", "label": { "en": "Attackers", "bs": "Napadači" } },
+        { "key": "fort", "emoji": "🏰", "label": { "en": "Fort builders", "bs": "Graditelji tvrđave" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Film genre: rom-com fans vs action fans", "bs": "Filmski žanr: ljubitelji romantičnih komedija protiv ljubitelja akcije" },
+      "options": [
+        { "key": "romcom", "emoji": "💕", "label": { "en": "Rom-com", "bs": "Romantična komedija" } },
+        { "key": "action", "emoji": "💥", "label": { "en": "Action", "bs": "Akcija" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Battery life: always at 100% vs always at 2%", "bs": "Baterija: uvijek na 100% protiv uvijek na 2%" },
+      "options": [
+        { "key": "full", "emoji": "🔋", "label": { "en": "Always charged", "bs": "Uvijek puna" } },
+        { "key": "empty", "emoji": "🪫", "label": { "en": "Always at 2%", "bs": "Uvijek na 2%" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Fairy tale: who are the knights and who are the dragons?", "bs": "Bajka: ko su vitezovi, a ko zmajevi?" },
+      "options": [
+        { "key": "knights", "emoji": "🛡️", "label": { "en": "Knights", "bs": "Vitezovi" } },
+        { "key": "dragons", "emoji": "🐉", "label": { "en": "Dragons", "bs": "Zmajevi" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Phone screen: dark mode vs light mode", "bs": "Ekran telefona: tamni protiv svijetlog načina" },
+      "options": [
+        { "key": "dark", "emoji": "🌑", "label": { "en": "Dark mode", "bs": "Tamni" } },
+        { "key": "light", "emoji": "☀️", "label": { "en": "Light mode", "bs": "Svijetli" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Road trip: drivers vs passenger-seat DJs", "bs": "Put autom: vozači protiv DJ-eva na suvozačkom mjestu" },
+      "options": [
+        { "key": "drivers", "emoji": "🚗", "label": { "en": "Drivers", "bs": "Vozači" } },
+        { "key": "djs", "emoji": "🎶", "label": { "en": "Passenger-seat DJs", "bs": "DJ-evi suvozači" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Packing: last minute vs a week ahead", "bs": "Pakovanje: u zadnji čas protiv sedmicu ranije" },
+      "options": [
+        { "key": "last", "emoji": "⏰", "label": { "en": "Last minute", "bs": "U zadnji čas" } },
+        { "key": "early", "emoji": "🧳", "label": { "en": "A week ahead", "bs": "Sedmicu ranije" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Haunted house: who goes in first and who waits in the car?", "bs": "Ukleta kuća: ko ulazi prvi, a ko čeka u autu?" },
+      "options": [
+        { "key": "brave", "emoji": "🔦", "label": { "en": "Goes in first", "bs": "Ulaze prvi" } },
+        { "key": "car", "emoji": "🚗", "label": { "en": "Waits in the car", "bs": "Čekaju u autu" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Spy film: secret agents vs double agents", "bs": "Špijunski film: tajni agenti protiv dvostrukih agenata" },
+      "options": [
+        { "key": "agents", "emoji": "🕶️", "label": { "en": "Secret agents", "bs": "Tajni agenti" } },
+        { "key": "double", "emoji": "🎭", "label": { "en": "Double agents", "bs": "Dvostruki agenti" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Shopping: try everything on vs grab and go", "bs": "Kupovina: probaju sve protiv uzmu i odu" },
+      "options": [
+        { "key": "try", "emoji": "👗", "label": { "en": "Try everything on", "bs": "Probaju sve" } },
+        { "key": "grab", "emoji": "🏃", "label": { "en": "Grab and go", "bs": "Uzmu i odu" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Wild West: sheriffs vs outlaws", "bs": "Divlji zapad: šerifi protiv odmetnika" },
+      "options": [
+        { "key": "sheriffs", "emoji": "⭐", "label": { "en": "Sheriffs", "bs": "Šerifi" } },
+        { "key": "outlaws", "emoji": "🤠", "label": { "en": "Outlaws", "bs": "Odmetnici" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Alarm clock: up at the first ring vs snooze five times", "bs": "Budilnik: ustaju iz prve protiv odgađaju pet puta" },
+      "options": [
+        { "key": "up", "emoji": "⏰", "label": { "en": "Up at the first ring", "bs": "Ustaju iz prve" } },
+        { "key": "snooze", "emoji": "😴", "label": { "en": "Snooze ×5", "bs": "Odgađaju pet puta" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Olympic Games: athletes vs fans in the stands", "bs": "Olimpijske igre: takmičari protiv navijača na tribinama" },
+      "options": [
+        { "key": "athletes", "emoji": "🏅", "label": { "en": "Athletes", "bs": "Takmičari" } },
+        { "key": "fans", "emoji": "📣", "label": { "en": "Fans in the stands", "bs": "Navijači" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Dinner party: who cooks and who does the dishes?", "bs": "Večera kod kuće: ko kuha, a ko pere suđe?" },
+      "options": [
+        { "key": "cooks", "emoji": "🍳", "label": { "en": "Cooks", "bs": "Kuhaju" } },
+        { "key": "dishes", "emoji": "🧽", "label": { "en": "Does the dishes", "bs": "Peru suđe" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Fun fair: rollercoaster vs carousel", "bs": "Luna park: rolerkoster protiv vrtuljka" },
+      "options": [
+        { "key": "coaster", "emoji": "🎢", "label": { "en": "Rollercoaster", "bs": "Rolerkoster" } },
+        { "key": "carousel", "emoji": "🎠", "label": { "en": "Carousel", "bs": "Vrtuljak" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Music festival: front row vs chill zone", "bs": "Festival: prvi red protiv chill zone" },
+      "options": [
+        { "key": "front", "emoji": "🤘", "label": { "en": "Front row", "bs": "Prvi red" } },
+        { "key": "chill", "emoji": "🌿", "label": { "en": "Chill zone", "bs": "Chill zona" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Royal court: nobles vs jesters", "bs": "Kraljevski dvor: plemići protiv dvorskih luda" },
+      "options": [
+        { "key": "nobles", "emoji": "👑", "label": { "en": "Nobles", "bs": "Plemići" } },
+        { "key": "jesters", "emoji": "🃏", "label": { "en": "Jesters", "bs": "Dvorske lude" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Messages: reply instantly vs reply three days later", "bs": "Poruke: odgovaraju odmah protiv odgovaraju za tri dana" },
+      "options": [
+        { "key": "instant", "emoji": "⚡", "label": { "en": "Instantly", "bs": "Odmah" } },
+        { "key": "later", "emoji": "🐌", "label": { "en": "Three days later", "bs": "Za tri dana" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Desert island: builders vs explorers", "bs": "Pusto ostrvo: graditelji protiv istraživača" },
+      "options": [
+        { "key": "builders", "emoji": "🛖", "label": { "en": "Builders", "bs": "Graditelji" } },
+        { "key": "explorers", "emoji": "🧭", "label": { "en": "Explorers", "bs": "Istraživači" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "minMembers": 4,
+      "text": { "en": "Holiday style: all-inclusive resort vs backpacking", "bs": "Stil putovanja: all inclusive protiv ruksaka" },
+      "options": [
+        { "key": "resort", "emoji": "🍹", "label": { "en": "All-inclusive", "bs": "All inclusive" } },
+        { "key": "backpack", "emoji": "🎒", "label": { "en": "Backpacking", "bs": "S ruksakom" } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,523 @@
+{
+  "slug": "quick-hot-seat",
+  "isSystem": false,
+  "section": "quick-play",
+  "mode": "QUICK",
+  "emoji": "🔥",
+  "color": ["#FFB03A", "#FF3D54"],
+  "priceCoins": 0,
+  "questionsPerPurchase": 45,
+  "dailyQuota": 1,
+  "ageRating": "ALL",
+  "minMembers": 3,
+  "isNew": true,
+  "name": { "en": "Hot seat", "bs": "Vruća stolica" },
+  "subtitle": { "en": "One of you answers, everyone else guesses", "bs": "Jedna osoba odgovara, ostali pogađaju" },
+  "description": {
+    "en": "Every question puts one member in the hot seat. They answer honestly about themselves while everyone else guesses the answer — then you find out who really knows whom.",
+    "bs": "Svako pitanje stavlja jednu osobu iz ekipe na vruću stolicu. Ona iskreno odgovara o sebi, a svi ostali pogađaju njen odgovor — pa se vidi ko koga zaista poznaje."
+  },
+  "examples": {
+    "en": [
+      "It's 2 a.m. and {X} is still awake. Why?",
+      "{X} has to pick one pizza. Which one?",
+      "{X} gets a compliment. What's the reaction?"
+    ],
+    "bs": [
+      "Dva su ujutro, a {X} još ne spava. Zašto?",
+      "{X} bira jednu picu. Koju?",
+      "{X} dobije kompliment. Kako reaguje?"
+    ]
+  },
+  "questions": [
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "It's 2 a.m. and {X} is still awake. Why?", "bs": "Dva su ujutro, a {X} još ne spava. Zašto?" },
+      "options": [
+        { "key": "scroll", "emoji": "📱", "label": { "en": "Scrolling on the phone", "bs": "Skrola po mobitelu" } },
+        { "key": "episode", "emoji": "📺", "label": { "en": "One more episode", "bs": "Još jedna epizoda" } },
+        { "key": "think", "emoji": "💭", "label": { "en": "Overthinking everything", "bs": "Razmišlja o svemu" } },
+        { "key": "work", "emoji": "💻", "label": { "en": "Working or studying", "bs": "Radi ili uči" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "What does {X} do first thing in the morning?", "bs": "Šta {X} uradi čim otvori oči?" },
+      "options": [
+        { "key": "phone", "emoji": "📱", "label": { "en": "Checks the phone", "bs": "Provjeri mobitel" } },
+        { "key": "coffee", "emoji": "☕", "label": { "en": "Makes coffee", "bs": "Pravi kafu" } },
+        { "key": "snooze", "emoji": "⏰", "label": { "en": "Hits snooze", "bs": "Odgodi alarm" } },
+        { "key": "shower", "emoji": "🚿", "label": { "en": "Straight to the shower", "bs": "Pravo pod tuš" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} orders a coffee. Which one?", "bs": "{X} naručuje kafu. Koju?" },
+      "options": [
+        { "key": "espresso", "emoji": "☕", "label": { "en": "Espresso", "bs": "Espresso" } },
+        { "key": "bosnian", "emoji": "🫖", "label": { "en": "Traditional Bosnian coffee", "bs": "Bosansku" } },
+        { "key": "milk", "emoji": "🥛", "label": { "en": "Something with lots of milk", "bs": "Nešto s puno mlijeka" } },
+        { "key": "tea", "emoji": "🍵", "label": { "en": "No coffee, tea please", "bs": "Nikakvu, radije čaj" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} can keep only one app on the phone. Which one?", "bs": "{X} smije zadržati samo jednu aplikaciju na mobitelu. Koju?" },
+      "options": [
+        { "key": "chat", "emoji": "💬", "label": { "en": "Messaging", "bs": "Poruke" } },
+        { "key": "social", "emoji": "📸", "label": { "en": "Social media", "bs": "Društvene mreže" } },
+        { "key": "music", "emoji": "🎧", "label": { "en": "Music", "bs": "Muziku" } },
+        { "key": "maps", "emoji": "🗺️", "label": { "en": "Maps", "bs": "Mape" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} gets on a bus. Which seat?", "bs": "{X} ulazi u autobus. Gdje sjeda?" },
+      "options": [
+        { "key": "window", "emoji": "🪟", "label": { "en": "By the window", "bs": "Do prozora" } },
+        { "key": "aisle", "emoji": "🚶", "label": { "en": "On the aisle", "bs": "Do prolaza" } },
+        { "key": "front", "emoji": "🚌", "label": { "en": "Right at the front", "bs": "Skroz naprijed" } },
+        { "key": "back", "emoji": "😎", "label": { "en": "All the way at the back", "bs": "Skroz nazad" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "It's Saturday, 9 a.m. Where is {X}?", "bs": "Subota je, devet ujutro. Gdje je {X}?" },
+      "options": [
+        { "key": "bed", "emoji": "🛏️", "label": { "en": "Still in bed", "bs": "Još u krevetu" } },
+        { "key": "market", "emoji": "🧺", "label": { "en": "At the market", "bs": "Na pijaci" } },
+        { "key": "coffee", "emoji": "☕", "label": { "en": "Out for coffee", "bs": "Na kafi" } },
+        { "key": "sport", "emoji": "🏃", "label": { "en": "Already exercising", "bs": "Već na treningu" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} hears a favourite song in a shop. What happens?", "bs": "{X} u prodavnici čuje omiljenu pjesmu. Šta se dešava?" },
+      "options": [
+        { "key": "sing", "emoji": "🎤", "label": { "en": "Sings along out loud", "bs": "Pjeva naglas" } },
+        { "key": "hum", "emoji": "🎶", "label": { "en": "Hums quietly", "bs": "Tiho pjevuši" } },
+        { "key": "dance", "emoji": "💃", "label": { "en": "A little dance", "bs": "Malo zapleše" } },
+        { "key": "cool", "emoji": "😐", "label": { "en": "Nothing, plays it cool", "bs": "Ništa, pravi se cool" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} gets a call from an unknown number. What now?", "bs": "{X} dobije poziv s nepoznatog broja. Šta radi?" },
+      "options": [
+        { "key": "answer", "emoji": "📞", "label": { "en": "Answers right away", "bs": "Odmah se javi" } },
+        { "key": "ignore", "emoji": "🔕", "label": { "en": "Lets it ring", "bs": "Pusti da zvoni" } },
+        { "key": "google", "emoji": "🔍", "label": { "en": "Googles the number first", "bs": "Prvo gugla broj" } },
+        { "key": "later", "emoji": "↩️", "label": { "en": "Calls back later", "bs": "Nazove kasnije" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} has to pick one pizza. Which one?", "bs": "{X} bira jednu picu. Koju?" },
+      "options": [
+        { "key": "margherita", "emoji": "🍅", "label": { "en": "Plain margherita", "bs": "Običnu margaritu" } },
+        { "key": "meat", "emoji": "🥓", "label": { "en": "Loaded with meat", "bs": "Punu mesa" } },
+        { "key": "veggie", "emoji": "🫑", "label": { "en": "Veggie", "bs": "S povrćem" } },
+        { "key": "pineapple", "emoji": "🍍", "label": { "en": "With pineapple", "bs": "S ananasom" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} gets a present. How is it unwrapped?", "bs": "{X} dobije poklon. Kako ga otvara?" },
+      "options": [
+        { "key": "tear", "emoji": "🎁", "label": { "en": "Tears the paper off", "bs": "Pocijepa papir" } },
+        { "key": "neat", "emoji": "✂️", "label": { "en": "Carefully, saves the paper", "bs": "Pažljivo, čuva papir" } },
+        { "key": "shake", "emoji": "🤔", "label": { "en": "Shakes it and guesses first", "bs": "Prvo protrese i pogađa" } },
+        { "key": "later", "emoji": "⏳", "label": { "en": "Saves it for later", "bs": "Ostavi za kasnije" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} is at a buffet. What's the strategy?", "bs": "{X} je na švedskom stolu. Koja je taktika?" },
+      "options": [
+        { "key": "all", "emoji": "🍽️", "label": { "en": "A bit of everything", "bs": "Od svega pomalo" } },
+        { "key": "dessert", "emoji": "🍰", "label": { "en": "Desserts first", "bs": "Prvo deserti" } },
+        { "key": "one", "emoji": "🥩", "label": { "en": "One favourite, three times", "bs": "Jedno jelo, tri puta" } },
+        { "key": "modest", "emoji": "🥗", "label": { "en": "One plate, that's it", "bs": "Jedan tanjir i gotovo" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} gets into a taxi. What happens?", "bs": "{X} sjedne u taksi. Šta se dešava?" },
+      "options": [
+        { "key": "chat", "emoji": "🗣️", "label": { "en": "Chats the whole ride", "bs": "Priča cijelim putem" } },
+        { "key": "quiet", "emoji": "🤫", "label": { "en": "Silence and the window", "bs": "Šutnja i pogled kroz prozor" } },
+        { "key": "phone", "emoji": "📱", "label": { "en": "Eyes on the phone", "bs": "Gleda u mobitel" } },
+        { "key": "route", "emoji": "🗺️", "label": { "en": "Follows the route on the map", "bs": "Prati rutu na mapi" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} opens the fridge. What is always in there?", "bs": "{X} otvori frižider. Čega tu uvijek ima?" },
+      "options": [
+        { "key": "cheese", "emoji": "🧀", "label": { "en": "Cheese", "bs": "Sira" } },
+        { "key": "sauce", "emoji": "🌶️", "label": { "en": "Five kinds of sauce", "bs": "Pet vrsta umaka" } },
+        { "key": "veg", "emoji": "🥬", "label": { "en": "Fresh vegetables", "bs": "Svježeg povrća" } },
+        { "key": "light", "emoji": "💡", "label": { "en": "Just the light", "bs": "Samo svjetla" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} is in a supermarket. Which aisle takes the longest?", "bs": "{X} je u supermarketu. Gdje se najduže zadrži?" },
+      "options": [
+        { "key": "sweets", "emoji": "🍫", "label": { "en": "Sweets", "bs": "Kod slatkiša" } },
+        { "key": "deli", "emoji": "🧀", "label": { "en": "Cheese and deli", "bs": "Kod sira i delikatesa" } },
+        { "key": "drinks", "emoji": "🥤", "label": { "en": "Drinks", "bs": "Kod pića" } },
+        { "key": "none", "emoji": "🏃", "label": { "en": "None, in and out", "bs": "Nigdje, uđe i izađe" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "text": { "en": "{X} catches a cold. What happens?", "bs": "{X} se prehladi. Šta se dešava?" },
+      "options": [
+        { "key": "drama", "emoji": "🤒", "label": { "en": "Full drama, stays in bed", "bs": "Prava drama, ne ustaje" } },
+        { "key": "work", "emoji": "💼", "label": { "en": "Carries on as usual", "bs": "Nastavlja kao da ništa nije" } },
+        { "key": "tea", "emoji": "🍵", "label": { "en": "Tea, honey and a blanket", "bs": "Čaj, med i deka" } },
+        { "key": "google", "emoji": "🔍", "label": { "en": "Googles every symptom", "bs": "Gugla svaki simptom" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} gets a compliment. What's the reaction?", "bs": "{X} dobije kompliment. Kako reaguje?" },
+      "options": [
+        { "key": "thanks", "emoji": "😊", "label": { "en": "A simple thank you", "bs": "Kaže samo hvala" } },
+        { "key": "blush", "emoji": "😳", "label": { "en": "Blushes", "bs": "Pocrveni" } },
+        { "key": "joke", "emoji": "🙃", "label": { "en": "Turns it into a joke", "bs": "Okrene na šalu" } },
+        { "key": "return", "emoji": "🔁", "label": { "en": "Compliments right back", "bs": "Odmah uzvrati kompliment" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "text": { "en": "{X} gets angry. How can you tell?", "bs": "{X} se naljuti. Po čemu se to vidi?" },
+      "options": [
+        { "key": "quiet", "emoji": "🤐", "label": { "en": "Goes completely quiet", "bs": "Potpuno zašuti" } },
+        { "key": "loud", "emoji": "📢", "label": { "en": "Everyone hears about it", "bs": "Svi to čuju" } },
+        { "key": "face", "emoji": "😤", "label": { "en": "It's written on the face", "bs": "Sve piše na licu" } },
+        { "key": "hide", "emoji": "🙂", "label": { "en": "You can't, it's well hidden", "bs": "Nikako, dobro krije" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "Which chore does {X} secretly enjoy?", "bs": "Koji kućni posao {X} potajno voli?" },
+      "options": [
+        { "key": "dishes", "emoji": "🍽️", "label": { "en": "Washing the dishes", "bs": "Pranje suđa" } },
+        { "key": "vacuum", "emoji": "🧹", "label": { "en": "Vacuuming", "bs": "Usisavanje" } },
+        { "key": "ironing", "emoji": "👕", "label": { "en": "Ironing", "bs": "Peglanje" } },
+        { "key": "none", "emoji": "🙅", "label": { "en": "None of them", "bs": "Nijedan" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} is choosing a pet. Which one?", "bs": "{X} bira kućnog ljubimca. Kojeg?" },
+      "options": [
+        { "key": "dog", "emoji": "🐕", "label": { "en": "A dog", "bs": "Psa" } },
+        { "key": "cat", "emoji": "🐈", "label": { "en": "A cat", "bs": "Mačku" } },
+        { "key": "fish", "emoji": "🐠", "label": { "en": "Something easy, a fish", "bs": "Nešto lako, ribicu" } },
+        { "key": "plant", "emoji": "🪴", "label": { "en": "A plant is enough", "bs": "Dovoljna je biljka" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} is at a party and knows nobody. What happens?", "bs": "{X} je na žurci i ne poznaje nikoga. Šta se dešava?" },
+      "options": [
+        { "key": "mingle", "emoji": "🥳", "label": { "en": "Knows everyone in an hour", "bs": "Za sat vremena zna sve" } },
+        { "key": "food", "emoji": "🧀", "label": { "en": "Stays near the food", "bs": "Drži se hrane" } },
+        { "key": "one", "emoji": "🗣️", "label": { "en": "Finds one person to talk to", "bs": "Nađe jednu osobu za priču" } },
+        { "key": "leave", "emoji": "🚪", "label": { "en": "Leaves early", "bs": "Ode ranije" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "text": { "en": "{X} takes a photo to post online. How many tries?", "bs": "{X} pravi sliku za objavu. Koliko pokušaja treba?" },
+      "options": [
+        { "key": "one", "emoji": "☝️", "label": { "en": "One and done", "bs": "Jedan i gotovo" } },
+        { "key": "few", "emoji": "📸", "label": { "en": "Five or six", "bs": "Pet-šest" } },
+        { "key": "many", "emoji": "🤳", "label": { "en": "At least thirty", "bs": "Najmanje trideset" } },
+        { "key": "never", "emoji": "🙈", "label": { "en": "Never posts anything", "bs": "Nikad ništa ne objavljuje" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "How does {X} reply to a long message?", "bs": "Kako {X} odgovara na dugu poruku?" },
+      "options": [
+        { "key": "voice", "emoji": "🎙️", "label": { "en": "With a voice message", "bs": "Glasovnom porukom" } },
+        { "key": "long", "emoji": "✍️", "label": { "en": "With an even longer one", "bs": "Još dužom porukom" } },
+        { "key": "emoji", "emoji": "👍", "label": { "en": "With one emoji", "bs": "Jednim emojijem" } },
+        { "key": "call", "emoji": "📞", "label": { "en": "Just calls", "bs": "Jednostavno nazove" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} is on a long car ride. What's the role?", "bs": "{X} ide na dug put autom. Šta radi?" },
+      "options": [
+        { "key": "drive", "emoji": "🚗", "label": { "en": "Drives the whole way", "bs": "Vozi cijelim putem" } },
+        { "key": "dj", "emoji": "🎶", "label": { "en": "Runs the music", "bs": "Pušta muziku" } },
+        { "key": "sleep", "emoji": "😴", "label": { "en": "Asleep in ten minutes", "bs": "Zaspi za deset minuta" } },
+        { "key": "snacks", "emoji": "🥨", "label": { "en": "In charge of snacks", "bs": "Brine o grickalicama" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "text": { "en": "{X} joins a gym. How long does it last?", "bs": "{X} se učlani u teretanu. Koliko to traje?" },
+      "options": [
+        { "key": "year", "emoji": "💪", "label": { "en": "Still going a year later", "bs": "I za godinu je tamo" } },
+        { "key": "month", "emoji": "📆", "label": { "en": "About a month", "bs": "Oko mjesec dana" } },
+        { "key": "week", "emoji": "🗓️", "label": { "en": "One week", "bs": "Jednu sedmicu" } },
+        { "key": "never", "emoji": "🛋️", "label": { "en": "Never actually goes", "bs": "Nikad ni ne ode" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} sees a dog in the street. What happens?", "bs": "{X} na ulici ugleda psa. Šta se dešava?" },
+      "options": [
+        { "key": "pet", "emoji": "🐶", "label": { "en": "Has to pet it", "bs": "Mora ga pomaziti" } },
+        { "key": "talk", "emoji": "🗨️", "label": { "en": "Talks to it", "bs": "Priča s njim" } },
+        { "key": "smile", "emoji": "🙂", "label": { "en": "Smiles and walks on", "bs": "Nasmije se i ide dalje" } },
+        { "key": "avoid", "emoji": "↪️", "label": { "en": "Crosses the street", "bs": "Pređe na drugu stranu" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} is choosing an ice cream. Which flavour?", "bs": "{X} bira sladoled. Koji okus?" },
+      "options": [
+        { "key": "chocolate", "emoji": "🍫", "label": { "en": "Chocolate", "bs": "Čokolada" } },
+        { "key": "vanilla", "emoji": "🍦", "label": { "en": "Vanilla", "bs": "Vanilija" } },
+        { "key": "fruit", "emoji": "🍓", "label": { "en": "Something fruity", "bs": "Nešto voćno" } },
+        { "key": "odd", "emoji": "🧪", "label": { "en": "The weirdest one on offer", "bs": "Najčudniji u ponudi" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "What does {X} do when nobody else is home?", "bs": "Šta {X} radi kad nema nikoga kod kuće?" },
+      "options": [
+        { "key": "sing", "emoji": "🎤", "label": { "en": "Sings at full volume", "bs": "Pjeva iz sveg glasa" } },
+        { "key": "dance", "emoji": "💃", "label": { "en": "Dances around the flat", "bs": "Pleše po stanu" } },
+        { "key": "nap", "emoji": "😴", "label": { "en": "Naps on the sofa", "bs": "Drijema na kauču" } },
+        { "key": "same", "emoji": "🤷", "label": { "en": "Exactly the same as always", "bs": "Isto kao i inače" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "text": { "en": "{X} has a deadline tomorrow. What does tonight look like?", "bs": "{X} sutra ima rok. Kako izgleda večeras?" },
+      "options": [
+        { "key": "done", "emoji": "✅", "label": { "en": "Finished days ago", "bs": "Odavno je sve gotovo" } },
+        { "key": "late", "emoji": "💻", "label": { "en": "Working till late", "bs": "Radi do kasno" } },
+        { "key": "panic", "emoji": "😱", "label": { "en": "Panic first, then work", "bs": "Prvo panika, pa rad" } },
+        { "key": "tomorrow", "emoji": "🌅", "label": { "en": "That's tomorrow's problem", "bs": "To je problem za sutra" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} is abroad and doesn't speak the language. How does ordering food go?", "bs": "{X} je u inostranstvu i ne zna jezik. Kako naručuje hranu?" },
+      "options": [
+        { "key": "point", "emoji": "👉", "label": { "en": "Points at the menu", "bs": "Pokaže prstom na meni" } },
+        { "key": "app", "emoji": "📱", "label": { "en": "With a translation app", "bs": "Preko aplikacije za prevod" } },
+        { "key": "english", "emoji": "🗣️", "label": { "en": "In English, only louder", "bs": "Na engleskom, samo glasnije" } },
+        { "key": "mime", "emoji": "🐔", "label": { "en": "Acts out the dish", "bs": "Odglumi jelo" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} has to remember something important. How?", "bs": "{X} mora zapamtiti nešto važno. Kako?" },
+      "options": [
+        { "key": "phone", "emoji": "📱", "label": { "en": "A note in the phone", "bs": "Bilješka u mobitelu" } },
+        { "key": "paper", "emoji": "📝", "label": { "en": "Writes it on paper", "bs": "Zapiše na papir" } },
+        { "key": "hand", "emoji": "✍️", "label": { "en": "Writes it on a hand", "bs": "Zapiše na ruku" } },
+        { "key": "memory", "emoji": "🧠", "label": { "en": "Trusts the memory", "bs": "Osloni se na pamćenje" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} starts a new series. How is it watched?", "bs": "{X} počne novu seriju. Kako je gleda?" },
+      "options": [
+        { "key": "binge", "emoji": "📺", "label": { "en": "The whole season at once", "bs": "Cijelu sezonu odjednom" } },
+        { "key": "daily", "emoji": "🗓️", "label": { "en": "One episode a day", "bs": "Jednu epizodu dnevno" } },
+        { "key": "sleep", "emoji": "😴", "label": { "en": "Asleep ten minutes in", "bs": "Zaspi nakon deset minuta" } },
+        { "key": "phone", "emoji": "📱", "label": { "en": "Half-watching, half-scrolling", "bs": "Pola gleda, pola skrola" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} is in a restaurant with a huge menu. How does choosing go?", "bs": "{X} je u restoranu s ogromnim menijem. Kako bira?" },
+      "options": [
+        { "key": "fast", "emoji": "⚡", "label": { "en": "Decides in ten seconds", "bs": "Odluči za deset sekundi" } },
+        { "key": "usual", "emoji": "🔁", "label": { "en": "The usual, as always", "bs": "Isto kao i uvijek" } },
+        { "key": "ask", "emoji": "🙋", "label": { "en": "Asks the waiter", "bs": "Pita konobara za preporuku" } },
+        { "key": "last", "emoji": "😅", "label": { "en": "Still choosing when asked", "bs": "Bira i kad konobar dođe" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "It's {X}'s birthday. How is it celebrated?", "bs": "{X} ima rođendan. Kako ga slavi?" },
+      "options": [
+        { "key": "party", "emoji": "🎉", "label": { "en": "With a big party", "bs": "Velikom žurkom" } },
+        { "key": "dinner", "emoji": "🍝", "label": { "en": "Dinner with a few friends", "bs": "Večerom s par prijatelja" } },
+        { "key": "trip", "emoji": "✈️", "label": { "en": "Goes away on a trip", "bs": "Otputuje negdje" } },
+        { "key": "quiet", "emoji": "🤫", "label": { "en": "Hopes nobody remembers", "bs": "Nada se da se niko ne sjeti" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} is assembling flat-pack furniture. How?", "bs": "{X} sklapa namještaj iz kutije. Kako?" },
+      "options": [
+        { "key": "manual", "emoji": "📖", "label": { "en": "Follows the manual exactly", "bs": "Tačno po uputstvu" } },
+        { "key": "instinct", "emoji": "🔨", "label": { "en": "No manual, pure instinct", "bs": "Bez uputstva, po osjećaju" } },
+        { "key": "help", "emoji": "📞", "label": { "en": "Calls someone for help", "bs": "Zove nekoga u pomoć" } },
+        { "key": "spare", "emoji": "🔩", "label": { "en": "Done, with screws left over", "bs": "Gotovo, a ostalo šarafa" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} is on the beach. Where exactly?", "bs": "{X} je na plaži. Gdje tačno?" },
+      "options": [
+        { "key": "water", "emoji": "🌊", "label": { "en": "In the water all day", "bs": "Cijeli dan u vodi" } },
+        { "key": "shade", "emoji": "⛱️", "label": { "en": "Deep in the shade", "bs": "Duboko u hladu" } },
+        { "key": "sun", "emoji": "☀️", "label": { "en": "Baking in the sun", "bs": "Prži se na suncu" } },
+        { "key": "bar", "emoji": "🍹", "label": { "en": "At the beach bar", "bs": "U baru na plaži" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "text": { "en": "{X} is losing at a board game. What happens?", "bs": "{X} gubi u društvenoj igri. Šta se dešava?" },
+      "options": [
+        { "key": "laugh", "emoji": "😄", "label": { "en": "Laughs and plays on", "bs": "Smije se i igra dalje" } },
+        { "key": "rules", "emoji": "📜", "label": { "en": "Re-reads the rules", "bs": "Ponovo čita pravila" } },
+        { "key": "rematch", "emoji": "🔁", "label": { "en": "Demands a rematch", "bs": "Traži revanš" } },
+        { "key": "quit", "emoji": "🙃", "label": { "en": "Suddenly has to go", "bs": "Odjednom mora ići" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} wakes up to fresh snow. First reaction?", "bs": "{X} se probudi, a vani snijeg. Prva reakcija?" },
+      "options": [
+        { "key": "out", "emoji": "⛄", "label": { "en": "Runs outside", "bs": "Trči napolje" } },
+        { "key": "photo", "emoji": "📸", "label": { "en": "A photo from the window", "bs": "Slika s prozora" } },
+        { "key": "bed", "emoji": "🛏️", "label": { "en": "Back under the blanket", "bs": "Nazad pod deku" } },
+        { "key": "traffic", "emoji": "🚗", "label": { "en": "Thinks about the traffic", "bs": "Misli na gužvu u saobraćaju" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} is buying shoes. How long does it take?", "bs": "{X} kupuje cipele. Koliko to traje?" },
+      "options": [
+        { "key": "fast", "emoji": "⚡", "label": { "en": "Five minutes", "bs": "Pet minuta" } },
+        { "key": "hour", "emoji": "⏳", "label": { "en": "A good hour", "bs": "Dobrih sat vremena" } },
+        { "key": "shops", "emoji": "🏬", "label": { "en": "All shops, then the first pair", "bs": "Sve radnje, pa prvi par" } },
+        { "key": "online", "emoji": "📦", "label": { "en": "Orders online instead", "bs": "Ipak naruči online" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} cooks something and it goes wrong. What next?", "bs": "{X} nešto skuha i ne uspije. Šta dalje?" },
+      "options": [
+        { "key": "eat", "emoji": "😋", "label": { "en": "Eats it anyway", "bs": "Svejedno pojede" } },
+        { "key": "order", "emoji": "🛵", "label": { "en": "Orders a takeaway", "bs": "Naruči dostavu" } },
+        { "key": "again", "emoji": "🔁", "label": { "en": "Tries again", "bs": "Proba ponovo" } },
+        { "key": "serve", "emoji": "😇", "label": { "en": "Serves it with confidence", "bs": "Servira kao da je sve OK" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "What is {X}'s phone wallpaper?", "bs": "Šta {X} ima kao pozadinu na mobitelu?" },
+      "options": [
+        { "key": "pet", "emoji": "🐾", "label": { "en": "A pet", "bs": "Ljubimca" } },
+        { "key": "people", "emoji": "❤️", "label": { "en": "Family or friends", "bs": "Porodicu ili prijatelje" } },
+        { "key": "nature", "emoji": "🏞️", "label": { "en": "A landscape", "bs": "Pejzaž" } },
+        { "key": "default", "emoji": "📱", "label": { "en": "Whatever came with the phone", "bs": "Ono što je došlo s mobitelom" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} has to get up at 6 a.m. How many alarms?", "bs": "{X} mora ustati u šest. Koliko alarma navije?" },
+      "options": [
+        { "key": "none", "emoji": "🐓", "label": { "en": "None, wakes up without one", "bs": "Nijedan, budi se bez alarma" } },
+        { "key": "one", "emoji": "⏰", "label": { "en": "One is enough", "bs": "Jedan je dovoljan" } },
+        { "key": "three", "emoji": "📱", "label": { "en": "Three, just in case", "bs": "Tri, za svaki slučaj" } },
+        { "key": "ten", "emoji": "🚨", "label": { "en": "Ten, five minutes apart", "bs": "Deset, na svakih pet minuta" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} sees a \"wet paint\" sign. What happens?", "bs": "{X} vidi natpis \"svježe ofarbano\". Šta se dešava?" },
+      "options": [
+        { "key": "touch", "emoji": "👆", "label": { "en": "Touches it to check", "bs": "Dotakne da provjeri" } },
+        { "key": "avoid", "emoji": "↪️", "label": { "en": "Keeps a safe distance", "bs": "Zaobiđe u širokom luku" } },
+        { "key": "miss", "emoji": "🙈", "label": { "en": "Doesn't even notice", "bs": "Ni ne primijeti" } },
+        { "key": "warn", "emoji": "📣", "label": { "en": "Warns everyone else", "bs": "Upozori sve ostale" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "It starts pouring and {X} has no umbrella. What now?", "bs": "Počne pljusak, a {X} nema kišobran. Šta sad?" },
+      "options": [
+        { "key": "run", "emoji": "🏃", "label": { "en": "Makes a run for it", "bs": "Trči do cilja" } },
+        { "key": "wait", "emoji": "☕", "label": { "en": "Waits it out in a café", "bs": "Sačeka u kafiću" } },
+        { "key": "walk", "emoji": "🌧️", "label": { "en": "Walks on, wet anyway", "bs": "Ide dalje, ionako je mokro" } },
+        { "key": "taxi", "emoji": "🚕", "label": { "en": "Calls a taxi", "bs": "Zove taksi" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} writes a shopping list. What happens to it?", "bs": "{X} napiše spisak za kupovinu. Šta bude s njim?" },
+      "options": [
+        { "key": "follow", "emoji": "✅", "label": { "en": "Followed to the letter", "bs": "Kupi sve tačno po spisku" } },
+        { "key": "forget", "emoji": "🏠", "label": { "en": "Stays at home on the table", "bs": "Ostane kod kuće na stolu" } },
+        { "key": "extra", "emoji": "🛒", "label": { "en": "The list plus ten extras", "bs": "Spisak i deset stvari viška" } },
+        { "key": "none", "emoji": "🧠", "label": { "en": "There is never a list", "bs": "Spisak nikad ne postoji" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "A tourist asks the way to the centre. What does {X} do?", "bs": "Turista pita gdje je centar. Šta {X} radi?" },
+      "options": [
+        { "key": "explain", "emoji": "🗺️", "label": { "en": "Explains in detail", "bs": "Objasni do detalja" } },
+        { "key": "walk", "emoji": "🚶", "label": { "en": "Walks them there", "bs": "Otprati ga do tamo" } },
+        { "key": "phone", "emoji": "📱", "label": { "en": "Shows it on the phone", "bs": "Pokaže na mobitelu" } },
+        { "key": "wrong", "emoji": "😅", "label": { "en": "Sends them the wrong way", "bs": "Pošalje ga na pogrešnu stranu" } }
+      ]
+    }
+  ]
+}

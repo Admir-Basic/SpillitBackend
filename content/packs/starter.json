@@ -1,0 +1,78 @@
+{
+  "slug": "starter",
+  "isSystem": false,
+  "section": "most-popular",
+  "emoji": "🎁",
+  "color": ["#FF6FD8", "#6A5CFF"],
+  "priceCoins": 0,
+  "questionsPerPurchase": 5,
+  "dailyQuota": 1,
+  "ageRating": "ALL",
+  "minMembers": 3,
+  "isNew": false,
+  "name": { "en": "Starter pack", "bs": "Uvodni paket" },
+  "subtitle": { "en": "A free taste of every kind of question", "bs": "Besplatna degustacija svih vrsta pitanja" },
+  "description": {
+    "en": "Eight playful questions in eight different styles. Try them out and find your group's favourite mode.",
+    "bs": "Osam zaigranih pitanja u osam različitih stilova. Isprobajte ih i otkrijte omiljeni način igre vaše ekipe."
+  },
+  "examples": {
+    "en": [
+      "Who would turn a five-minute errand into a three-hour adventure?",
+      "{A} vs {B}: who builds a better blanket fort?",
+      "If we were a sports team, who would be the coach giving dramatic half-time speeches?"
+    ],
+    "bs": [
+      "Ko bi od posla od pet minuta napravio avanturu od tri sata?",
+      "{A} protiv {B}: ko pravi bolju tvrđavu od ćebadi?",
+      "Da smo sportski tim, ko bi bio trener koji drži dramatične govore na poluvremenu?"
+    ]
+  },
+  "questions": [
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would turn a five-minute errand into a three-hour adventure?", "bs": "Ko bi od posla od pet minuta napravio avanturu od tri sata?" } },
+    { "type": "PICK_MANY", "tone": "MILD", "text": { "en": "Pick everyone who would survive a week of camping without a single complaint", "bs": "Izaberi sve koji bi izdržali sedmicu kampovanja bez ijedne žalbe" } },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "isAnonymous": true,
+      "text": { "en": "Have you ever laughed at a joke you didn't get?", "bs": "Je li ti se ikad desilo da se smiješ šali koja ti uopšte nije bila jasna?" },
+      "options": [
+        { "key": "yes", "emoji": "😅", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🧐", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather only be able to whisper or only be able to shout?", "bs": "Šta bi radije: zauvijek samo šaptati ili zauvijek samo vikati?" },
+      "options": [
+        { "key": "whisper", "emoji": "🤫", "label": { "en": "Only whisper", "bs": "Samo šaptati" } },
+        { "key": "shout", "emoji": "📢", "label": { "en": "Only shout", "bs": "Samo vikati" } }
+      ]
+    },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} vs {B}: who builds a better blanket fort?", "bs": "{A} protiv {B}: ko pravi bolju tvrđavu od ćebadi?" } },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} gets the TV remote for the whole evening. What are we watching?", "bs": "{X} dobije daljinski za cijelo veče. Šta gledamo?" },
+      "options": [
+        { "key": "docs", "emoji": "🦁", "label": { "en": "Animal documentaries", "bs": "Dokumentarce o životinjama" } },
+        { "key": "reality", "emoji": "📺", "label": { "en": "Trashy reality TV", "bs": "Trash reality" } },
+        { "key": "sport", "emoji": "⚽", "label": { "en": "Sports, all night long", "bs": "Sport, cijelu noć" } },
+        { "key": "rewatch", "emoji": "🎞️", "label": { "en": "A film seen 20 times already", "bs": "Film viđen već 20 puta" } }
+      ]
+    },
+    { "type": "ROLE", "tone": "MILD", "text": { "en": "If we were a sports team, who would be the coach giving dramatic half-time speeches?", "bs": "Da smo sportski tim, ko bi bio trener koji drži dramatične govore na poluvremenu?" } },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "Our ideal night out together is…", "bs": "Naš idealan zajednički izlazak je…" },
+      "options": [
+        { "key": "dinner", "emoji": "🍝", "label": { "en": "A long dinner", "bs": "Duga večera" } },
+        { "key": "dance", "emoji": "💃", "label": { "en": "Dancing till sunrise", "bs": "Ples do zore" } },
+        { "key": "games", "emoji": "🎲", "label": { "en": "Board games at home", "bs": "Društvene igre kod kuće" } },
+        { "key": "movie", "emoji": "🎬", "label": { "en": "Movie night", "bs": "Filmska večer" } }
+      ]
+    }
+  ]
+}

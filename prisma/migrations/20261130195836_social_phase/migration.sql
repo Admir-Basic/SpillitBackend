@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "GroupQuestion" ADD COLUMN     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ADD COLUMN     "messagesCount" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "reminderSentAt" TIMESTAMP(3),
+ADD COLUMN     "streakWarningSentAt" TIMESTAMP(3);

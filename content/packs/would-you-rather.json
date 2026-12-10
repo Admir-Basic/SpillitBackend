@@ -1,0 +1,407 @@
+{
+  "slug": "would-you-rather",
+  "isSystem": false,
+  "section": "new-modes",
+  "emoji": "🤔",
+  "color": ["#D500F9", "#FF4081"],
+  "priceCoins": 5000,
+  "iapProductId": "pack_would_you_rather",
+  "questionsPerPurchase": 15,
+  "dailyQuota": 1,
+  "ageRating": "ALL",
+  "minMembers": 3,
+  "isNew": false,
+  "name": { "en": "Would you rather", "bs": "Radije bi…" },
+  "subtitle": { "en": "Two options, no escape — pick one", "bs": "Dvije opcije, nema bježanja — biraj jednu" },
+  "description": {
+    "en": "Impossible choices between two options. See where the group stands — some answers stay anonymous, so be honest.",
+    "bs": "Nemogući izbori između dvije opcije. Vidite gdje ekipa stoji — neki odgovori su anonimni, pa budite iskreni."
+  },
+  "examples": {
+    "en": [
+      "Would you rather be able to talk to animals or speak every human language?",
+      "Would you rather have a rewind button or a pause button for your life?",
+      "Would you rather be stuck in a lift with your ex or with your boss?"
+    ],
+    "bs": [
+      "Šta bi radije: pričati sa životinjama ili govoriti sve ljudske jezike?",
+      "Šta bi radije: dugme za premotavanje ili dugme za pauziranje života?",
+      "Šta bi radije: zaglaviti se u liftu s bivšom ljubavi ili sa šefom?"
+    ]
+  },
+  "questions": [
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather be able to talk to animals or speak every human language?", "bs": "Šta bi radije: pričati sa životinjama ili govoriti sve ljudske jezike?" },
+      "options": [
+        { "key": "animals", "emoji": "🦜", "label": { "en": "Talk to animals", "bs": "Pričati sa životinjama" } },
+        { "key": "languages", "emoji": "🌐", "label": { "en": "Every language", "bs": "Svi jezici" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather be the star of a losing team or a benchwarmer on the winning team?", "bs": "Šta bi radije: biti zvijezda tima koji gubi ili rezerva u timu prvaka?" },
+      "options": [
+        { "key": "star", "emoji": "⭐", "label": { "en": "Star of a losing team", "bs": "Zvijezda tima koji gubi" } },
+        { "key": "bench", "emoji": "🏆", "label": { "en": "Bench of the champions", "bs": "Rezerva u timu prvaka" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather live without music or without movies?", "bs": "Šta bi radije: život bez muzike ili život bez filmova?" },
+      "options": [
+        { "key": "nomusic", "emoji": "🎧", "label": { "en": "No music", "bs": "Bez muzike" } },
+        { "key": "nomovies", "emoji": "🎬", "label": { "en": "No movies", "bs": "Bez filmova" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather be rich and unknown or famous and broke?", "bs": "Šta bi radije: bogatstvo bez slave ili slavu bez para?" },
+      "options": [
+        { "key": "rich", "emoji": "💰", "label": { "en": "Rich and unknown", "bs": "Bogatstvo bez slave" } },
+        { "key": "famous", "emoji": "🌟", "label": { "en": "Famous and broke", "bs": "Slava bez para" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather lose your phone or your wallet?", "bs": "Šta bi radije izgubiti: telefon ili novčanik?" },
+      "options": [
+        { "key": "phone", "emoji": "📱", "label": { "en": "Phone", "bs": "Telefon" } },
+        { "key": "wallet", "emoji": "👛", "label": { "en": "Wallet", "bs": "Novčanik" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have a rewind button or a pause button for your life?", "bs": "Šta bi radije: dugme za premotavanje ili dugme za pauziranje života?" },
+      "options": [
+        { "key": "rewind", "emoji": "⏪", "label": { "en": "Rewind", "bs": "Premotavanje" } },
+        { "key": "pause", "emoji": "⏸️", "label": { "en": "Pause", "bs": "Pauza" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather always be a bit too hot or always a bit too cold?", "bs": "Šta bi radije: da ti je uvijek malo prevruće ili uvijek malo prehladno?" },
+      "options": [
+        { "key": "hot", "emoji": "🥵", "label": { "en": "Too hot", "bs": "Prevruće" } },
+        { "key": "cold", "emoji": "🥶", "label": { "en": "Too cold", "bs": "Prehladno" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather never use your phone's camera again or never use its maps again?", "bs": "Šta bi radije: nikad više ne koristiti kameru na telefonu ili nikad više ne koristiti mape?" },
+      "options": [
+        { "key": "camera", "emoji": "📷", "label": { "en": "No camera", "bs": "Bez kamere" } },
+        { "key": "maps", "emoji": "🧭", "label": { "en": "No maps", "bs": "Bez mapa" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have a dragon or be a dragon?", "bs": "Šta bi radije: imati zmaja ili biti zmaj?" },
+      "options": [
+        { "key": "have", "emoji": "🐉", "label": { "en": "Have a dragon", "bs": "Imati zmaja" } },
+        { "key": "be", "emoji": "🔥", "label": { "en": "Be a dragon", "bs": "Biti zmaj" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "isAnonymous": true,
+      "text": { "en": "Would you rather everyone read your messages or hear your thoughts for a day?", "bs": "Šta bi radije: da svi jedan dan čitaju tvoje poruke ili da čuju tvoje misli?" },
+      "options": [
+        { "key": "messages", "emoji": "💬", "label": { "en": "Read my messages", "bs": "Da čitaju poruke" } },
+        { "key": "thoughts", "emoji": "💭", "label": { "en": "Hear my thoughts", "bs": "Da čuju misli" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather live in a big city or in the countryside?", "bs": "Šta bi radije: život u velikom gradu ili na selu?" },
+      "options": [
+        { "key": "city", "emoji": "🏙️", "label": { "en": "Big city", "bs": "Veliki grad" } },
+        { "key": "countryside", "emoji": "🌾", "label": { "en": "Countryside", "bs": "Selo" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather travel the world alone or stay home with your best friends?", "bs": "Šta bi radije: putovati svijetom bez društva ili ostati kod kuće s najboljom ekipom?" },
+      "options": [
+        { "key": "travel", "emoji": "🎒", "label": { "en": "Travel alone", "bs": "Putovati bez društva" } },
+        { "key": "friends", "emoji": "🫂", "label": { "en": "Stay with friends", "bs": "Ostati s ekipom" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather be the funniest or the smartest person in the room?", "bs": "Šta bi radije: biti najduhovitija ili najpametnija osoba u prostoriji?" },
+      "options": [
+        { "key": "funny", "emoji": "😂", "label": { "en": "The funniest", "bs": "Najduhovitija" } },
+        { "key": "smart", "emoji": "🤓", "label": { "en": "The smartest", "bs": "Najpametnija" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have a personal chef or a personal driver?", "bs": "Šta bi radije: ličnog kuhara ili ličnog vozača?" },
+      "options": [
+        { "key": "chef", "emoji": "👨‍🍳", "label": { "en": "Personal chef", "bs": "Lični kuhar" } },
+        { "key": "driver", "emoji": "🚗", "label": { "en": "Personal driver", "bs": "Lični vozač" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather give up coffee or chocolate forever?", "bs": "Šta bi radije: zauvijek bez kafe ili zauvijek bez čokolade?" },
+      "options": [
+        { "key": "coffee", "emoji": "☕", "label": { "en": "No more coffee", "bs": "Bez kafe" } },
+        { "key": "chocolate", "emoji": "🍫", "label": { "en": "No more chocolate", "bs": "Bez čokolade" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "isAnonymous": true,
+      "text": { "en": "Would you rather be stuck in a lift with your ex or with your boss?", "bs": "Šta bi radije: zaglaviti se u liftu s bivšom ljubavi ili sa šefom?" },
+      "options": [
+        { "key": "ex", "emoji": "😬", "label": { "en": "With my ex", "bs": "S bivšom ljubavi" } },
+        { "key": "boss", "emoji": "😶", "label": { "en": "With my boss", "bs": "Sa šefom" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather sing every time you speak or dance every time you walk?", "bs": "Šta bi radije: pjevati svaki put kad pričaš ili plesati svaki put kad hodaš?" },
+      "options": [
+        { "key": "sing", "emoji": "🎶", "label": { "en": "Always sing", "bs": "Uvijek pjevati" } },
+        { "key": "dance", "emoji": "🕺", "label": { "en": "Always dance", "bs": "Uvijek plesati" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "isAnonymous": true,
+      "text": { "en": "Would you rather date someone gorgeous but boring or average-looking but hilarious?", "bs": "Šta bi radije: vezu s nekim prelijepim, ali dosadnim, ili s nekim prosječnim, ali urnebesno smiješnim?" },
+      "options": [
+        { "key": "gorgeous", "emoji": "😍", "label": { "en": "Gorgeous but boring", "bs": "Lijepo, ali dosadno" } },
+        { "key": "hilarious", "emoji": "🤣", "label": { "en": "Average but hilarious", "bs": "Prosječno, ali urnebesno" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "isAnonymous": true,
+      "text": { "en": "Would you rather always know when someone is lying or always get away with lying?", "bs": "Šta bi radije: uvijek znati kad neko laže ili se uvijek izvući s lažima?" },
+      "options": [
+        { "key": "detect", "emoji": "🕵️", "label": { "en": "Spot every lie", "bs": "Prepoznati svaku laž" } },
+        { "key": "getaway", "emoji": "😇", "label": { "en": "Get away with every lie", "bs": "Izvući se sa svakom laži" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather live 100 years in the past or 100 years in the future?", "bs": "Šta bi radije: živjeti 100 godina u prošlosti ili 100 godina u budućnosti?" },
+      "options": [
+        { "key": "past", "emoji": "🕰️", "label": { "en": "100 years back", "bs": "100 godina unazad" } },
+        { "key": "future", "emoji": "🤖", "label": { "en": "100 years ahead", "bs": "100 godina unaprijed" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have unlimited free flights or unlimited free food?", "bs": "Šta bi radije: neograničene besplatne letove ili neograničenu besplatnu hranu?" },
+      "options": [
+        { "key": "flights", "emoji": "✈️", "label": { "en": "Free flights", "bs": "Besplatni letovi" } },
+        { "key": "food", "emoji": "🍜", "label": { "en": "Free food", "bs": "Besplatna hrana" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather always lose arguments or always lose at board games?", "bs": "Šta bi radije: uvijek gubiti u raspravama ili uvijek gubiti u društvenim igrama?" },
+      "options": [
+        { "key": "arguments", "emoji": "🗯️", "label": { "en": "Lose arguments", "bs": "Gubiti rasprave" } },
+        { "key": "games", "emoji": "🎲", "label": { "en": "Lose games", "bs": "Gubiti igre" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "isAnonymous": true,
+      "text": { "en": "Would you rather confess your worst habit to the group or let them guess it?", "bs": "Šta bi radije: priznati ekipi svoju najgoru naviku ili ih pustiti da pogađaju?" },
+      "options": [
+        { "key": "confess", "emoji": "🙋", "label": { "en": "Confess it", "bs": "Priznati" } },
+        { "key": "guess", "emoji": "🎯", "label": { "en": "Let them guess", "bs": "Neka pogađaju" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather wake up at 5 a.m. every day or never go to bed before 3 a.m.?", "bs": "Šta bi radije: svaki dan ustajati u 5 ujutro ili nikad ne lijegati prije 3 ujutro?" },
+      "options": [
+        { "key": "five", "emoji": "🌅", "label": { "en": "Up at 5 a.m.", "bs": "Ustajanje u 5" } },
+        { "key": "three", "emoji": "🌌", "label": { "en": "Bed after 3 a.m.", "bs": "Spavanje poslije 3" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather never be late again or never be bored again?", "bs": "Šta bi radije: da više nikad ne zakasniš ili da ti više nikad ne bude dosadno?" },
+      "options": [
+        { "key": "late", "emoji": "⏱️", "label": { "en": "Never late", "bs": "Nikad ne kasniti" } },
+        { "key": "bored", "emoji": "🎢", "label": { "en": "Never bored", "bs": "Nikad dosada" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have free coffee for life or free Wi-Fi everywhere you go?", "bs": "Šta bi radije: besplatnu kafu do kraja života ili besplatan Wi-Fi gdje god da odeš?" },
+      "options": [
+        { "key": "coffee", "emoji": "☕", "label": { "en": "Free coffee", "bs": "Besplatna kafa" } },
+        { "key": "wifi", "emoji": "📶", "label": { "en": "Free Wi-Fi", "bs": "Besplatan Wi-Fi" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather be able to fly but only 1 metre off the ground or teleport but only 10 metres away?", "bs": "Šta bi radije: letjeti, ali samo metar iznad zemlje, ili se teleportovati, ali samo 10 metara dalje?" },
+      "options": [
+        { "key": "fly", "emoji": "🪽", "label": { "en": "Low flying", "bs": "Niski let" } },
+        { "key": "teleport", "emoji": "🌀", "label": { "en": "Short teleport", "bs": "Kratka teleportacija" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather always have to tell the truth or always answer a question with a question?", "bs": "Šta bi radije: uvijek morati govoriti istinu ili na svako pitanje odgovarati pitanjem?" },
+      "options": [
+        { "key": "truth", "emoji": "✅", "label": { "en": "Always the truth", "bs": "Uvijek istina" } },
+        { "key": "question", "emoji": "❓", "label": { "en": "Answer with a question", "bs": "Odgovor pitanjem" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather live in a treehouse or on a houseboat?", "bs": "Šta bi radije: živjeti u kućici na drvetu ili u kući na vodi?" },
+      "options": [
+        { "key": "tree", "emoji": "🌳", "label": { "en": "Treehouse", "bs": "Kućica na drvetu" } },
+        { "key": "boat", "emoji": "🛥️", "label": { "en": "Houseboat", "bs": "Kuća na vodi" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have every song you hear stuck in your head or never remember a single song?", "bs": "Šta bi radije: da ti se svaka pjesma koju čuješ zalijepi za glavu ili da nikad ne zapamtiš nijednu pjesmu?" },
+      "options": [
+        { "key": "stuck", "emoji": "🔁", "label": { "en": "Every song stuck", "bs": "Sve se zalijepi" } },
+        { "key": "forget", "emoji": "🫥", "label": { "en": "Remember none", "bs": "Ne pamtim nijednu" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather be a sports star or a music star?", "bs": "Šta bi radije: biti sportska zvijezda ili muzička zvijezda?" },
+      "options": [
+        { "key": "sport", "emoji": "⚽", "label": { "en": "Sports star", "bs": "Sportska zvijezda" } },
+        { "key": "music", "emoji": "🎤", "label": { "en": "Music star", "bs": "Muzička zvijezda" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather sit on a long flight next to a crying baby or next to someone who never stops talking?", "bs": "Šta bi radije: dug let pored bebe koja plače ili pored nekoga ko ne prestaje pričati?" },
+      "options": [
+        { "key": "baby", "emoji": "👶", "label": { "en": "Crying baby", "bs": "Beba koja plače" } },
+        { "key": "talker", "emoji": "🗣️", "label": { "en": "Non-stop talker", "bs": "Neko ko stalno priča" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather never need to sleep or never need to eat?", "bs": "Šta bi radije: da ti nikad ne treba san ili da ti nikad ne treba hrana?" },
+      "options": [
+        { "key": "sleep", "emoji": "🌙", "label": { "en": "No sleep needed", "bs": "Bez spavanja" } },
+        { "key": "eat", "emoji": "🍽️", "label": { "en": "No food needed", "bs": "Bez hrane" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather own an island or a spaceship?", "bs": "Šta bi radije: vlastito ostrvo ili vlastiti svemirski brod?" },
+      "options": [
+        { "key": "island", "emoji": "🏝️", "label": { "en": "An island", "bs": "Ostrvo" } },
+        { "key": "ship", "emoji": "🚀", "label": { "en": "A spaceship", "bs": "Svemirski brod" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather live inside a horror film or a rom-com for a month?", "bs": "Šta bi radije: mjesec dana živjeti u horor filmu ili u romantičnoj komediji?" },
+      "options": [
+        { "key": "horror", "emoji": "👻", "label": { "en": "Horror film", "bs": "Horor film" } },
+        { "key": "romcom", "emoji": "💕", "label": { "en": "Rom-com", "bs": "Romantična komedija" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have a pet that talks or a pet that lives forever?", "bs": "Šta bi radije: ljubimca koji priča ili ljubimca koji živi zauvijek?" },
+      "options": [
+        { "key": "talks", "emoji": "🦜", "label": { "en": "A talking pet", "bs": "Ljubimac koji priča" } },
+        { "key": "forever", "emoji": "♾️", "label": { "en": "An immortal pet", "bs": "Ljubimac koji živi zauvijek" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather always wear formal clothes or always wear pyjamas — even to work?", "bs": "Šta bi radije: uvijek nositi svečanu odjeću ili uvijek pidžamu — čak i na posao?" },
+      "options": [
+        { "key": "formal", "emoji": "🤵", "label": { "en": "Always formal", "bs": "Uvijek svečano" } },
+        { "key": "pyjamas", "emoji": "🛌", "label": { "en": "Always pyjamas", "bs": "Uvijek pidžama" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "isAnonymous": true,
+      "text": { "en": "Would you rather find true love or a suitcase with a million in it?", "bs": "Šta bi radije: pronaći pravu ljubav ili kofer s milionom?" },
+      "options": [
+        { "key": "love", "emoji": "❤️", "label": { "en": "True love", "bs": "Prava ljubav" } },
+        { "key": "money", "emoji": "💼", "label": { "en": "A million", "bs": "Milion" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather go back to school for a year or skip straight to retirement?", "bs": "Šta bi radije: vratiti se u školu na godinu dana ili odmah otići u penziju?" },
+      "options": [
+        { "key": "school", "emoji": "🎒", "label": { "en": "Back to school", "bs": "Nazad u školu" } },
+        { "key": "retire", "emoji": "🏖️", "label": { "en": "Straight to retirement", "bs": "Odmah u penziju" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather your life had a narrator or a soundtrack?", "bs": "Šta bi radije: da tvoj život ima naratora ili muziku u pozadini?" },
+      "options": [
+        { "key": "narrator", "emoji": "🎙️", "label": { "en": "A narrator", "bs": "Narator" } },
+        { "key": "soundtrack", "emoji": "🎵", "label": { "en": "A soundtrack", "bs": "Muzika u pozadini" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather give up cheese or bread forever?", "bs": "Šta bi radije: zauvijek bez sira ili zauvijek bez hljeba?" },
+      "options": [
+        { "key": "cheese", "emoji": "🧀", "label": { "en": "No cheese", "bs": "Bez sira" } },
+        { "key": "bread", "emoji": "🍞", "label": { "en": "No bread", "bs": "Bez hljeba" } }
+      ]
+    }
+  ]
+}

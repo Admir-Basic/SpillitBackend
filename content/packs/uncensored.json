@@ -1,0 +1,217 @@
+{
+  "slug": "uncensored",
+  "isSystem": false,
+  "section": "not-for-faint",
+  "emoji": "🔥",
+  "color": ["#D50032", "#8E24FF"],
+  "priceCoins": 5000,
+  "iapProductId": "pack_uncensored",
+  "questionsPerPurchase": 15,
+  "dailyQuota": 1,
+  "ageRating": "AGE_18",
+  "minMembers": 3,
+  "isNew": false,
+  "name": { "en": "Uncensored", "bs": "Bez cenzure" },
+  "subtitle": { "en": "Wild nights, dark secrets, zero filter", "bs": "Lude noći, mračne tajne, nula filtera" },
+  "description": {
+    "en": "The boldest questions we've got: secrets, wild stories and confessions nobody wants to make out loud. Not for the faint-hearted.",
+    "bs": "Najodvažnija pitanja koja imamo: tajne, lude priče i priznanja koja niko ne želi reći naglas. Nije za slabiće."
+  },
+  "examples": {
+    "en": [
+      "Who has a story they'll take to the grave?",
+      "Who would accept any dare, no matter what?",
+      "Who has the most chaotic dating history?"
+    ],
+    "bs": [
+      "Ko ima priču koju će odnijeti u grob?",
+      "Ko bi prihvatio baš svaki izazov?",
+      "Ko ima najhaotičniju ljubavnu prošlost?"
+    ]
+  },
+  "questions": [
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who is hiding the wildest secret this group knows nothing about?", "bs": "Ko krije najluđu tajnu o kojoj ova grupa nema pojma?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would wake up somewhere with no idea how they got there?", "bs": "Ko bi se probudio negdje bez pojma kako je tu završio?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has a story they'll take to the grave?", "bs": "Ko ima priču koju će odnijeti u grob?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would go skinny-dipping on a dare?", "bs": "Ko bi na izazov skočio u vodu bez kupaćeg?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has sent a risky text to the wrong person?", "bs": "Ko je već poslao škakljivu poruku pogrešnoj osobi?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would get thrown out of a wedding?", "bs": "Koga bi izbacili sa svadbe?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would start a secret office romance?", "bs": "Ko bi započeo tajnu romansu na poslu?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who could lie on a lie detector and still pass?", "bs": "Ko bi lagao na detektoru laži i opet prošao?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has the most chaotic dating history?", "bs": "Ko ima najhaotičniju ljubavnu prošlost?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would get someone's name tattooed after the third date?", "bs": "Ko bi tetovirao nečije ime nakon trećeg sastanka?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would show up uninvited to an ex's party?", "bs": "Ko bi se nepozvan pojavio na žurci bivše ljubavi?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would vanish halfway through a date without a word?", "bs": "Ko bi nestao usred sastanka bez ijedne riječi?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has the most suspicious search history?", "bs": "Ko ima najsumnjiviju historiju pretrage?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would accept any dare, no matter what?", "bs": "Ko bi prihvatio baš svaki izazov?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would be the first to get caught sneaking out?", "bs": "Koga bi prvog uhvatili kako se iskrada?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would make the worst decisions with €1,000 and a free weekend?", "bs": "Ko bi donio najgore odluke s 2.000 KM i slobodnim vikendom?" } },
+    { "type": "PICK_MANY", "ageRating": "AGE_18", "text": { "en": "Pick everyone you'd trust with your darkest secret", "bs": "Izaberi sve kojima se može povjeriti i najmračnija tajna" } },
+    { "type": "PICK_MANY", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Pick everyone who has definitely lied in this group chat", "bs": "Izaberi sve koji su sigurno lagali u ovom grupnom chatu" } },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever lied about your job to impress someone?", "bs": "Je li ti se ikad desilo da lažeš o svom poslu da impresioniraš nekoga?" },
+      "options": [
+        { "key": "yes", "emoji": "💼", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever dated two people in the same week without either of them knowing?", "bs": "Je li ti se ikad desilo da iste sedmice izlaziš s dvije osobe, a da nijedna ne zna za drugu?" },
+      "options": [
+        { "key": "yes", "emoji": "😏", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever had a one-night stand you still think about?", "bs": "Imaš li avanturu za jednu noć na koju i dalje misliš?" },
+      "options": [
+        { "key": "yes", "emoji": "🔥", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever secretly gone through a partner's phone?", "bs": "Je li ti se ikad desilo da potajno pregledaš telefon osobe s kojom si u vezi?" },
+      "options": [
+        { "key": "yes", "emoji": "🕵️", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🤞", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever been in a relationship nobody knew about?", "bs": "Je li ti se ikad desilo da budeš u vezi za koju niko nije znao?" },
+      "options": [
+        { "key": "yes", "emoji": "🤫", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "📢", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever been asked to leave a party?", "bs": "Jesu li te ikad zamolili da napustiš žurku?" },
+      "options": [
+        { "key": "yes", "emoji": "🚪", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🥳", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "SPICY",
+      "ageRating": "AGE_18",
+      "text": { "en": "The worst place to get caught kissing is…", "bs": "Najgore mjesto da te uhvate kako se ljubiš je…" },
+      "options": [
+        { "key": "parents", "emoji": "🛋️", "label": { "en": "Your parents' living room", "bs": "Dnevni boravak tvojih roditelja" } },
+        { "key": "office", "emoji": "🏢", "label": { "en": "The office party", "bs": "Žurka na poslu" } },
+        { "key": "elevator", "emoji": "🛗", "label": { "en": "A lift with a camera", "bs": "Lift s kamerom" } },
+        { "key": "wedding", "emoji": "💒", "label": { "en": "Someone else's wedding", "bs": "Tuđa svadba" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Would you rather have your last ten voice messages played at a family lunch or your last ten DMs read out at work?", "bs": "Šta bi radije: da se tvojih zadnjih deset glasovnih poruka pusti na porodičnom ručku ili da se tvojih zadnjih deset poruka pročita naglas na poslu?" },
+      "options": [
+        { "key": "voice", "emoji": "🎙️", "label": { "en": "Voice messages at lunch", "bs": "Glasovne na ručku" } },
+        { "key": "dms", "emoji": "💬", "label": { "en": "DMs at work", "bs": "Poruke na poslu" } }
+      ]
+    },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has the most scandalous story from a holiday abroad?", "bs": "Ko ima najskandalozniju priču s ljetovanja u inostranstvu?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would be the first at a nudist beach \"just to try it\"?", "bs": "Ko bi prvi otišao na nudističku plažu \"samo da proba\"?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would kiss a stranger for €100?", "bs": "Ko bi poljubio nepoznatu osobu za 200 KM?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would end up with an ex at a wedding?", "bs": "Ko bi na svadbi završio s bivšom ljubavi?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would blow a whole paycheck on one wild night?", "bs": "Ko bi cijelu platu spiskao u jednoj ludoj noći?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would get caught by their parents sneaking home in last night's clothes?", "bs": "Koga bi roditelji uhvatili kako se ujutro šunja kući u odjeći od sinoć?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has hooked up in the most unusual place?", "bs": "Ko je imao avanturu na najneobičnijem mjestu?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has a secret second social media account?", "bs": "Ko ima tajni drugi profil na društvenim mrežama?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would be the worst at hiding a hickey?", "bs": "Ko bi najgore sakrio šljivu na vratu?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would make up any excuse to get out of a second date?", "bs": "Ko bi izmislio bilo kakav izgovor samo da izbjegne drugi sastanak?" } },
+    { "type": "PICK_MANY", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Pick everyone who has a secret they'd never tell this group", "bs": "Izaberi sve koji imaju tajnu koju nikad ne bi rekli ovoj grupi" } },
+    { "type": "PICK_MANY", "ageRating": "AGE_18", "text": { "en": "Pick everyone who has definitely sent a message they regret this year", "bs": "Izaberi sve koji su ove godine sigurno poslali poruku zbog koje se kaju" } },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever kissed more than one person in a single night?", "bs": "Je li ti se ikad desilo da u jednoj noći poljubiš više od jedne osobe?" },
+      "options": [
+        { "key": "yes", "emoji": "💋", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever had feelings for a friend's ex?", "bs": "Je li ti se ikad svidjela bivša ljubav nekog prijatelja?" },
+      "options": [
+        { "key": "yes", "emoji": "🙊", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever done something on a night out that nobody knows about to this day?", "bs": "Je li ti se ikad desilo da u izlasku uradiš nešto za šta ni danas niko ne zna?" },
+      "options": [
+        { "key": "yes", "emoji": "🤐", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever pretended to be someone else on a dating app?", "bs": "Je li ti se ikad desilo da na aplikaciji za upoznavanje glumiš nekog drugog?" },
+      "options": [
+        { "key": "yes", "emoji": "🎭", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "ageRating": "AGE_18",
+      "text": { "en": "The most awkward thing to be caught doing is…", "bs": "Najneugodnije je da te uhvate kako…" },
+      "options": [
+        { "key": "ex", "emoji": "📱", "label": { "en": "Stalking your ex's profile", "bs": "Špijuniraš profil bivše ljubavi" } },
+        { "key": "mirror", "emoji": "🪞", "label": { "en": "Posing in the mirror", "bs": "Poziraš pred ogledalom" } },
+        { "key": "singing", "emoji": "🎤", "label": { "en": "Belting out love songs alone", "bs": "Iz sveg glasa pjevaš ljubavne pjesme" } },
+        { "key": "texting", "emoji": "✍️", "label": { "en": "Writing and deleting the same message ten times", "bs": "Deset puta pišeš i brišeš istu poruku" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Would you rather your parents find your dating app profile or read your group chat?", "bs": "Šta bi radije: da roditelji nađu tvoj profil na aplikaciji za upoznavanje ili da pročitaju tvoj grupni chat?" },
+      "options": [
+        { "key": "app", "emoji": "📲", "label": { "en": "Dating profile", "bs": "Profil za upoznavanje" } },
+        { "key": "groupchat", "emoji": "💬", "label": { "en": "Group chat", "bs": "Grupni chat" } }
+      ]
+    }
+  ]
+}

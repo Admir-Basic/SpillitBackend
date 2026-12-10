@@ -1,0 +1,306 @@
+{
+  "slug": "conspiracy",
+  "isSystem": false,
+  "section": "new-modes",
+  "emoji": "👽",
+  "color": ["#00E676", "#651FFF"],
+  "priceCoins": 5000,
+  "iapProductId": "pack_conspiracy",
+  "questionsPerPurchase": 15,
+  "dailyQuota": 1,
+  "ageRating": "ALL",
+  "minMembers": 3,
+  "isNew": false,
+  "name": { "en": "Conspiracy club", "bs": "Teorije zavjere" },
+  "subtitle": { "en": "Truth or madness? The silliest theories ever", "bs": "Istina ili ludost? Najbesmislenije teorije ikad" },
+  "description": {
+    "en": "Harmless, ridiculous theories about socks, cats and the Wi-Fi. Vote truth or madness — and find out who in the group is secretly an alien.",
+    "bs": "Bezazlene, smiješne teorije o čarapama, mačkama i Wi-Fi-ju. Glasajte istina ili ludost — i saznajte ko je u ekipi zapravo vanzemaljac."
+  },
+  "examples": {
+    "en": [
+      "Is it true that cats understand every word we say and simply choose to ignore us?",
+      "Who is secretly an alien studying humans?",
+      "The real reason socks go missing is…"
+    ],
+    "bs": [
+      "Da li je istina da mačke razumiju svaku našu riječ i jednostavno nas ignorišu?",
+      "Ko je zapravo vanzemaljac koji proučava ljude?",
+      "Pravi razlog zašto čarape nestaju je…"
+    ]
+  },
+  "questions": [
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that cats understand every word we say and simply choose to ignore us?", "bs": "Da li je istina da mačke razumiju svaku našu riječ i jednostavno nas ignorišu?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that Mondays last longer than any other day?", "bs": "Da li je istina da ponedjeljak traje duže od ostalih dana?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that the printer can sense when you're in a hurry?", "bs": "Da li je istina da printer osjeti kad ti se žuri?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that the last slice of pizza always tastes better?", "bs": "Da li je istina da zadnje parče pizze uvijek ima bolji ukus?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that plants grow faster when you give them compliments?", "bs": "Da li je istina da biljke brže rastu kad im daješ komplimente?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that the lift comes faster if you press the button ten times?", "bs": "Da li je istina da lift brže dođe ako deset puta pritisneš dugme?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that dogs always know who the real boss of the group is?", "bs": "Da li je istina da psi uvijek znaju ko je pravi šef ekipe?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that the remote control hides in the sofa on purpose?", "bs": "Da li je istina da se daljinski namjerno skriva u kauču?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that dreams are messages from your future self?", "bs": "Da li je istina da su snovi poruke od tebe iz budućnosti?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that someone in this group is secretly a time traveller?", "bs": "Da li je istina da je neko iz ove grupe potajno putnik kroz vrijeme?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that the moon is just a giant lamp someone forgot to switch off?", "bs": "Da li je istina da je Mjesec samo ogromna lampa koju je neko zaboravio ugasiti?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that the group chat goes quiet the moment you start typing?", "bs": "Da li je istina da grupni chat utihne čim ti počneš kucati?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who secretly believes their cat is plotting against them?", "bs": "Ko potajno vjeruje da mačka u kući kuje zavjeru?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who is most likely a secret agent pretending to be normal?", "bs": "Ko je najvjerovatnije tajni agent koji se pravi normalan?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who secretly believes the fridge light stays on when the door is closed?", "bs": "Ko potajno vjeruje da svjetlo u frižideru ostaje upaljeno i kad se vrata zatvore?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would invent a theory just to see who believes it?", "bs": "Ko bi izmislio teoriju samo da vidi ko će povjerovati?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who is secretly an alien studying humans?", "bs": "Ko je zapravo vanzemaljac koji proučava ljude?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would join a secret society just for the free snacks?", "bs": "Ko bi se učlanio u tajno društvo samo zbog besplatnih grickalica?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who checks their horoscope before every big decision?", "bs": "Ko čita horoskop prije svake velike odluke?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would see a UFO and nobody would believe them?", "bs": "Čijoj priči o NLO-u niko ne bi povjerovao?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who is secretly a robot? Evidence: never seems tired.", "bs": "Ko je zapravo robot? Dokaz: nikad ne djeluje umorno." } },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "The real reason socks go missing is…", "bs": "Pravi razlog zašto čarape nestaju je…" },
+      "options": [
+        { "key": "portal", "emoji": "🌀", "label": { "en": "A portal to another dimension", "bs": "Portal u drugu dimenziju" } },
+        { "key": "thieves", "emoji": "🐭", "label": { "en": "Tiny sock thieves", "bs": "Sićušni lopovi čarapa" } },
+        { "key": "machine", "emoji": "🫧", "label": { "en": "The washing machine is hungry", "bs": "Veš mašina je gladna" } },
+        { "key": "runaway", "emoji": "🏃", "label": { "en": "They run away on their own", "bs": "Same pobjegnu" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "Who is really running the world?", "bs": "Ko zapravo upravlja svijetom?" },
+      "options": [
+        { "key": "cats", "emoji": "🐈", "label": { "en": "Cats", "bs": "Mačke" } },
+        { "key": "grandmas", "emoji": "👵", "label": { "en": "Grandmas", "bs": "Nane" } },
+        { "key": "toddlers", "emoji": "👶", "label": { "en": "Toddlers", "bs": "Mala djeca" } },
+        { "key": "fridge", "emoji": "🧊", "label": { "en": "Your fridge", "bs": "Tvoj frižider" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "Where do lost lighters and hair ties really go?", "bs": "Gdje zapravo nestaju upaljači i gumice za kosu?" },
+      "options": [
+        { "key": "dimension", "emoji": "🌌", "label": { "en": "Another dimension", "bs": "U drugu dimenziju" } },
+        { "key": "sofa", "emoji": "🛋️", "label": { "en": "A secret kingdom inside the sofa", "bs": "U tajno kraljevstvo u kauču" } },
+        { "key": "friend", "emoji": "👜", "label": { "en": "That one friend's bag", "bs": "U torbu onog jednog prijatelja" } },
+        { "key": "never", "emoji": "👻", "label": { "en": "They never existed", "bs": "Nikad nisu ni postojali" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "The real reason the Wi-Fi drops is…", "bs": "Pravi razlog zašto Wi-Fi puca je…" },
+      "options": [
+        { "key": "neighbours", "emoji": "🏘️", "label": { "en": "The neighbours are stealing it", "bs": "Komšije ga kradu" } },
+        { "key": "router", "emoji": "📡", "label": { "en": "The router wants attention", "bs": "Ruter traži pažnju" } },
+        { "key": "birds", "emoji": "🐦", "label": { "en": "Birds sitting on the signal", "bs": "Ptice sjede na signalu" } },
+        { "key": "you", "emoji": "🫵", "label": { "en": "It's punishing you personally", "bs": "Kažnjava baš tebe lično" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that the queue you pick is always the slowest?", "bs": "Da li je istina da je red koji izabereš uvijek najsporiji?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that toast lands butter-side down on purpose?", "bs": "Da li je istina da tost namjerno padne na stranu s puterom?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that your battery drains faster exactly when you need it most?", "bs": "Da li je istina da se baterija brže prazni baš kad ti najviše treba?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that babies know the secrets of the universe and forget them once they start talking?", "bs": "Da li je istina da bebe znaju tajne svemira i zaborave ih čim progovore?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that it only rains on days you leave your umbrella at home?", "bs": "Da li je istina da kiša pada samo onim danima kad kišobran ostaviš kući?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that new food appears in the fridge if you open it enough times?", "bs": "Da li je istina da se u frižideru pojavi nova hrana ako ga otvoriš dovoljno puta?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that traffic lights turn red the moment they see you coming?", "bs": "Da li je istina da semafor upali crveno čim vidi da dolaziš?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Is it true that grandmas have a secret network that hears everything first?", "bs": "Da li je istina da nane imaju tajnu mrežu preko koje sve saznaju prve?" },
+      "options": [
+        { "key": "yes", "emoji": "✅", "label": { "en": "Totally true", "bs": "Čista istina" } },
+        { "key": "no", "emoji": "🤪", "label": { "en": "Madness", "bs": "Ludost" } }
+      ]
+    },
+    { "type": "PICK_ONE", "text": { "en": "Who would make a tinfoil hat and wear it to work?", "bs": "Ko bi napravio kapu od aluminijske folije i nosio je na posao?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who is secretly a vampire? Evidence: never seen before noon.", "bs": "Ko je zapravo vampir? Dokaz: nikad se ne pojavljuje prije podne." } },
+    { "type": "PICK_ONE", "text": { "en": "Who would believe a conspiracy theory after watching one video?", "bs": "Ko bi povjerovao u teoriju zavjere nakon samo jednog videa?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who is definitely hiding a secret talent from us?", "bs": "Ko od nas sigurno krije tajni talenat?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would come back from an alien abduction with souvenirs?", "bs": "Ko bi se iz otmice vanzemaljaca vratio sa suvenirima?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would be the first to notice we're living in a simulation?", "bs": "Ko bi prvi primijetio da živimo u simulaciji?" } },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "What's really hiding in the Bermuda Triangle?", "bs": "Šta se zapravo krije u Bermudskom trouglu?" },
+      "options": [
+        { "key": "socks", "emoji": "🧦", "label": { "en": "All the lost socks", "bs": "Sve izgubljene čarape" } },
+        { "key": "wifi", "emoji": "📡", "label": { "en": "The world's best Wi-Fi", "bs": "Najbolji Wi-Fi na svijetu" } },
+        { "key": "party", "emoji": "🎉", "label": { "en": "A secret party island", "bs": "Tajno ostrvo za žurke" } },
+        { "key": "water", "emoji": "🌊", "label": { "en": "Just a lot of water", "bs": "Samo puno vode" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "Why do cats really knock things off tables?", "bs": "Zašto mačke zapravo ruše stvari sa stola?" },
+      "options": [
+        { "key": "science", "emoji": "🔬", "label": { "en": "Testing gravity", "bs": "Testiraju gravitaciju" } },
+        { "key": "revenge", "emoji": "😼", "label": { "en": "Revenge", "bs": "Osveta" } },
+        { "key": "orders", "emoji": "👽", "label": { "en": "Orders from their home planet", "bs": "Naređenja s matične planete" } },
+        { "key": "fun", "emoji": "🤷", "label": { "en": "Just because", "bs": "Tek tako" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "The truth about déjà vu is…", "bs": "Istina o déjà vu je…" },
+      "options": [
+        { "key": "glitch", "emoji": "👾", "label": { "en": "A glitch in the simulation", "bs": "Greška u simulaciji" } },
+        { "key": "pastlife", "emoji": "🕰️", "label": { "en": "A memory from a past life", "bs": "Sjećanje iz prošlog života" } },
+        { "key": "dream", "emoji": "💭", "label": { "en": "You dreamt it before", "bs": "To ti se već sanjalo" } },
+        { "key": "tired", "emoji": "🥱", "label": { "en": "You're just tired", "bs": "Treba ti više sna" } }
+      ]
+    }
+  ]
+}

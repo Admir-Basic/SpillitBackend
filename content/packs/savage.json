@@ -1,0 +1,139 @@
+{
+  "slug": "savage",
+  "isSystem": false,
+  "section": "not-for-faint",
+  "emoji": "😈",
+  "color": ["#C51162", "#FF6D00"],
+  "priceCoins": 5000,
+  "iapProductId": "pack_savage",
+  "questionsPerPurchase": 15,
+  "dailyQuota": 1,
+  "ageRating": "AGE_16",
+  "minMembers": 3,
+  "isNew": false,
+  "name": { "en": "Savage", "bs": "Zločesto" },
+  "subtitle": { "en": "Questions that sting just a little", "bs": "Pitanja koja malo peckaju" },
+  "description": {
+    "en": "Cheeky questions for groups that can take a joke. Nobody gets hurt — but someone will definitely get called out.",
+    "bs": "Bezobrazna pitanja za ekipu koja zna podnijeti šalu. Niko neće biti povrijeđen — ali neko će sigurno biti prozvan."
+  },
+  "examples": {
+    "en": [
+      "Who thinks they're funnier than they actually are?",
+      "Who gives the worst advice with the most confidence?",
+      "Who only texts when they need something?"
+    ],
+    "bs": [
+      "Ko misli da je smješniji nego što zaista jeste?",
+      "Ko daje najgore savjete s najviše samopouzdanja?",
+      "Ko se javi samo kad mu nešto treba?"
+    ]
+  },
+  "questions": [
+    { "type": "PICK_ONE", "ageRating": "AGE_16", "text": { "en": "Who takes the longest to get ready and still turns up last?", "bs": "Ko se najduže sprema i opet zadnji stigne?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who thinks they're funnier than they actually are?", "bs": "Ko misli da je smješniji nego što zaista jeste?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who would sell out the whole group for €100?", "bs": "Ko bi izdao cijelu ekipu za 200 KM?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who gives the worst advice with the most confidence?", "bs": "Ko daje najgore savjete s najviše samopouzdanja?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who would vanish from the group chat the moment they get into a relationship?", "bs": "Ko bi nestao iz grupnog chata čim uđe u vezu?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who is the worst at taking a hint?", "bs": "Ko najgore kapira aluzije?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who only texts when they need something?", "bs": "Ko se javi samo kad mu nešto treba?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who is the worst at keeping secrets?", "bs": "Ko najgore čuva tajne?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_16", "text": { "en": "Who would read your messages over your shoulder?", "bs": "Ko bi ti čitao poruke preko ramena?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who still holds a grudge about something from years ago?", "bs": "Ko još uvijek pamti uvredu od prije nekoliko godina?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who makes the biggest drama out of nothing?", "bs": "Ko pravi najveću dramu ni od čega?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who would take credit for someone else's idea?", "bs": "Ko bi sebi pripisao tuđu ideju?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who has the worst taste in partners?", "bs": "Ko ima najgori ukus za partnere?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_16", "text": { "en": "Who would cancel plans five minutes before meeting up?", "bs": "Ko bi otkazao dogovor pet minuta prije nalaska?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who pretends to know things they just looked up?", "bs": "Ko glumi da zna stvari koje je upravo potražio na internetu?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who would secretly check out an ex's new partner online?", "bs": "Ko bi potajno na mrežama provjeravao novog partnera svoje bivše ljubavi?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who would be the worst roommate?", "bs": "Ko bi bio najgori cimer?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who is the most passive-aggressive over text?", "bs": "Ko je najpasivno-agresivniji u porukama?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who always has to be carried through group projects?", "bs": "Koga uvijek neko mora vući kroz grupne projekte?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_16", "text": { "en": "Who would leave you on \"seen\" for a whole week?", "bs": "Ko bi te ostavio na \"seen\" cijelu sedmicu?" } },
+    { "type": "PICK_MANY", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Pick everyone who has gossiped about someone this month", "bs": "Izaberi sve koji su ovaj mjesec ogovarali nekoga" } },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "ageRating": "AGE_16",
+      "isAnonymous": true,
+      "text": { "en": "Have you ever sent a screenshot from this group to someone outside it?", "bs": "Je li ti se ikad desilo da screenshot iz ove grupe pošalješ nekome izvan nje?" },
+      "options": [
+        { "key": "yes", "emoji": "📸", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🤐", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "ageRating": "AGE_16",
+      "isAnonymous": true,
+      "text": { "en": "Have you ever muted this group chat?", "bs": "Je li ti se ikad desilo da utišaš ovaj grupni chat?" },
+      "options": [
+        { "key": "yes", "emoji": "🔕", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🔔", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    { "type": "DUEL_1V1", "ageRating": "AGE_16", "text": { "en": "{A} vs {B}: who comes up with wilder excuses to get out of plans?", "bs": "{A} protiv {B}: ko smišlja luđe izgovore da se izvuče iz dogovora?" } },
+    {
+      "type": "PREDICT",
+      "tone": "SPICY",
+      "ageRating": "AGE_16",
+      "text": { "en": "{X} gets a message from an ex at 2 a.m. What happens next?", "bs": "{X} dobije poruku od bivše ljubavi u 2 ujutro. Šta se dalje dešava?" },
+      "options": [
+        { "key": "reply", "emoji": "⚡", "label": { "en": "Replies instantly", "bs": "Odgovori odmah" } },
+        { "key": "group", "emoji": "📸", "label": { "en": "Sends a screenshot to the group", "bs": "Pošalje screenshot ekipi" } },
+        { "key": "seen", "emoji": "🧊", "label": { "en": "Leaves it on \"seen\"", "bs": "Ostavi na \"seen\"" } },
+        { "key": "block", "emoji": "🚫", "label": { "en": "Blocks them", "bs": "Blokira" } }
+      ]
+    },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who would forget your birthday but expect a big party for theirs?", "bs": "Ko bi zaboravio tvoj rođendan, a za svoj očekivao veliko slavlje?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_16", "text": { "en": "Who tells the same story every time we meet?", "bs": "Ko svaki put kad se vidimo priča istu priču?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_16", "text": { "en": "Who would complain about the bill after ordering the most?", "bs": "Ko bi se žalio na račun, a naručio je najviše?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_16", "text": { "en": "Who is always \"on the way\" but hasn't left the house yet?", "bs": "Ko je uvijek \"na putu\", a još nije izašao iz kuće?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_16", "text": { "en": "Who would ask for advice and then do the exact opposite?", "bs": "Ko bi tražio savjet, a onda uradio tačno suprotno?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who takes offence the fastest?", "bs": "Ko se najbrže uvrijedi?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who picks group photos based only on how they look?", "bs": "Ko bira grupne slike samo po tome kako sam izgleda?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who would \"forget\" their wallet right when it's their round?", "bs": "Ko bi \"zaboravio\" novčanik baš kad treba platiti svoju rundu?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_16", "text": { "en": "Who replies \"haha\" without actually laughing?", "bs": "Ko piše \"haha\", a uopšte se ne smije?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Who thinks they're always right — even when they're clearly wrong?", "bs": "Ko misli da je uvijek u pravu — čak i kad očito nije?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_16", "text": { "en": "Who would spoil the ending of a series on purpose?", "bs": "Ko bi namjerno otkrio kraj serije?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_16", "text": { "en": "Who sends voice messages longer than a podcast episode?", "bs": "Ko šalje glasovne poruke duže od epizode podcasta?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_16", "text": { "en": "Who would turn up to every party empty-handed?", "bs": "Ko bi na svaku žurku došao praznih ruku?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_16", "text": { "en": "Who acts busy but is actually just scrolling?", "bs": "Ko glumi zauzetost, a zapravo samo skrola?" } },
+    { "type": "PICK_MANY", "tone": "SPICY", "ageRating": "AGE_16", "text": { "en": "Pick everyone who would leave this group chat if they could", "bs": "Izaberi sve koji bi napustili ovaj grupni chat da mogu" } },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_16",
+      "text": { "en": "Have you ever pretended not to see someone from this group out in public?", "bs": "Je li ti se ikad desilo da se praviš da ne vidiš nekoga iz ove grupe na ulici?" },
+      "options": [
+        { "key": "yes", "emoji": "🙈", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "👋", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_16",
+      "text": { "en": "Have you ever gossiped about someone in this group?", "bs": "Je li ti se ikad desilo da ogovaraš nekoga iz ove grupe?" },
+      "options": [
+        { "key": "yes", "emoji": "🗣️", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🤐", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    { "type": "DUEL_1V1", "ageRating": "AGE_16", "text": { "en": "{A} vs {B}: who is more stubborn?", "bs": "{A} protiv {B}: ko je tvrdoglaviji?" } },
+    { "type": "DUEL_1V1", "ageRating": "AGE_16", "text": { "en": "{A} vs {B}: who takes longer to reply to a message?", "bs": "{A} protiv {B}: kome treba duže da odgovori na poruku?" } },
+    {
+      "type": "PREDICT",
+      "ageRating": "AGE_16",
+      "text": { "en": "Someone tells {X} they're wrong in front of everyone. What happens?", "bs": "Neko pred svima kaže da {X} nije u pravu. Šta se dešava?" },
+      "options": [
+        { "key": "admit", "emoji": "🙏", "label": { "en": "Admits it gracefully", "bs": "Fino prizna grešku" } },
+        { "key": "argue", "emoji": "🗯️", "label": { "en": "Argues for another hour", "bs": "Raspravlja još sat vremena" } },
+        { "key": "google", "emoji": "🔎", "label": { "en": "Googles to prove a point", "bs": "Gugla da dokaže svoje" } },
+        { "key": "sulk", "emoji": "😤", "label": { "en": "Sulks for the rest of the night", "bs": "Duri se do kraja večeri" } }
+      ]
+    }
+  ]
+}

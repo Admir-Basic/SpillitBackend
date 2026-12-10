@@ -1,0 +1,45 @@
+# Local development services for spillit-backend.
+# Usage: docker compose up -d
+# Host ports are non-default (5442 / 6390 / 9030 / 9031) so they don't clash with other local projects.
+name: spillit
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: spillit
+      POSTGRES_PASSWORD: spillit
+      POSTGRES_DB: spillit
+    ports:
+      - '${POSTGRES_PORT:-5442}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U spillit']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '${REDIS_PORT:-6390}:6379'
+    volumes:
+      - redis-data:/data
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: spillit
+      MINIO_ROOT_PASSWORD: spillit-dev-secret
+    ports:
+      - '${MINIO_PORT:-9030}:9000'
+      - '${MINIO_CONSOLE_PORT:-9031}:9001'
+    volumes:
+      - minio-data:/data
+
+volumes:
+  postgres-data:
+  redis-data:
+  minio-data:

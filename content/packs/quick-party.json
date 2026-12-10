@@ -1,0 +1,295 @@
+{
+  "slug": "quick-party",
+  "isSystem": false,
+  "section": "quick-play",
+  "mode": "QUICK",
+  "emoji": "🎉",
+  "color": ["#F72585", "#4CC9F0"],
+  "priceCoins": 5000,
+  "iapProductId": "pack_quick_party",
+  "questionsPerPurchase": 70,
+  "dailyQuota": 1,
+  "ageRating": "ALL",
+  "minMembers": 3,
+  "isNew": true,
+  "name": { "en": "Party mix", "bs": "Žurka miks" },
+  "subtitle": { "en": "Fast, funny and a little cheeky", "bs": "Brzo, smiješno i malo bezobrazno" },
+  "description": {
+    "en": "The main pack for quick play: 70 short questions made for laughing out loud together. Start a round when the crew is in one place and see who gets roasted.",
+    "bs": "Glavni paket za brzu igru: 70 kratkih pitanja za glasan smijeh u društvu. Pokrenite rundu kad je ekipa na okupu i vidite koga će sve zadesiti."
+  },
+  "examples": {
+    "en": [
+      "Who would turn a quiet dinner into a karaoke night?",
+      "Who would spend three hours in IKEA and buy only candles?",
+      "Would you rather sneeze glitter or hiccup bubbles?"
+    ],
+    "bs": [
+      "Ko bi mirnu večeru pretvorio u karaoke žurku?",
+      "Ko bi u IKEA-i proveo tri sata i kupio samo svijeće?",
+      "Šta bi radije: kihati šljokice ili štucati mjehuriće?"
+    ]
+  },
+  "questions": [
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would turn a quiet dinner into a karaoke night?", "bs": "Ko bi mirnu večeru pretvorio u karaoke žurku?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would get banned from board game night?", "bs": "Ko bi dobio zabranu dolaska na večer društvenih igara?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who takes the most selfies per day?", "bs": "Ko napravi najviše selfija dnevno?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would lose an argument to a three-year-old?", "bs": "Ko bi izgubio raspravu s trogodišnjim djetetom?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would accidentally send a screenshot to the person in it?", "bs": "Ko bi slučajno poslao screenshot baš osobi koja je na njemu?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would cheat at Monopoly?", "bs": "Ko bi varao u Monopolu?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would scream the loudest on a roller coaster?", "bs": "Ko bi najglasnije vrištao na roller coasteru?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would eat the last slice without asking?", "bs": "Ko bi pojeo zadnje parče bez pitanja?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would dance even without music?", "bs": "Ko bi plesao i bez muzike?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would stay in character all night at a costume party?", "bs": "Ko bi na maskenbalu cijelu večer glumio svoj lik?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would dye their hair blue on a dare?", "bs": "Ko bi na opkladu ofarbao kosu u plavo?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would wear sunglasses indoors and call it a vibe?", "bs": "Ko bi u zatvorenom nosio naočale za sunce i rekao da je to fazon?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would smuggle snacks into the cinema in their jacket?", "bs": "Ko bi u kino prošvercovao grickalice u jakni?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who sings every song with completely wrong lyrics?", "bs": "Ko pjeva svaku pjesmu s potpuno pogrešnim riječima?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would pose as a waiter at a stranger's wedding?", "bs": "Ko bi se na tuđoj svadbi pravio da je konobar?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would get into a fight with the GPS?", "bs": "Ko bi se posvađao s GPS-om?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would bring a speaker to the beach?", "bs": "Ko bi na plažu ponio zvučnik?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would order for the whole table without asking?", "bs": "Ko bi naručio za cijeli sto bez pitanja?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who quotes movies in every single conversation?", "bs": "Ko citira filmove u svakom razgovoru?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would fall off their chair laughing?", "bs": "Ko bi pao sa stolice od smijeha?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would win best dressed at any party?", "bs": "Ko bi bio najbolje obučen na bilo kojoj žurci?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would teach the whole party a dance routine?", "bs": "Ko bi cijelu žurku naučio koreografiju?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who has the most chaotic photo gallery?", "bs": "Ko ima najhaotičniju galeriju u mobitelu?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would spend three hours in IKEA and buy only candles?", "bs": "Ko bi u IKEA-i proveo tri sata i kupio samo svijeće?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would turn a pool party into a cannonball contest?", "bs": "Ko bi žurku na bazenu pretvorio u takmičenje u skakanju \"na bombu\"?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would accidentally call the teacher \"Mum\"?", "bs": "Ko bi nastavnicu slučajno nazvao \"mama\"?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who does the worst impressions of everyone here?", "bs": "Ko najgore imitira sve ovdje?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who has the loudest sneeze?", "bs": "Ko najglasnije kiše?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who posts a story from every party?", "bs": "Ko objavi story sa svake žurke?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would bring the weirdest gift to a party?", "bs": "Ko bi donio najčudniji poklon na žurku?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would reply to a serious message with a meme?", "bs": "Ko bi na ozbiljnu poruku odgovorio memeom?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would pop to the shop in slippers?", "bs": "Ko bi skoknuo do prodavnice u papučama?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would treat everyone to ice cream?", "bs": "Ko bi svima platio sladoled?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would lose their voice from cheering?", "bs": "Ko bi izgubio glas od navijanja?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who never picks truth in truth or dare?", "bs": "Ko u igri \"istina ili izazov\" nikad ne bira istinu?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would burn toast twice in a row?", "bs": "Ko bi dvaput zaredom zagorio tost?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would be the best party host?", "bs": "Ko bi bio najbolji domaćin žurke?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would accidentally go live on Instagram?", "bs": "Ko bi slučajno pokrenuo live na Instagramu?" } },
+    {
+      "type": "YES_NO", "isAnonymous": true,
+      "text": { "en": "Has your phone ever \"died\" just so you could dodge a call?", "bs": "Je li ti se ikad \"ispraznio mobitel\" samo da izbjegneš poziv?" },
+      "options": [
+        { "key": "yes", "emoji": "🔋", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "tone": "MILD", "isAnonymous": true,
+      "text": { "en": "Do you still sleep with a stuffed animal?", "bs": "Spavaš li još uvijek s plišanom igračkom?" },
+      "options": [
+        { "key": "yes", "emoji": "🧸", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Have you ever googled your own name?", "bs": "Je li ti se ikad desilo da guglaš svoje ime?" },
+      "options": [
+        { "key": "yes", "emoji": "🔎", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Have you ever laughed so hard you snorted?", "bs": "Je li ti se ikad desilo da od smijeha zagrokćeš?" },
+      "options": [
+        { "key": "yes", "emoji": "🐷", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Have you ever rehearsed an argument in the shower?", "bs": "Je li ti se ikad desilo da pod tušem vježbaš svađu?" },
+      "options": [
+        { "key": "yes", "emoji": "🚿", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "isAnonymous": true,
+      "text": { "en": "Have you ever spent an hour snooping on someone's profile?", "bs": "Je li ti se ikad desilo da sat vremena njuškaš nečiji profil?" },
+      "options": [
+        { "key": "yes", "emoji": "🕵️", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO", "isAnonymous": true,
+      "text": { "en": "Have you ever blamed your fart on someone else?", "bs": "Je li ti se ikad desilo da svoj prdež prišiješ nekom drugom?" },
+      "options": [
+        { "key": "yes", "emoji": "💨", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Have you ever walked straight into a glass door?", "bs": "Je li ti se ikad desilo da udariš pravo u staklena vrata?" },
+      "options": [
+        { "key": "yes", "emoji": "🚪", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Do you know a cartoon theme song by heart?", "bs": "Znaš li napamet pjesmu iz nekog crtića?" },
+      "options": [
+        { "key": "yes", "emoji": "🎵", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather sneeze glitter or hiccup bubbles?", "bs": "Šta bi radije: kihati šljokice ili štucati mjehuriće?" },
+      "options": [
+        { "key": "glitter", "emoji": "✨", "label": { "en": "Sneeze glitter", "bs": "Kihati šljokice" } },
+        { "key": "bubbles", "emoji": "🫧", "label": { "en": "Hiccup bubbles", "bs": "Štucati mjehuriće" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather be TikTok famous or secretly rich?", "bs": "Šta bi radije: slavu na TikToku ili tajno bogatstvo?" },
+      "options": [
+        { "key": "famous", "emoji": "📱", "label": { "en": "TikTok famous", "bs": "Slava na TikToku" } },
+        { "key": "rich", "emoji": "💰", "label": { "en": "Secretly rich", "bs": "Tajno bogatstvo" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather live in a castle or a lighthouse?", "bs": "Šta bi radije: živjeti u dvorcu ili u svjetioniku?" },
+      "options": [
+        { "key": "castle", "emoji": "🏰", "label": { "en": "Castle", "bs": "Dvorac" } },
+        { "key": "lighthouse", "emoji": "🌊", "label": { "en": "Lighthouse", "bs": "Svjetionik" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather eat only sweet or only salty forever?", "bs": "Šta bi radije zauvijek: samo slatko ili samo slano?" },
+      "options": [
+        { "key": "sweet", "emoji": "🍩", "label": { "en": "Only sweet", "bs": "Samo slatko" } },
+        { "key": "salty", "emoji": "🥨", "label": { "en": "Only salty", "bs": "Samo slano" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather always smell of garlic or of wet dog?", "bs": "Šta bi radije: uvijek mirisati na bijeli luk ili na mokrog psa?" },
+      "options": [
+        { "key": "garlic", "emoji": "🧄", "label": { "en": "Garlic", "bs": "Bijeli luk" } },
+        { "key": "dog", "emoji": "🐕", "label": { "en": "Wet dog", "bs": "Mokar pas" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have a pet penguin or a pet sloth?", "bs": "Šta bi radije za ljubimca: pingvina ili ljenivca?" },
+      "options": [
+        { "key": "penguin", "emoji": "🐧", "label": { "en": "Penguin", "bs": "Pingvin" } },
+        { "key": "sloth", "emoji": "🦥", "label": { "en": "Sloth", "bs": "Ljenivac" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather throw the party or crash someone else's?", "bs": "Šta bi radije: praviti žurku ili upasti na tuđu?" },
+      "options": [
+        { "key": "host", "emoji": "🏠", "label": { "en": "Throw it", "bs": "Praviti svoju" } },
+        { "key": "crash", "emoji": "🚪", "label": { "en": "Crash one", "bs": "Upasti na tuđu" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have your own theme song or a laugh track?", "bs": "Šta bi radije: da te svuda prati tvoja pjesma ili smijeh publike?" },
+      "options": [
+        { "key": "song", "emoji": "🎺", "label": { "en": "Theme song", "bs": "Moja pjesma" } },
+        { "key": "laugh", "emoji": "🤣", "label": { "en": "Laugh track", "bs": "Smijeh publike" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have a talking car or a flying bike?", "bs": "Šta bi radije: auto koji priča ili bicikl koji leti?" },
+      "options": [
+        { "key": "car", "emoji": "🚗", "label": { "en": "Talking car", "bs": "Auto koji priča" } },
+        { "key": "bike", "emoji": "🚲", "label": { "en": "Flying bike", "bs": "Bicikl koji leti" } }
+      ]
+    },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} or {B}: who wins a tickle fight?", "bs": "{A} ili {B}: ko pobjeđuje u borbi golicanjem?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} or {B}: who does the better robot dance?", "bs": "{A} ili {B}: ko bolje pleše robota?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} or {B}: who lasts longer in a horror film?", "bs": "{A} ili {B}: ko duže preživi u horor filmu?" } },
+    { "type": "DUEL_1V1", "text": { "en": "{A} or {B}: who wins a burping contest?", "bs": "{A} ili {B}: ko pobjeđuje u takmičenju u podrigivanju?" } },
+    { "type": "DUEL_1V1", "text": { "en": "{A} or {B}: who is the worse driver?", "bs": "{A} ili {B}: ko gore vozi?" } },
+    { "type": "DUEL_1V1", "text": { "en": "{A} or {B}: who spends more on food delivery?", "bs": "{A} ili {B}: ko više troši na dostavu hrane?" } },
+    { "type": "DUEL_1V1", "text": { "en": "{A} or {B}: who takes longer in the bathroom?", "bs": "{A} ili {B}: ko se duže zadrži u kupatilu?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} or {B}: who tells the cheesier jokes?", "bs": "{A} ili {B}: ko priča bajatije fore?" } },
+    { "type": "DUEL_1V1", "text": { "en": "{A} or {B}: who gets more likes on a selfie?", "bs": "{A} ili {B}: ko dobije više lajkova na selfiju?" } },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} gets the group's bank card for one hour. What gets bought?", "bs": "{X} na sat vremena dobije karticu cijele ekipe. Šta kupi?" },
+      "options": [
+        { "key": "pizza", "emoji": "🍕", "label": { "en": "Pizza for twenty", "bs": "Picu za dvadeset ljudi" } },
+        { "key": "trip", "emoji": "✈️", "label": { "en": "A trip for everyone", "bs": "Putovanje za sve" } },
+        { "key": "nothing", "emoji": "😇", "label": { "en": "Nothing, too responsible", "bs": "Ništa, previše savjesno" } },
+        { "key": "useless", "emoji": "🦩", "label": { "en": "Something totally useless", "bs": "Nešto potpuno beskorisno" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} is throwing a party tonight. What kind?", "bs": "{X} večeras pravi žurku. Kakva je to žurka?" },
+      "options": [
+        { "key": "games", "emoji": "🎲", "label": { "en": "Board games and tea", "bs": "Društvene igre i čaj" } },
+        { "key": "costume", "emoji": "🦸", "label": { "en": "Themed costume party", "bs": "Kostimirana tematska žurka" } },
+        { "key": "karaoke", "emoji": "🎤", "label": { "en": "Karaoke till dawn", "bs": "Karaoke do zore" } },
+        { "key": "deep", "emoji": "🕯️", "label": { "en": "Five people, deep talks", "bs": "Petoro ljudi i duboki razgovori" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} gets one wish from a genie. What is it?", "bs": "{X} dobije jednu želju od duha iz lampe. Šta poželi?" },
+      "options": [
+        { "key": "money", "emoji": "💸", "label": { "en": "Unlimited money", "bs": "Neograničen novac" } },
+        { "key": "more", "emoji": "🧞", "label": { "en": "More wishes", "bs": "Još želja" } },
+        { "key": "holiday", "emoji": "🏝️", "label": { "en": "An endless holiday", "bs": "Vječni odmor" } },
+        { "key": "peace", "emoji": "🕊️", "label": { "en": "World peace (for the likes)", "bs": "Mir u svijetu (zbog lajkova)" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} gets five minutes on live TV. What happens?", "bs": "{X} dobije pet minuta uživo na televiziji. Šta se dešava?" },
+      "options": [
+        { "key": "mum", "emoji": "👋", "label": { "en": "Says hi to mum", "bs": "Pozdravi mamu" } },
+        { "key": "dance", "emoji": "💃", "label": { "en": "Bursts into a dance", "bs": "Zapleše" } },
+        { "key": "freeze", "emoji": "🧊", "label": { "en": "Freezes completely", "bs": "Potpuno se ukoči" } },
+        { "key": "promo", "emoji": "📣", "label": { "en": "Promotes our group chat", "bs": "Reklamira našu grupu" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} picks what we eat tonight. What is it?", "bs": "{X} bira šta večeras jedemo. Šta će biti?" },
+      "options": [
+        { "key": "pizza", "emoji": "🍕", "label": { "en": "Pizza. Again.", "bs": "Opet pica" } },
+        { "key": "fancy", "emoji": "🥂", "label": { "en": "A fancy restaurant", "bs": "Fini restoran" } },
+        { "key": "home", "emoji": "🍲", "label": { "en": "Something homemade", "bs": "Nešto domaće" } },
+        { "key": "cereal", "emoji": "🥣", "label": { "en": "Cereal for dinner", "bs": "Pahuljice za večeru" } }
+      ]
+    }
+  ]
+}

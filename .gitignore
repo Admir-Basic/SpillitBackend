@@ -1,0 +1,21 @@
+# deps / build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# generated Prisma client (pnpm install → prisma generate)
+src/generated/
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs / OS / IDE
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

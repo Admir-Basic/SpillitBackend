@@ -1,0 +1,176 @@
+{
+  "slug": "future",
+  "isSystem": false,
+  "section": "special",
+  "emoji": "🔮",
+  "color": ["#304FFE", "#E040FB"],
+  "priceCoins": 5000,
+  "iapProductId": "pack_future",
+  "questionsPerPurchase": 15,
+  "dailyQuota": 1,
+  "ageRating": "ALL",
+  "minMembers": 3,
+  "isNew": false,
+  "name": { "en": "The future", "bs": "Budućnost" },
+  "subtitle": { "en": "Where will the group be in ten years?", "bs": "Gdje će ekipa biti za deset godina?" },
+  "description": {
+    "en": "Predictions about your group ten years from now: careers, kids, millions and moving abroad. Screenshot the results and check back in 2036.",
+    "bs": "Predviđanja o vašoj ekipi za deset godina: karijere, djeca, milioni i selidbe. Sačuvajte rezultate i provjerite ih 2036."
+  },
+  "examples": {
+    "en": [
+      "Who will be the first to get married?",
+      "Who will move abroad and never come back?",
+      "Who will be exactly the same in ten years?"
+    ],
+    "bs": [
+      "Ko će se prvi vjenčati?",
+      "Ko će se odseliti u inostranstvo i nikad se ne vratiti?",
+      "Ko se za deset godina neće nimalo promijeniti?"
+    ]
+  },
+  "questions": [
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will be the first to get married?", "bs": "Ko će se prvi vjenčati?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who will have the most kids in ten years?", "bs": "Ko će za deset godina imati najviše djece?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will be a millionaire ten years from now?", "bs": "Ko će za deset godina zaraditi prvi milion?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will move abroad and never come back?", "bs": "Ko će se odseliti u inostranstvo i nikad se ne vratiti?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will be exactly the same in ten years?", "bs": "Ko se za deset godina neće nimalo promijeniti?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will be running their own business?", "bs": "Ko će voditi vlastiti biznis?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will become a little bit famous?", "bs": "Ko će postati pomalo poznat?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who will still be single and loving every minute of it?", "bs": "Ko će i dalje biti single i uživati u svakoj minuti?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will live on a farm with far too many animals?", "bs": "Ko će živjeti na farmi s previše životinja?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will organise the ten-year reunion?", "bs": "Ko će organizovati okupljanje nakon deset godina?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who will forget this group chat ever existed?", "bs": "Ko će zaboraviti da je ovaj grupni chat ikad postojao?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will write a book?", "bs": "Ko će napisati knjigu?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who will have the biggest glow-up?", "bs": "Ko će se za deset godina najviše promijeniti nabolje?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will be the coolest parent?", "bs": "Ko će biti najkul roditelj?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who will still be living with their parents?", "bs": "Ko će i dalje živjeti s roditeljima?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will switch careers completely?", "bs": "Ko će potpuno promijeniti karijeru?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will still be posting in this group every day?", "bs": "Ko će i dalje svaki dan pisati u ovu grupu?" } },
+    { "type": "PICK_MANY", "text": { "en": "Pick everyone who'll still be in your life ten years from now", "bs": "Izaberi sve koji će ti i za deset godina biti u životu" } },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "Ten years from now, where does {X} live?", "bs": "Gdje {X} živi za deset godina?" },
+      "options": [
+        { "key": "penthouse", "emoji": "🌆", "label": { "en": "A penthouse in a big city", "bs": "Penthaus u velikom gradu" } },
+        { "key": "countryside", "emoji": "🏡", "label": { "en": "A house in the countryside", "bs": "Kuća na selu" } },
+        { "key": "abroad", "emoji": "🌍", "label": { "en": "On another continent", "bs": "Na drugom kontinentu" } },
+        { "key": "same", "emoji": "📍", "label": { "en": "Same street as now", "bs": "U istoj ulici kao sada" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "text": { "en": "What does {X} do for a living in ten years?", "bs": "Šta {X} radi za deset godina?" },
+      "options": [
+        { "key": "boss", "emoji": "💼", "label": { "en": "Runs a company", "bs": "Vodi firmu" } },
+        { "key": "creative", "emoji": "🎨", "label": { "en": "Something creative", "bs": "Nešto kreativno" } },
+        { "key": "influencer", "emoji": "🤳", "label": { "en": "Full-time influencer", "bs": "Influenser na puno radno vrijeme" } },
+        { "key": "same", "emoji": "😩", "label": { "en": "Same job, still complaining", "bs": "Isti posao, i dalje kuka" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} in ten years: what's the vibe?", "bs": "{X} za deset godina: kakva je vibra?" },
+      "options": [
+        { "key": "zen", "emoji": "🧘", "label": { "en": "Calm and zen", "bs": "Mirno i zen" } },
+        { "key": "chaos", "emoji": "🌪️", "label": { "en": "Even more chaotic", "bs": "Još haotičnije" } },
+        { "key": "busy", "emoji": "💸", "label": { "en": "Rich and always busy", "bs": "Bogato i stalno užurbano" } },
+        { "key": "family", "emoji": "👨‍👩‍👧", "label": { "en": "Family life", "bs": "Porodični život" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "How many pets does {X} have in ten years?", "bs": "Koliko ljubimaca {X} ima za deset godina?" },
+      "options": [
+        { "key": "none", "emoji": "🚫", "label": { "en": "None", "bs": "Nijednog" } },
+        { "key": "one", "emoji": "🐶", "label": { "en": "One very spoiled pet", "bs": "Jednog jako razmaženog" } },
+        { "key": "few", "emoji": "🐈", "label": { "en": "Three or four", "bs": "Tri ili četiri" } },
+        { "key": "zoo", "emoji": "🦒", "label": { "en": "A whole zoo", "bs": "Cijeli zoološki vrt" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "What does {X} drive in ten years?", "bs": "Šta {X} vozi za deset godina?" },
+      "options": [
+        { "key": "sports", "emoji": "🏎️", "label": { "en": "A sports car", "bs": "Sportski auto" } },
+        { "key": "electric", "emoji": "🔌", "label": { "en": "An electric car", "bs": "Električni auto" } },
+        { "key": "old", "emoji": "🚙", "label": { "en": "The same old car", "bs": "Isti stari auto" } },
+        { "key": "bike", "emoji": "🚲", "label": { "en": "A bicycle", "bs": "Bicikl" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} in ten years: what's the biggest achievement?", "bs": "{X} za deset godina: šta je najveće postignuće?" },
+      "options": [
+        { "key": "career", "emoji": "🏆", "label": { "en": "A dream career", "bs": "Karijera iz snova" } },
+        { "key": "family", "emoji": "🏠", "label": { "en": "A happy family", "bs": "Sretna porodica" } },
+        { "key": "travel", "emoji": "🗺️", "label": { "en": "Visited 50 countries", "bs": "50 obiđenih zemalja" } },
+        { "key": "viral", "emoji": "📈", "label": { "en": "Went viral once", "bs": "Jedan viralni snimak" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} arrives at the ten-year reunion… how?", "bs": "{X} dolazi na okupljanje nakon deset godina… kako?" },
+      "options": [
+        { "key": "late", "emoji": "⏰", "label": { "en": "Two hours late", "bs": "Dva sata kasnije" } },
+        { "key": "limo", "emoji": "🚘", "label": { "en": "In a limo", "bs": "Limuzinom" } },
+        { "key": "kids", "emoji": "👶", "label": { "en": "With a crowd of kids", "bs": "S gomilom djece" } },
+        { "key": "unchanged", "emoji": "🪞", "label": { "en": "Looking exactly the same", "bs": "Izgleda potpuno isto" } }
+      ]
+    },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will be the first to buy a house?", "bs": "Ko će prvi kupiti kuću ili stan?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will have the most unexpected career?", "bs": "Ko će imati najneočekivaniju karijeru?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will run a marathon?", "bs": "Ko će istrčati maraton?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will have lived in the most countries?", "bs": "Ko će živjeti u najviše različitih zemalja?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will become a morning person?", "bs": "Ko će postati jutarnji tip?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will still go to the same café every week?", "bs": "Ko će i dalje svake sedmice sjediti u istom kafiću?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will invent something genuinely useful?", "bs": "Ko će izmisliti nešto zaista korisno?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will have the biggest wedding?", "bs": "Ko će imati najveću svadbu?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will become the best cook in the family?", "bs": "Ko će postati najbolji kuhar u porodici?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will retire the earliest?", "bs": "Ko će se najranije penzionisati?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will still be the life of every party?", "bs": "Ko će i dalje biti duša svake žurke?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will speak the most languages?", "bs": "Ko će govoriti najviše jezika?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who will be obsessed with their garden?", "bs": "Ko će biti opsjednut svojom baštom?" } },
+    { "type": "PICK_MANY", "text": { "en": "Pick everyone who'll have kids within five years", "bs": "Izaberi sve koji će za pet godina imati djecu" } },
+    { "type": "PICK_MANY", "tone": "MILD", "text": { "en": "Pick everyone who'll be living in a different city", "bs": "Izaberi sve koji će živjeti u drugom gradu" } },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} gets a Wikipedia page in ten years. What for?", "bs": "{X} za deset godina dobije stranicu na Wikipediji. Zbog čega?" },
+      "options": [
+        { "key": "invention", "emoji": "💡", "label": { "en": "A brilliant invention", "bs": "Genijalan izum" } },
+        { "key": "record", "emoji": "🏅", "label": { "en": "A weird world record", "bs": "Čudan svjetski rekord" } },
+        { "key": "art", "emoji": "🎤", "label": { "en": "Music or art", "bs": "Muzika ili umjetnost" } },
+        { "key": "scandal", "emoji": "📰", "label": { "en": "A small scandal", "bs": "Mali skandal" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} in ten years: what's a typical weekend?", "bs": "{X} za deset godina: kako izgleda vikend?" },
+      "options": [
+        { "key": "kids", "emoji": "🧸", "label": { "en": "Kids' birthday parties", "bs": "Dječiji rođendani" } },
+        { "key": "travel", "emoji": "✈️", "label": { "en": "A city break abroad", "bs": "Vikend u nekom gradu vani" } },
+        { "key": "garden", "emoji": "🌱", "label": { "en": "Gardening and naps", "bs": "Bašta i dremke" } },
+        { "key": "party", "emoji": "🎉", "label": { "en": "Still partying", "bs": "I dalje žurke" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} gets a message in this group ten years from now. How fast is the reply?", "bs": "{X} za deset godina dobije poruku u ovoj grupi. Kako brzo odgovori?" },
+      "options": [
+        { "key": "instant", "emoji": "⚡", "label": { "en": "Instantly", "bs": "Odmah" } },
+        { "key": "week", "emoji": "📅", "label": { "en": "A week later", "bs": "Za sedmicu" } },
+        { "key": "voice", "emoji": "🎙️", "label": { "en": "With a ten-minute voice message", "bs": "Glasovnom od deset minuta" } },
+        { "key": "never", "emoji": "👻", "label": { "en": "Never — too busy", "bs": "Nikad — nema vremena" } }
+      ]
+    }
+  ]
+}

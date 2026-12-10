@@ -1,0 +1,245 @@
+{
+  "slug": "what-if",
+  "isSystem": false,
+  "section": "new-modes",
+  "emoji": "⚖️",
+  "color": ["#2962FF", "#00E5B0"],
+  "priceCoins": 5000,
+  "iapProductId": "pack_what_if",
+  "questionsPerPurchase": 15,
+  "dailyQuota": 1,
+  "ageRating": "ALL",
+  "minMembers": 3,
+  "isNew": false,
+  "name": { "en": "What if…?", "bs": "Šta ako?" },
+  "subtitle": { "en": "Islands, aliens, lottery wins — imagine the chaos", "bs": "Ostrva, vanzemaljci, dobitak na lotu — zamisli haos" },
+  "description": {
+    "en": "Wild hypothetical situations with your group as the main cast. Who builds the shelter, and who eats all the supplies?",
+    "bs": "Lude zamišljene situacije u kojima ste vi glavne uloge. Ko pravi sklonište, a ko pojede sve zalihe?"
+  },
+  "examples": {
+    "en": [
+      "If we got stranded on an island, who would eat all the supplies on day one?",
+      "If aliens landed tomorrow, who would volunteer to talk to them?",
+      "If we were in a horror movie, who would say \"I'll be right back\"?"
+    ],
+    "bs": [
+      "Da se nasučemo na pusto ostrvo, ko bi već prvi dan pojeo sve zalihe?",
+      "Da sutra slete vanzemaljci, ko bi se dobrovoljno javio da razgovara s njima?",
+      "Da smo u horor filmu, ko bi rekao \"Odmah se vraćam\"?"
+    ]
+  },
+  "questions": [
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If we got stranded on an island, who would build the shelter?", "bs": "Da se nasučemo na pusto ostrvo, ko bi napravio sklonište?" } },
+    { "type": "PICK_ONE", "text": { "en": "If we got stranded on an island, who would eat all the supplies on day one?", "bs": "Da se nasučemo na pusto ostrvo, ko bi već prvi dan pojeo sve zalihe?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If aliens landed tomorrow, who would volunteer to talk to them?", "bs": "Da sutra slete vanzemaljci, ko bi se dobrovoljno javio da razgovara s njima?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If we were locked in a haunted house overnight, who would run first?", "bs": "Da ostanemo zaključani preko noći u ukletoj kući, ko bi prvi pobjegao?" } },
+    { "type": "PICK_ONE", "text": { "en": "If we started a band, who would leave to go solo?", "bs": "Da osnujemo bend, ko bi nas napustio zbog solo karijere?" } },
+    { "type": "PICK_ONE", "text": { "en": "If phones disappeared for a week, who would struggle the most?", "bs": "Da telefoni nestanu na sedmicu dana, ko bi se najteže snašao?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If we were the crew in a heist movie, who would be the mastermind?", "bs": "Da smo ekipa u filmu o pljački, ko bi bio mozak operacije?" } },
+    { "type": "PICK_ONE", "text": { "en": "If we were the crew in a heist movie, who would get us all caught?", "bs": "Da smo ekipa u filmu o pljački, zbog koga bi nas sve uhvatili?" } },
+    { "type": "PICK_ONE", "text": { "en": "If we swapped lives for a day, whose life would be the most chaotic to live?", "bs": "Da se na jedan dan zamijenimo životima, čiji bi život bio najhaotičniji?" } },
+    { "type": "PICK_ONE", "text": { "en": "If pets could talk, who would have the most explaining to do?", "bs": "Da ljubimci mogu pričati, ko bi imao najviše toga da objašnjava?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If we were in a horror movie, who would say \"I'll be right back\"?", "bs": "Da smo u horor filmu, ko bi rekao \"Odmah se vraćam\"?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If we lived in medieval times, who would end up on the throne?", "bs": "Da živimo u srednjem vijeku, ko bi završio na prijestolju?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If we were all on a dating reality show, who would win?", "bs": "Da smo svi u reality showu za upoznavanje, ko bi pobijedio?" } },
+    { "type": "PICK_ONE", "text": { "en": "If time froze for everyone but one of us, who would abuse it the most?", "bs": "Da se vrijeme zaustavi za sve osim za jednu osobu iz ekipe, ko bi to najviše zloupotrijebio?" } },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "If {X} won the lottery, what would they do first?", "bs": "{X} dobije na lotu. Šta prvo uradi?" },
+      "options": [
+        { "key": "quit", "emoji": "👋", "label": { "en": "Quit their job the same day", "bs": "Isti dan da otkaz" } },
+        { "key": "invest", "emoji": "📈", "label": { "en": "Invest every last cent", "bs": "Uloži sve do zadnjeg feninga" } },
+        { "key": "party", "emoji": "🎉", "label": { "en": "Throw the party of the century", "bs": "Napravi žurku stoljeća" } },
+        { "key": "secret", "emoji": "🤐", "label": { "en": "Tell absolutely no one", "bs": "Ne kaže apsolutno nikome" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "If {X} were invisible for a day, what would they do?", "bs": "{X} na jedan dan dobije moć nevidljivosti. Šta radi?" },
+      "options": [
+        { "key": "spy", "emoji": "👀", "label": { "en": "Spy on the group", "bs": "Špijunira ekipu" } },
+        { "key": "prank", "emoji": "🃏", "label": { "en": "Prank everyone", "bs": "Zeza sve redom" } },
+        { "key": "sleep", "emoji": "😴", "label": { "en": "Sleep — nobody can bother them", "bs": "Spava — niko ne može smetati" } },
+        { "key": "free", "emoji": "🎟️", "label": { "en": "Free cinema and concerts", "bs": "Ide besplatno u kino i na koncerte" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "If {X} ran the country for a day, what would the first new law be?", "bs": "Da {X} jedan dan vodi državu, koji bi bio prvi novi zakon?" },
+      "options": [
+        { "key": "naps", "emoji": "💤", "label": { "en": "Mandatory afternoon naps", "bs": "Obavezno popodnevno spavanje" } },
+        { "key": "pizza", "emoji": "🍕", "label": { "en": "Free pizza on Fridays", "bs": "Besplatna pizza petkom" } },
+        { "key": "monday", "emoji": "📅", "label": { "en": "Mondays abolished", "bs": "Ukidanje ponedjeljka" } },
+        { "key": "pets", "emoji": "🐕", "label": { "en": "Pets allowed everywhere", "bs": "Ljubimci dozvoljeni svugdje" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "If {X} could live in any era, which would it be?", "bs": "{X} može živjeti u bilo kojem dobu. Koje bira?" },
+      "options": [
+        { "key": "ancient", "emoji": "🏛️", "label": { "en": "Ancient Rome", "bs": "Stari Rim" } },
+        { "key": "medieval", "emoji": "🏰", "label": { "en": "Knights and castles", "bs": "Vitezovi i dvorci" } },
+        { "key": "eighties", "emoji": "📼", "label": { "en": "The eighties", "bs": "Osamdesete" } },
+        { "key": "future", "emoji": "🚀", "label": { "en": "The year 3000", "bs": "Godina 3000." } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "If {X} opened a business, what would it be?", "bs": "Da {X} otvori biznis, šta bi to bilo?" },
+      "options": [
+        { "key": "cafe", "emoji": "☕", "label": { "en": "A cosy café", "bs": "Ugodan kafić" } },
+        { "key": "startup", "emoji": "💻", "label": { "en": "A tech startup", "bs": "Tech startup" } },
+        { "key": "doghotel", "emoji": "🐾", "label": { "en": "A hotel for dogs", "bs": "Hotel za pse" } },
+        { "key": "club", "emoji": "🪩", "label": { "en": "A nightclub", "bs": "Noćni klub" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "If {X} got a time machine, where would they go first?", "bs": "{X} dobije vremensku mašinu. Gdje prvo ide?" },
+      "options": [
+        { "key": "dinos", "emoji": "🦖", "label": { "en": "To see the dinosaurs", "bs": "Kod dinosaurusa" } },
+        { "key": "fix", "emoji": "🩹", "label": { "en": "Back to fix an old mistake", "bs": "Nazad da popravi staru grešku" } },
+        { "key": "future", "emoji": "🔭", "label": { "en": "A peek into the future", "bs": "Da zaviri u budućnost" } },
+        { "key": "yesterday", "emoji": "🍰", "label": { "en": "Yesterday, to eat that cake again", "bs": "U jučerašnji dan, da opet pojede onu tortu" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "If you could have one superpower, it would be…", "bs": "Da možeš imati jednu supermoć, to bi bilo…" },
+      "options": [
+        { "key": "fly", "emoji": "🦅", "label": { "en": "Flying", "bs": "Letenje" } },
+        { "key": "teleport", "emoji": "🌀", "label": { "en": "Teleporting", "bs": "Teleportacija" } },
+        { "key": "minds", "emoji": "🧠", "label": { "en": "Reading minds", "bs": "Čitanje misli" } },
+        { "key": "time", "emoji": "⏸️", "label": { "en": "Stopping time", "bs": "Zaustavljanje vremena" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "If you could only eat one food forever, it would be…", "bs": "Da zauvijek možeš jesti samo jedno jelo, to bi bilo…" },
+      "options": [
+        { "key": "pizza", "emoji": "🍕", "label": { "en": "Pizza", "bs": "Pizza" } },
+        { "key": "pasta", "emoji": "🍝", "label": { "en": "Pasta", "bs": "Tjestenina" } },
+        { "key": "grill", "emoji": "🍖", "label": { "en": "Grilled meat", "bs": "Roštilj" } },
+        { "key": "sweets", "emoji": "🍫", "label": { "en": "Desserts", "bs": "Slatkiši" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "If you woke up as an animal, you'd want to be…", "bs": "Da se jutros probudiš kao životinja, to bi bila…" },
+      "options": [
+        { "key": "cat", "emoji": "🐈", "label": { "en": "A pampered cat", "bs": "Razmažena mačka" } },
+        { "key": "eagle", "emoji": "🦅", "label": { "en": "An eagle", "bs": "Orao" } },
+        { "key": "dolphin", "emoji": "🐬", "label": { "en": "A dolphin", "bs": "Delfin" } },
+        { "key": "sloth", "emoji": "🦥", "label": { "en": "A sloth", "bs": "Ljenivac" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "If you had to move abroad next year, you'd pick…", "bs": "Da sljedeće godine moraš u inostranstvo, biraš…" },
+      "options": [
+        { "key": "island", "emoji": "🏝️", "label": { "en": "A tropical island", "bs": "Tropsko ostrvo" } },
+        { "key": "north", "emoji": "❄️", "label": { "en": "Somewhere snowy up north", "bs": "Snježni sjever" } },
+        { "key": "metropolis", "emoji": "🌃", "label": { "en": "A huge metropolis", "bs": "Ogromnu metropolu" } },
+        { "key": "village", "emoji": "🏡", "label": { "en": "A quiet village", "bs": "Mirno selo" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "If you could master one skill overnight, it would be…", "bs": "Da preko noći možeš savladati jednu vještinu, to bi bilo…" },
+      "options": [
+        { "key": "languages", "emoji": "🗣️", "label": { "en": "Every language", "bs": "Svi jezici" } },
+        { "key": "instrument", "emoji": "🎸", "label": { "en": "Playing an instrument", "bs": "Sviranje instrumenta" } },
+        { "key": "cooking", "emoji": "👨‍🍳", "label": { "en": "Chef-level cooking", "bs": "Kuhanje kao u vrhunskom restoranu" } },
+        { "key": "dance", "emoji": "💃", "label": { "en": "Dancing", "bs": "Ples" } }
+      ]
+    },
+    { "type": "PICK_ONE", "text": { "en": "If we were on a spaceship, who would press the wrong button?", "bs": "Da smo na svemirskom brodu, ko bi pritisnuo pogrešno dugme?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If we got locked in a shopping centre overnight, who would have the most fun?", "bs": "Da ostanemo zaključani u tržnom centru preko noći, ko bi se najbolje zabavio?" } },
+    { "type": "PICK_ONE", "text": { "en": "If we were all animals, who would be the cat that ignores everyone?", "bs": "Da smo svi životinje, ko bi bio mačka koja sve ignoriše?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If we had to survive in the wild for a week, who would find food first?", "bs": "Da moramo sedmicu preživjeti u divljini, ko bi prvi našao hranu?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If we woke up inside a video game, who would be the final boss?", "bs": "Da se probudimo u video igrici, ko bi bio glavni zlikovac na kraju?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If we were in a disaster movie, who would sacrifice themselves to save everyone?", "bs": "Da smo u filmu katastrofe, ko bi se žrtvovao da spasi sve?" } },
+    { "type": "PICK_ONE", "text": { "en": "If we got snowed in at a mountain cabin for a month, who would crack first?", "bs": "Da nas snijeg zarobi u planinskoj kolibi na mjesec dana, ko bi prvi puknuo?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If animals could vote, who would win the election?", "bs": "Da životinje mogu glasati, ko bi pobijedio na izborima?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If gravity switched off for an hour, who would panic the most?", "bs": "Da gravitacija nestane na sat vremena, ko bi najviše paničio?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "If we found a treasure map, who would lead the expedition?", "bs": "Da nađemo mapu blaga, ko bi predvodio ekspediciju?" } },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "If {X} could swap lives with anyone for a week, who would it be?", "bs": "{X} može na sedmicu zamijeniti život s bilo kim. S kim?" },
+      "options": [
+        { "key": "celebrity", "emoji": "🌟", "label": { "en": "A celebrity", "bs": "S poznatom ličnošću" } },
+        { "key": "pet", "emoji": "🐶", "label": { "en": "Their own pet", "bs": "Sa svojim ljubimcem" } },
+        { "key": "president", "emoji": "🏛️", "label": { "en": "A president", "bs": "S predsjednikom države" } },
+        { "key": "group", "emoji": "🫵", "label": { "en": "Someone in this group", "bs": "S nekim iz ove grupe" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "If {X} became a superhero, what would the weakness be?", "bs": "{X} postane superheroj. Koja je slabost?" },
+      "options": [
+        { "key": "coffee", "emoji": "☕", "label": { "en": "No coffee", "bs": "Nema kafe" } },
+        { "key": "sleep", "emoji": "😴", "label": { "en": "Needs 12 hours of sleep", "bs": "Treba 12 sati sna" } },
+        { "key": "compliments", "emoji": "🥹", "label": { "en": "Compliments", "bs": "Komplimenti" } },
+        { "key": "wifi", "emoji": "📶", "label": { "en": "Bad Wi-Fi", "bs": "Loš Wi-Fi" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "If {X} had to live on a deserted island, what would be the one thing they bring?", "bs": "{X} mora živjeti na pustom ostrvu. Koju jednu stvar nosi?" },
+      "options": [
+        { "key": "tools", "emoji": "🧰", "label": { "en": "A toolbox", "bs": "Kutiju s alatom" } },
+        { "key": "phone", "emoji": "📱", "label": { "en": "A phone (no signal)", "bs": "Telefon (bez signala)" } },
+        { "key": "book", "emoji": "📖", "label": { "en": "A favourite book", "bs": "Omiljenu knjigu" } },
+        { "key": "friend", "emoji": "🫂", "label": { "en": "Someone from this group", "bs": "Nekoga iz ove grupe" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "If you could live inside any film or series, it would be…", "bs": "Da možeš živjeti u bilo kojem filmu ili seriji, biraš…" },
+      "options": [
+        { "key": "fantasy", "emoji": "🧙", "label": { "en": "A fantasy world", "bs": "Svijet fantazije" } },
+        { "key": "sitcom", "emoji": "🛋️", "label": { "en": "A cosy sitcom", "bs": "Opuštenu humorističnu seriju" } },
+        { "key": "scifi", "emoji": "🚀", "label": { "en": "A sci-fi future", "bs": "Naučnofantastičnu budućnost" } },
+        { "key": "crime", "emoji": "🕵️", "label": { "en": "A crime thriller", "bs": "Kriminalistički triler" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "If you got an extra hour every day, you'd spend it on…", "bs": "Da svaki dan dobiješ sat viška, taj sat bi otišao na…" },
+      "options": [
+        { "key": "sleep", "emoji": "😴", "label": { "en": "Sleep", "bs": "Spavanje" } },
+        { "key": "sport", "emoji": "🏋️", "label": { "en": "Working out", "bs": "Trening" } },
+        { "key": "hobby", "emoji": "🎨", "label": { "en": "A hobby", "bs": "Hobi" } },
+        { "key": "friends", "emoji": "☕", "label": { "en": "Coffee with friends", "bs": "Kafu s ekipom" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "If money weren't an issue, your job would be…", "bs": "Da novac nije problem, tvoj posao bi bio…" },
+      "options": [
+        { "key": "travel", "emoji": "🌍", "label": { "en": "Professional traveller", "bs": "Profesionalno putovanje" } },
+        { "key": "art", "emoji": "🎨", "label": { "en": "Something artistic", "bs": "Nešto umjetničko" } },
+        { "key": "nothing", "emoji": "🏖️", "label": { "en": "No job at all", "bs": "Nikakav" } },
+        { "key": "same", "emoji": "💼", "label": { "en": "The same as now", "bs": "Isti kao sada" } }
+      ]
+    }
+  ]
+}

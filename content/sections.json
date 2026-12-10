@@ -1,0 +1,10 @@
+[
+  { "key": "most-popular", "emoji": "⭐", "order": 1, "name": { "en": "Most popular", "bs": "Najpopularnije" } },
+  { "key": "hot-new", "emoji": "🔥", "order": 2, "name": { "en": "Hot & new", "bs": "Vruće i novo" } },
+  { "key": "not-for-faint", "emoji": "😈", "order": 3, "name": { "en": "Not for the faint-hearted", "bs": "Nije za slabiće" } },
+  { "key": "new-modes", "emoji": "🎲", "order": 4, "name": { "en": "New game modes", "bs": "Novi načini igre" } },
+  { "key": "scenarios", "emoji": "🎭", "order": 5, "name": { "en": "Scenarios", "bs": "Scenariji" } },
+  { "key": "special", "emoji": "✨", "order": 6, "name": { "en": "Special", "bs": "Posebno" } },
+  { "key": "more", "emoji": "📦", "order": 7, "name": { "en": "More", "bs": "Ostalo" } },
+  { "key": "quick-play", "emoji": "⚡", "order": 8, "name": { "en": "Quick game", "bs": "Brza igra" } }
+]

@@ -1,0 +1,426 @@
+{
+  "slug": "daily",
+  "isSystem": true,
+  "section": null,
+  "emoji": "📅",
+  "color": ["#7B5CFF", "#3DD6FF"],
+  "priceCoins": 0,
+  "questionsPerPurchase": 0,
+  "dailyQuota": 1,
+  "ageRating": "ALL",
+  "name": { "en": "Question of the day", "bs": "Pitanje dana" },
+  "subtitle": { "en": "One new question every day, free for every group", "bs": "Svaki dan novo pitanje, besplatno za svaku grupu" },
+  "questions": [
+    { "type": "PICK_ONE", "text": { "en": "Who would get lost in their own neighbourhood?", "bs": "Ko bi se izgubio u vlastitom komšiluku?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would win an argument with a customer-service chatbot?", "bs": "Ko bi pobijedio u svađi s chatbotom korisničke podrške?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would accidentally reply-all to the whole company?", "bs": "Ko bi slučajno kliknuo \"Odgovori svima\" i poslao mail cijeloj firmi?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would become famous for something completely random?", "bs": "Ko bi postao poznat zbog nečeg potpuno nebitnog?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would cry at a cartoon?", "bs": "Ko bi zaplakao na crtanom filmu?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would show up two hours late to their own birthday party?", "bs": "Ko bi zakasnio dva sata na vlastiti rođendan?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who could talk their way out of a parking ticket?", "bs": "Ko bi se samo pričom izvukao iz kazne za parking?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would adopt five cats in a single weekend?", "bs": "Ko bi udomio pet mačaka za jedan vikend?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would be first to sign up for a trip to Mars?", "bs": "Ko bi se prvi prijavio za let na Mars?" } },
+    { "type": "PICK_MANY", "tone": "MILD", "text": { "en": "Pick everyone who would go on a trip with zero planning", "bs": "Izaberi sve koji bi otišli na put bez ikakvog plana" } },
+    { "type": "PICK_MANY", "tone": "MILD", "text": { "en": "Pick everyone you'd trust with your unlocked phone", "bs": "Izaberi sve kojima bez brige možeš ostaviti otključan telefon" } },
+    {
+      "type": "YES_NO",
+      "isAnonymous": true,
+      "text": { "en": "Have you ever pretended to be busy to skip a hangout?", "bs": "Je li ti se ikad desilo da izmisliš obavezu samo da izbjegneš druženje?" },
+      "options": [
+        { "key": "yes", "emoji": "🙋", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "isAnonymous": true,
+      "text": { "en": "Have you ever passed on a gift you received to someone else?", "bs": "Je li ti se ikad desilo da dobijeni poklon pokloniš dalje?" },
+      "options": [
+        { "key": "yes", "emoji": "🎁", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "isAnonymous": true,
+      "text": { "en": "Do you secretly read the group chat without replying?", "bs": "Čitaš li grupni chat potajno, bez odgovaranja?" },
+      "options": [
+        { "key": "yes", "emoji": "👀", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "💬", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather know the future or be able to change the past?", "bs": "Šta bi radije: znati budućnost ili moći mijenjati prošlost?" },
+      "options": [
+        { "key": "future", "emoji": "🔮", "label": { "en": "Know the future", "bs": "Znati budućnost" } },
+        { "key": "past", "emoji": "⏪", "label": { "en": "Change the past", "bs": "Mijenjati prošlost" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather give up social media or give up series forever?", "bs": "Šta bi radije: zauvijek bez društvenih mreža ili zauvijek bez serija?" },
+      "options": [
+        { "key": "social", "emoji": "📱", "label": { "en": "No social media", "bs": "Bez društvenih mreža" } },
+        { "key": "series", "emoji": "📺", "label": { "en": "No series", "bs": "Bez serija" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "The perfect free Sunday looks like…", "bs": "Savršena slobodna nedjelja izgleda ovako…" },
+      "options": [
+        { "key": "sleep", "emoji": "😴", "label": { "en": "Sleeping till noon", "bs": "Spavanje do podne" } },
+        { "key": "nature", "emoji": "🌲", "label": { "en": "Out in nature", "bs": "U prirodi" } },
+        { "key": "friends", "emoji": "🍕", "label": { "en": "Food with friends", "bs": "Hrana s ekipom" } },
+        { "key": "series", "emoji": "📺", "label": { "en": "Series marathon", "bs": "Maraton serija" } }
+      ]
+    },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} vs {B}: who wins an arm-wrestling match?", "bs": "{A} protiv {B}: ko pobjeđuje u obaranju ruke?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} vs {B}: who gets the better grade without studying?", "bs": "{A} protiv {B}: ko dobija bolju ocjenu bez učenja?" } },
+    {
+      "type": "PREDICT",
+      "text": { "en": "{X} finds €50 on the street. What happens next?", "bs": "{X} nađe 100 KM na ulici. Šta se dalje dešava?" },
+      "options": [
+        { "key": "keep", "emoji": "💰", "label": { "en": "Keeps it, says nothing", "bs": "Zadrži i šuti" } },
+        { "key": "owner", "emoji": "🕵️", "label": { "en": "Hunts for the owner", "bs": "Traži vlasnika" } },
+        { "key": "food", "emoji": "🍔", "label": { "en": "Buys food for everyone", "bs": "Časti ekipu hranom" } },
+        { "key": "post", "emoji": "📸", "label": { "en": "Posts about it first", "bs": "Prvo to objavi" } }
+      ]
+    },
+    { "type": "TEAM_2V2", "text": { "en": "Which duo would get kicked out of a library first?", "bs": "Koji duo bi prvi bio izbačen iz biblioteke?" } },
+    { "type": "TEAM_2V2", "tone": "MILD", "text": { "en": "Which duo wins an escape room with zero hints?", "bs": "Koji duo izlazi iz escape rooma bez ijednog hinta?" } },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "text": { "en": "Zombie outbreak: who survives and who turns first?", "bs": "Zombi apokalipsa: ko preživljava, a ko se prvi pretvori?" },
+      "options": [
+        { "key": "survivors", "emoji": "🛡️", "label": { "en": "Survivors", "bs": "Preživjeli" } },
+        { "key": "zombies", "emoji": "🧟", "label": { "en": "Zombies", "bs": "Zombiji" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "text": { "en": "Split the crew: early birds vs night owls", "bs": "Podijeli ekipu: ranoranioci protiv noćnih ptica" },
+      "options": [
+        { "key": "early", "emoji": "🌅", "label": { "en": "Early birds", "bs": "Ranoranioci" } },
+        { "key": "night", "emoji": "🦉", "label": { "en": "Night owls", "bs": "Noćne ptice" } }
+      ]
+    },
+    { "type": "ROLE", "tone": "MILD", "text": { "en": "If we were a class, who would be the class clown?", "bs": "Da smo razred, ko bi bio razredni klovn?" } },
+    { "type": "ROLE", "text": { "en": "If we ran a company, who would be the boss nobody takes seriously?", "bs": "Da imamo firmu, ko bi bio šef kojeg niko ne shvata ozbiljno?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would forget their PIN at the checkout with a whole queue behind them?", "bs": "Ko bi zaboravio PIN na kasi dok iza čeka cijeli red?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would most likely become a millionaire and lose it all in a week?", "bs": "Ko bi najvjerovatnije postao milioner i sve spiskao za sedmicu?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would most likely start a podcast nobody asked for?", "bs": "Ko bi najvjerovatnije pokrenuo podcast koji niko nije tražio?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would go viral for a one-star review they wrote?", "bs": "Ko bi postao viralan zbog recenzije s jednom zvjezdicom?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would most likely eat something off the floor?", "bs": "Ko bi najvjerovatnije pojeo nešto što je palo na pod?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely talk to a stranger for an hour at a bus stop?", "bs": "Ko bi najvjerovatnije sat vremena pričao s nepoznatom osobom na stanici?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would most likely fall asleep at a party?", "bs": "Ko bi najvjerovatnije zaspao na žurci?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would most likely lose their phone twice in one day?", "bs": "Ko bi najvjerovatnije izgubio telefon dvaput u jednom danu?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely win a cooking show?", "bs": "Ko bi najvjerovatnije pobijedio u kulinarskom showu?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely cry at a wedding — even a stranger's?", "bs": "Ko bi najvjerovatnije plakao na svadbi — čak i tuđoj?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely move to another country on a whim?", "bs": "Ko bi se najvjerovatnije preko noći preselio u drugu državu?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would most likely know all the gossip first?", "bs": "Ko bi najvjerovatnije prvi znao sve tračeve?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely argue with a referee on TV?", "bs": "Ko bi se najvjerovatnije svađao sa sudijom preko televizora?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely bring snacks for everyone?", "bs": "Ko bi najvjerovatnije donio grickalice za sve?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would most likely talk for five minutes in a meeting while on mute?", "bs": "Ko bi najvjerovatnije pet minuta pričao na sastanku s isključenim mikrofonom?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely drink five coffees before lunch?", "bs": "Ko bi najvjerovatnije popio pet kafa prije ručka?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would finish a whole project the night before the deadline?", "bs": "Ko bi cijeli projekat završio noć prije roka?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would most likely have 2,000 unread emails?", "bs": "Ko bi najvjerovatnije imao 2.000 nepročitanih mailova?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would turn a five-minute meeting into an hour-long one?", "bs": "Ko bi od sastanka od pet minuta napravio sastanak od sat vremena?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would most likely microwave fish in the office kitchen?", "bs": "Ko bi najvjerovatnije podgrijao ribu u mikrovalnoj na poslu?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would win the office award for the most creative excuses?", "bs": "Ko bi na poslu dobio nagradu za najkreativnije izgovore?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely turn their desk into a jungle of plants?", "bs": "Ko bi najvjerovatnije svoj radni sto pretvorio u džunglu biljaka?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would organise the team building and plan every single minute?", "bs": "Ko bi organizovao team building i isplanirao svaku minutu?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely join an online meeting in pyjama bottoms?", "bs": "Ko bi se najvjerovatnije pojavio na online sastanku u donjem dijelu pidžame?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely answer a work email at 3 a.m.?", "bs": "Ko bi najvjerovatnije odgovorio na poslovni mail u 3 ujutro?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would be running the whole company in ten years?", "bs": "Ko bi za deset godina vodio cijelu firmu?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would spend an hour choosing what to watch and then watch nothing?", "bs": "Ko bi sat vremena birao šta da gleda, a onda ne bi gledao ništa?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would pack three suitcases for a weekend trip?", "bs": "Ko bi spakovao tri kofera za vikend putovanje?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would most likely miss a flight because they were shopping at the airport?", "bs": "Ko bi najvjerovatnije propustio let jer je kupovao na aerodromu?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would order the exact same dish at every restaurant?", "bs": "Ko bi u svakom restoranu naručio potpuno isto jelo?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely try the spiciest thing on the menu and regret it instantly?", "bs": "Ko bi najvjerovatnije probao najljuće jelo na meniju i odmah se pokajao?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would have 47 tabs open in their browser right now?", "bs": "Ko bi upravo sada imao 47 otvorenih tabova u browseru?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely start a new hobby every month?", "bs": "Ko bi najvjerovatnije svaki mjesec počinjao novi hobi?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would wave back at someone who was actually waving at somebody else?", "bs": "Ko bi mahnuo nazad nekome ko je zapravo mahao nekom drugom?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely give their plants names and talk to them?", "bs": "Ko bi najvjerovatnije dao imena biljkama i pričao s njima?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would keep a ketchup packet \"just in case\" for years?", "bs": "Ko bi godinama čuvao kesicu kečapa \"za svaki slučaj\"?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely be greeted by name in every bakery in town?", "bs": "Koga bi najvjerovatnije u svakoj pekari u gradu pozdravljali po imenu?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would set ten alarms and still oversleep?", "bs": "Ko bi navio deset alarma i opet se uspavao?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely win a quiz show by pure luck?", "bs": "Ko bi najvjerovatnije pobijedio u kvizu čistom srećom?" } },
+    { "type": "PICK_ONE", "text": { "en": "Who would most likely take a wrong turn and call it a shortcut?", "bs": "Ko bi najvjerovatnije pogrešno skrenuo i rekao da je to prečica?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would bring a full picnic to a quick walk in the park?", "bs": "Ko bi na kratku šetnju parkom ponio cijeli piknik?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely survive a whole week without their phone?", "bs": "Ko bi najvjerovatnije izdržao cijelu sedmicu bez telefona?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would act like a tour guide in a city they've visited only once?", "bs": "Ko bi glumio turističkog vodiča u gradu u kojem je bio samo jednom?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely laugh at their own joke before finishing it?", "bs": "Ko bi se najvjerovatnije smijao vlastitom vicu prije nego što ga ispriča do kraja?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would eat dessert before the main course?", "bs": "Ko bi pojeo desert prije glavnog jela?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely end up in a marathon by accident?", "bs": "Ko bi se najvjerovatnije slučajno našao usred maratona?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would take 200 photos of a single sunset?", "bs": "Ko bi napravio 200 slika jednog zalaska sunca?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely befriend every dog on the street?", "bs": "Ko bi se najvjerovatnije sprijateljio sa svakim psom na ulici?" } },
+    { "type": "PICK_MANY", "tone": "MILD", "text": { "en": "Pick everyone who has a work mug nobody else is allowed to touch", "bs": "Izaberi sve koji na poslu imaju šolju koju niko drugi ne smije dirati" } },
+    { "type": "PICK_MANY", "tone": "MILD", "text": { "en": "Pick everyone who would sing karaoke without being asked twice", "bs": "Izaberi sve koji bi pjevali karaoke bez dodatnog nagovaranja" } },
+    { "type": "PICK_MANY", "tone": "MILD", "text": { "en": "Pick everyone you'd want next to you on a 10-hour road trip", "bs": "Izaberi sve s kojima bi i put autom od 10 sati bio zabavan" } },
+    { "type": "ROLE", "text": { "en": "If we were an office sitcom, who would be the one always hiding from the boss?", "bs": "Da smo humoristična serija o firmi, ko bi se stalno krio od šefa?" } },
+    { "type": "ROLE", "tone": "MILD", "text": { "en": "If we were an airline crew, who would be the pilot telling jokes over the speaker?", "bs": "Da smo posada aviona, ko bi bio pilot koji preko razglasa priča viceve?" } },
+    { "type": "ROLE", "text": { "en": "If we were a band, who would be the lead singer with the biggest ego?", "bs": "Da smo bend, ko bi bio pjevač s najvećim egom?" } },
+    { "type": "ROLE", "tone": "MILD", "text": { "en": "If we were a pirate crew, who would be the captain who gets seasick?", "bs": "Da smo gusarska posada, ko bi bio kapetan kojem je muka od mora?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} vs {B}: who replies to emails faster?", "bs": "{A} protiv {B}: ko brže odgovara na mailove?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} vs {B}: who lasts longer without coffee?", "bs": "{A} protiv {B}: ko duže izdrži bez kafe?" } },
+    { "type": "DUEL_1V1", "tone": "MILD", "text": { "en": "{A} vs {B}: who blinks first?", "bs": "{A} protiv {B}: ko prvi trepne kad se gledaju oči u oči?" } },
+    { "type": "DUEL_1V1", "text": { "en": "{A} vs {B}: who parks better?", "bs": "{A} protiv {B}: ko bolje parkira?" } },
+    { "type": "TEAM_2V2", "tone": "MILD", "text": { "en": "Which duo would finish a group project on time?", "bs": "Koji duo bi završio zajednički projekat na vrijeme?" } },
+    { "type": "TEAM_2V2", "text": { "en": "Which duo would get lost on the easiest hiking trail?", "bs": "Koji duo bi se izgubio na najlakšoj planinarskoj stazi?" } },
+    { "type": "TEAM_2V2", "tone": "MILD", "text": { "en": "Which duo would assemble flat-pack furniture without a single argument?", "bs": "Koji duo bi sklopio namještaj iz kutije bez ijedne svađe?" } },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "text": { "en": "Split the crew: coffee lovers vs tea lovers", "bs": "Podijeli ekipu: ljubitelji kafe protiv ljubitelja čaja" },
+      "options": [
+        { "key": "coffee", "emoji": "☕", "label": { "en": "Coffee lovers", "bs": "Ljubitelji kafe" } },
+        { "key": "tea", "emoji": "🍵", "label": { "en": "Tea lovers", "bs": "Ljubitelji čaja" } }
+      ]
+    },
+    {
+      "type": "TEAMS",
+      "tone": "MILD",
+      "text": { "en": "Group trip: who plans everything and who just shows up?", "bs": "Zajednički put: ko sve planira, a ko se samo pojavi?" },
+      "options": [
+        { "key": "planners", "emoji": "🗺️", "label": { "en": "Planners", "bs": "Planeri" } },
+        { "key": "passengers", "emoji": "🎒", "label": { "en": "Just show up", "bs": "Samo se pojave" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} has to give a surprise presentation in 5 minutes. What happens?", "bs": "{X} mora za 5 minuta održati prezentaciju bez pripreme. Šta se dešava?" },
+      "options": [
+        { "key": "nails", "emoji": "🎤", "label": { "en": "Nails it like a pro", "bs": "Rasturi kao profesionalac" } },
+        { "key": "improv", "emoji": "🎭", "label": { "en": "Improvises a whole show", "bs": "Improvizuje cijeli show" } },
+        { "key": "escape", "emoji": "🏃", "label": { "en": "Suddenly has a \"dentist appointment\"", "bs": "Odjednom ima \"termin kod zubara\"" } },
+        { "key": "slides", "emoji": "😵", "label": { "en": "Reads every slide word for word", "bs": "Čita svaki slajd od riječi do riječi" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} wins a free trip anywhere in the world. Where do they go?", "bs": "{X} osvoji besplatno putovanje bilo gdje u svijetu. Gdje ide?" },
+      "options": [
+        { "key": "beach", "emoji": "🏝️", "label": { "en": "A tropical beach", "bs": "Tropska plaža" } },
+        { "key": "city", "emoji": "🌆", "label": { "en": "A big city", "bs": "Veliki grad" } },
+        { "key": "mountains", "emoji": "🏔️", "label": { "en": "The mountains", "bs": "Planine" } },
+        { "key": "home", "emoji": "🛋️", "label": { "en": "Sells the ticket and stays home", "bs": "Proda kartu i ostane kući" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} accidentally sends a voice message to the wrong group. What next?", "bs": "{X} greškom pošalje glasovnu poruku u pogrešnu grupu. Šta dalje?" },
+      "options": [
+        { "key": "delete", "emoji": "🗑️", "label": { "en": "Deletes it in a panic", "bs": "U panici je obriše" } },
+        { "key": "own", "emoji": "😎", "label": { "en": "Acts like nothing happened", "bs": "Ponaša se kao da se ništa nije desilo" } },
+        { "key": "offline", "emoji": "📵", "label": { "en": "Turns the phone off for a day", "bs": "Ugasi telefon na cijeli dan" } },
+        { "key": "explain", "emoji": "📝", "label": { "en": "Sends a 10-message explanation", "bs": "Pošalje objašnjenje u 10 poruka" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "isAnonymous": true,
+      "text": { "en": "Have you ever nodded along in a meeting without a clue what was being said?", "bs": "Je li ti se ikad desilo da na sastanku klimaš glavom, a nemaš pojma o čemu se priča?" },
+      "options": [
+        { "key": "yes", "emoji": "😅", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🧠", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "isAnonymous": true,
+      "text": { "en": "Have you ever eaten something from a shared fridge that wasn't yours?", "bs": "Je li ti se ikad desilo da iz zajedničkog frižidera pojedeš nešto što nije tvoje?" },
+      "options": [
+        { "key": "yes", "emoji": "🥪", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Do you make your bed every morning?", "bs": "Da li svako jutro namjestiš krevet?" },
+      "options": [
+        { "key": "yes", "emoji": "🛏️", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🤷", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather have a 4-day work week or be able to work from anywhere in the world?", "bs": "Šta bi radije: radnu sedmicu od 4 dana ili rad s bilo kojeg mjesta na svijetu?" },
+      "options": [
+        { "key": "fourday", "emoji": "📆", "label": { "en": "4-day week", "bs": "Sedmica od 4 dana" } },
+        { "key": "anywhere", "emoji": "🌍", "label": { "en": "Work from anywhere", "bs": "Rad s bilo kojeg mjesta" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather always arrive 10 minutes early or always 10 minutes late?", "bs": "Šta bi radije: uvijek doći 10 minuta ranije ili uvijek kasniti 10 minuta?" },
+      "options": [
+        { "key": "early", "emoji": "⏰", "label": { "en": "Always early", "bs": "Uvijek ranije" } },
+        { "key": "late", "emoji": "🐢", "label": { "en": "Always late", "bs": "Uvijek kasnije" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "The best part of the work day is…", "bs": "Najbolji dio radnog dana je…" },
+      "options": [
+        { "key": "coffee", "emoji": "☕", "label": { "en": "Morning coffee", "bs": "Jutarnja kafa" } },
+        { "key": "lunch", "emoji": "🥪", "label": { "en": "Lunch break", "bs": "Pauza za ručak" } },
+        { "key": "chat", "emoji": "💬", "label": { "en": "Chatting with colleagues", "bs": "Ćaskanje s kolegama" } },
+        { "key": "home", "emoji": "🏠", "label": { "en": "Going home", "bs": "Odlazak kući" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "The ideal travel souvenir is…", "bs": "Idealan suvenir s putovanja je…" },
+      "options": [
+        { "key": "magnet", "emoji": "🧲", "label": { "en": "A fridge magnet", "bs": "Magnet za frižider" } },
+        { "key": "food", "emoji": "🧀", "label": { "en": "Local food", "bs": "Domaća hrana" } },
+        { "key": "photos", "emoji": "📷", "label": { "en": "Just photos", "bs": "Samo slike" } },
+        { "key": "tshirt", "emoji": "👕", "label": { "en": "A cheesy T-shirt", "bs": "Kičasta majica" } }
+      ]
+    },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely send a postcard from every trip?", "bs": "Ko bi najvjerovatnije sa svakog putovanja poslao razglednicu?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely find the best street food in a city they've never been to?", "bs": "Ko bi najvjerovatnije našao najbolju uličnu hranu u gradu u kojem nikad nije bio?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would fix a wobbly café table without being asked?", "bs": "Ko bi u kafiću sam od sebe popravio sto koji se klima?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely start a sentence with \"Did you know…?\"", "bs": "Ko bi najvjerovatnije započeo rečenicu sa \"Jeste li znali…?\"" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would turn random leftovers into a great dinner?", "bs": "Ko bi od ostataka iz frižidera napravio odličnu večeru?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would most likely clap when the plane lands?", "bs": "Ko bi najvjerovatnije zapljeskao kad avion sleti?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would bring a board game to every get-together?", "bs": "Ko bi na svako druženje donio društvenu igru?" } },
+    { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would carry an umbrella on the sunniest day of the year?", "bs": "Ko bi nosio kišobran i na najsunčaniji dan u godini?" } },
+    { "type": "PICK_MANY", "tone": "MILD", "text": { "en": "Pick everyone who would stop to listen to a street musician", "bs": "Izaberi sve koji bi zastali da poslušaju uličnog svirača" } },
+    {
+      "type": "YES_NO",
+      "tone": "MILD",
+      "text": { "en": "Do you still know your childhood phone number by heart?", "bs": "Znaš li još uvijek napamet broj telefona iz djetinjstva?" },
+      "options": [
+        { "key": "yes", "emoji": "☎️", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🤷", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "tone": "MILD",
+      "text": { "en": "Would you rather always find a free parking spot or never wait in a queue again?", "bs": "Šta bi radije: uvijek naći slobodan parking ili nikad više ne čekati u redu?" },
+      "options": [
+        { "key": "parking", "emoji": "🅿️", "label": { "en": "Free parking", "bs": "Slobodan parking" } },
+        { "key": "queue", "emoji": "🚶", "label": { "en": "No more queues", "bs": "Nikad više redova" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "MILD",
+      "text": { "en": "The perfect weekend breakfast is…", "bs": "Savršen vikend doručak je…" },
+      "options": [
+        { "key": "bakery", "emoji": "🥐", "label": { "en": "Something warm from the bakery", "bs": "Nešto toplo iz pekare" } },
+        { "key": "eggs", "emoji": "🍳", "label": { "en": "Eggs, any style", "bs": "Jaja na bilo koji način" } },
+        { "key": "pancakes", "emoji": "🥞", "label": { "en": "Pancakes", "bs": "Palačinke" } },
+        { "key": "coffee", "emoji": "☕", "label": { "en": "Just coffee", "bs": "Samo kafa" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "MILD",
+      "text": { "en": "{X} walks into a bakery. What do they walk out with?", "bs": "{X} uđe u pekaru. S čim izlazi?" },
+      "options": [
+        { "key": "bread", "emoji": "🥖", "label": { "en": "Just bread, as planned", "bs": "Samo hljeb, po planu" } },
+        { "key": "sweet", "emoji": "🍩", "label": { "en": "Something sweet", "bs": "Nešto slatko" } },
+        { "key": "half", "emoji": "🛍️", "label": { "en": "Half the bakery", "bs": "Pola pekare" } },
+        { "key": "nothing", "emoji": "🤔", "label": { "en": "Nothing, can't decide", "bs": "Ništa, ne može se odlučiti" } }
+      ]
+    },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who talks the most and says the least?", "bs": "Ko najviše priča, a najmanje kaže?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who would we vote off the island first?", "bs": "Koga bismo prvog izglasali s ostrva?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who would correct your grammar in the middle of an argument?", "bs": "Ko bi ti usred svađe ispravljao gramatiku?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who replies with one word to a ten-line message?", "bs": "Ko na poruku od deset redova odgovori jednom riječju?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who would promise to help you move and then \"get sick\" that very morning?", "bs": "Ko bi obećao pomoć oko selidbe, a onda se baš to jutro \"razbolio\"?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who can turn any conversation back to themselves within a minute?", "bs": "Ko svaki razgovor za minutu vrati na sebe?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who says \"I'm fine\" when everyone can see they're not?", "bs": "Ko kaže \"ma nije mi ništa\", a svima je jasno da jeste?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who has an opinion on everything and expertise in nothing?", "bs": "Ko ima mišljenje o svemu, a ne razumije se ni u šta?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who would \"just have a taste\" and eat half your meal?", "bs": "Ko bi \"samo probao\" i pojeo ti pola obroka?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who complains the most about things they could fix in five minutes?", "bs": "Ko najviše kuka zbog stvari koje bi mogao riješiti za pet minuta?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who laughs the loudest at other people's mistakes?", "bs": "Ko se najglasnije smije tuđim greškama?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who would blame the whole group for a decision they made on their own?", "bs": "Ko bi cijelu ekipu okrivio za odluku koju je sam donio?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who starts the most plans and finishes the fewest?", "bs": "Ko započne najviše planova, a završi najmanje?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who would cause the first fight on a group holiday?", "bs": "Ko bi izazvao prvu svađu na zajedničkom ljetovanju?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who would explain your own job to you?", "bs": "Ko bi ti objašnjavao tvoj vlastiti posao?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who can't wait to say \"I told you so\"?", "bs": "Ko jedva čeka da ti kaže \"a lijepo ti je rečeno\"?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who would turn one small favour into a debt you owe for life?", "bs": "Ko bi od jedne male usluge napravio dug za cijeli život?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who is the most annoying backseat driver?", "bs": "Ko je najnaporniji suvozač koji komentariše svaki potez?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who has the shortest fuse when they're hungry?", "bs": "Ko ima najkraći fitilj kad je gladan?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who would be first to say \"this was a bad idea\" — after suggesting it?", "bs": "Ko bi prvi rekao \"ovo je bila loša ideja\" — iako ju je sam predložio?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who vanishes exactly when it's time to clean up?", "bs": "Ko nestane baš kad treba pospremati?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "text": { "en": "Who needs the most attention in this group?", "bs": "Kome u ovoj ekipi treba najviše pažnje?" } },
+    { "type": "PICK_MANY", "tone": "SPICY", "text": { "en": "Pick everyone who would leave you behind in a horror film to save themselves", "bs": "Izaberi sve koji bi te u horor filmu ostavili da spase sebe" } },
+    { "type": "DUEL_1V1", "tone": "SPICY", "text": { "en": "{A} vs {B}: who is the sorer loser?", "bs": "{A} protiv {B}: ko gore podnosi poraz?" } },
+    { "type": "DUEL_1V1", "tone": "SPICY", "text": { "en": "{A} vs {B}: who cracks first under questioning and gives everyone away?", "bs": "{A} protiv {B}: ko prvi propjeva na ispitivanju i sve nas oda?" } },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "text": { "en": "Have you ever said yes to plans while hoping they'd fall through?", "bs": "Je li ti se ikad desilo da pristaneš na dogovor u nadi da će propasti?" },
+      "options": [
+        { "key": "yes", "emoji": "🤞", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "text": { "en": "Have you ever rolled your eyes at a message in this group?", "bs": "Je li ti se ikad desilo da prevrneš očima na poruku u ovoj grupi?" },
+      "options": [
+        { "key": "yes", "emoji": "🙄", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😌", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "tone": "SPICY",
+      "text": { "en": "The most annoying habit in a group chat is…", "bs": "Najiritantnija navika u grupnom chatu je…" },
+      "options": [
+        { "key": "voice", "emoji": "🎙️", "label": { "en": "Five-minute voice messages", "bs": "Glasovne poruke od pet minuta" } },
+        { "key": "seen", "emoji": "👀", "label": { "en": "Reading and never replying", "bs": "Pročitati i ne odgovoriti" } },
+        { "key": "spam", "emoji": "💥", "label": { "en": "Twenty messages instead of one", "bs": "Dvadeset poruka umjesto jedne" } },
+        { "key": "late", "emoji": "⏰", "label": { "en": "Replying to last week's topic", "bs": "Odgovor na temu od prošle sedmice" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "SPICY",
+      "text": { "en": "Someone catches {X} eating the last piece of cake. What's the defence?", "bs": "Neko vidi kako {X} jede zadnje parče torte. Koja je odbrana?" },
+      "options": [
+        { "key": "deny", "emoji": "🙅", "label": { "en": "Denies everything", "bs": "Sve poriče" } },
+        { "key": "blame", "emoji": "👉", "label": { "en": "Blames someone else", "bs": "Okrivi nekog drugog" } },
+        { "key": "charm", "emoji": "😇", "label": { "en": "Charms their way out of it", "bs": "Izvuče se na šarm" } },
+        { "key": "proud", "emoji": "😎", "label": { "en": "Proud of it, no regrets", "bs": "Ponosno, bez trunke kajanja" } }
+      ]
+    },
+    {
+      "type": "PREDICT",
+      "tone": "SPICY",
+      "text": { "en": "{X} has to apologise. How does it sound?", "bs": "{X} se mora izviniti. Kako to zvuči?" },
+      "options": [
+        { "key": "real", "emoji": "🙏", "label": { "en": "A real, honest apology", "bs": "Iskreno izvinjenje" } },
+        { "key": "but", "emoji": "🙄", "label": { "en": "\"Sorry, but…\"", "bs": "\"Izvini, ali…\"" } },
+        { "key": "joke", "emoji": "😅", "label": { "en": "Turns it into a joke", "bs": "Okrene na šalu" } },
+        { "key": "never", "emoji": "🧱", "label": { "en": "We're still waiting for it", "bs": "Još ga čekamo" } }
+      ]
+    }
+  ]
+}

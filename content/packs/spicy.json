@@ -1,0 +1,185 @@
+{
+  "slug": "spicy",
+  "isSystem": false,
+  "section": "hot-new",
+  "emoji": "🌶️",
+  "color": ["#FF1744", "#FF9100"],
+  "priceCoins": 5000,
+  "iapProductId": "pack_spicy",
+  "questionsPerPurchase": 15,
+  "dailyQuota": 1,
+  "ageRating": "AGE_18",
+  "minMembers": 3,
+  "isNew": true,
+  "name": { "en": "Spicy", "bs": "Ljuto" },
+  "subtitle": { "en": "Crushes, exes and flirting — handle with care", "bs": "Simpatije, bivši i flert — oprezno s ovim" },
+  "description": {
+    "en": "Flirty, cheeky questions about dating, crushes and exes. Find out who in your group is the real heartbreaker.",
+    "bs": "Flertujuća i drska pitanja o izlascima, simpatijama i bivšima. Saznajte ko je u vašoj ekipi pravi srcolomac."
+  },
+  "examples": {
+    "en": [
+      "Who has the most intense flirting game?",
+      "Who would text their ex \"you up?\" after one drink?",
+      "Who would kiss someone at midnight on New Year's without knowing their name?"
+    ],
+    "bs": [
+      "Ko najjače flertuje?",
+      "Ko bi nakon samo jednog pića bivšoj ljubavi poslao \"Spavaš?\"",
+      "Ko bi u ponoć za Novu godinu poljubio nekoga kome ne zna ni ime?"
+    ]
+  },
+  "questions": [
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who's most likely to slide into a crush's DMs at 2 a.m.?", "bs": "Ko bi najvjerovatnije u 2 ujutro poslao poruku simpatiji?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would text their ex \"you up?\" after one drink?", "bs": "Ko bi nakon samo jednog pića bivšoj ljubavi poslao \"Spavaš?\"" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has the most intense flirting game?", "bs": "Ko najjače flertuje?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would fall in love on holiday and start planning a move abroad?", "bs": "Ko bi se zaljubio na ljetovanju i odmah počeo planirati selidbu?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would accidentally book two dates on the same night?", "bs": "Ko bi slučajno zakazao dva sastanka iste večeri?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has the longest list of secret crushes?", "bs": "Ko ima najduži spisak tajnih simpatija?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would get back together with an ex for the third time?", "bs": "Ko bi se treći put pomirio s bivšom ljubavi?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who is the biggest heartbreaker in the group?", "bs": "Ko je najveći srcolomac u ekipi?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would kiss someone at midnight on New Year's without knowing their name?", "bs": "Ko bi u ponoć za Novu godinu poljubio nekoga kome ne zna ni ime?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would still write an old-fashioned love letter?", "bs": "Ko bi i danas napisao pravo ljubavno pismo?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would scroll a date's profile back ten years before meeting them?", "bs": "Ko bi prije sastanka pregledao nečiji profil deset godina unazad?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who could flirt their way into a free dessert?", "bs": "Ko bi flertom izmamio besplatan desert?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who has the most dramatic breakup story?", "bs": "Ko ima najdramatičniju priču o raskidu?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who falls for the bartender every single time?", "bs": "Ko se svaki put zaljubi u nekoga ko radi za šankom?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would be the most jealous partner?", "bs": "Ko bi u vezi bio najljubomorniji?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who still secretly keeps photos of an ex?", "bs": "Ko i dalje potajno čuva slike bivše ljubavi?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would move in with someone after a month of dating?", "bs": "Ko bi se uselio kod nekoga nakon mjesec dana veze?" } },
+    { "type": "PICK_MANY", "ageRating": "AGE_18", "text": { "en": "Pick everyone who would be a great first date", "bs": "Izaberi sve s kojima bi prvi sastanak bio odličan" } },
+    { "type": "PICK_MANY", "ageRating": "AGE_18", "text": { "en": "Pick everyone who is secretly a hopeless romantic", "bs": "Izaberi sve koji su potajno beznadežni romantičari" } },
+    { "type": "PICK_MANY", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Pick everyone who flirts without even noticing", "bs": "Izaberi sve koji flertuju, a da toga nisu ni svjesni" } },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever had a crush on someone in this group?", "bs": "Je li ti se ikad svidio neko iz ove grupe?" },
+      "options": [
+        { "key": "yes", "emoji": "😳", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever gone on a date just for the free dinner?", "bs": "Je li ti se ikad desilo da odeš na sastanak samo zbog besplatne večere?" },
+      "options": [
+        { "key": "yes", "emoji": "🍝", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever pretended to love something just to impress a date?", "bs": "Je li ti se ikad desilo da glumiš oduševljenje nečim samo da impresioniraš nekoga na sastanku?" },
+      "options": [
+        { "key": "yes", "emoji": "🎭", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever kissed someone and regretted it the next day?", "bs": "Je li ti se ikad desilo da nekoga poljubiš i sutradan se pokaješ?" },
+      "options": [
+        { "key": "yes", "emoji": "🙈", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "💋", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "ageRating": "AGE_18",
+      "text": { "en": "The biggest turn-off on a first date is…", "bs": "Najveći minus na prvom sastanku je…" },
+      "options": [
+        { "key": "phone", "emoji": "📱", "label": { "en": "Staring at their phone", "bs": "Stalno gledanje u telefon" } },
+        { "key": "ex", "emoji": "💔", "label": { "en": "Talking about their ex", "bs": "Priča o bivšoj ljubavi" } },
+        { "key": "rude", "emoji": "😤", "label": { "en": "Being rude to the waiter", "bs": "Bezobrazluk prema konobaru" } },
+        { "key": "late", "emoji": "⏰", "label": { "en": "Showing up late", "bs": "Kašnjenje" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Would you rather your crush read your diary or see your search history?", "bs": "Šta bi radije: da tvoja simpatija pročita tvoj dnevnik ili da vidi tvoju historiju pretrage?" },
+      "options": [
+        { "key": "diary", "emoji": "📔", "label": { "en": "Read my diary", "bs": "Da pročita dnevnik" } },
+        { "key": "history", "emoji": "🔎", "label": { "en": "See my search history", "bs": "Da vidi historiju pretrage" } }
+      ]
+    },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would get the most matches on a dating app within an hour?", "bs": "Ko bi za sat vremena imao najviše matcheva na aplikaciji za upoznavanje?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would fall for someone just because of their voice?", "bs": "Ko bi se zaljubio u nekoga samo zbog glasa?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would plan the most over-the-top proposal?", "bs": "Ko bi smislio najpretjeraniju prosidbu?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would be the first to say \"I love you\" in a relationship?", "bs": "Ko bi u vezi prvi rekao \"volim te\"?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would use the cheesiest pick-up line and somehow make it work?", "bs": "Ko bi upotrijebio najotrcaniju foru za muvanje i nekako uspio?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would ghost someone and then like their story a week later?", "bs": "Ko bi nekoga ghostao, a sedmicu kasnije mu lajkovao story?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would rate every date out of ten in the group chat?", "bs": "Ko bi svaki sastanak ocjenjivao od 1 do 10 u grupnom chatu?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would fall in love at one wedding and be engaged by the next?", "bs": "Ko bi se zaljubio na jednoj svadbi i bio zaručen do sljedeće?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who is the best kisser in the group, according to rumours?", "bs": "Ko se, prema glasinama, najbolje ljubi u ekipi?" } },
+    { "type": "PICK_ONE", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Who would write a song about their ex?", "bs": "Ko bi napisao pjesmu o bivšoj ljubavi?" } },
+    { "type": "PICK_ONE", "ageRating": "AGE_18", "text": { "en": "Who would change their gym schedule just to keep bumping into a crush?", "bs": "Ko bi promijenio termin treninga samo da češće naleti na simpatiju?" } },
+    { "type": "PICK_MANY", "tone": "SPICY", "ageRating": "AGE_18", "text": { "en": "Pick everyone who would date someone ten years older", "bs": "Izaberi sve koji bi bili u vezi s nekim deset godina starijim" } },
+    { "type": "PICK_MANY", "ageRating": "AGE_18", "text": { "en": "Pick everyone who has a type and never strays from it", "bs": "Izaberi sve koji imaju svoj tip i nikad ne odstupaju od njega" } },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever flirted your way out of trouble?", "bs": "Je li ti se ikad desilo da se flertom izvučeš iz nevolje?" },
+      "options": [
+        { "key": "yes", "emoji": "😏", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "😇", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever been on a date with someone from this group?", "bs": "Je li ti se ikad desilo da ideš na sastanak s nekim iz ove grupe?" },
+      "options": [
+        { "key": "yes", "emoji": "🙈", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "YES_NO",
+      "tone": "SPICY",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Have you ever kept texting someone only because of their looks?", "bs": "Je li ti se ikad desilo da se dopisuješ s nekim samo zbog izgleda?" },
+      "options": [
+        { "key": "yes", "emoji": "😍", "label": { "en": "Yes", "bs": "Da" } },
+        { "key": "no", "emoji": "🙅", "label": { "en": "No", "bs": "Ne" } }
+      ]
+    },
+    {
+      "type": "OPTIONS",
+      "ageRating": "AGE_18",
+      "text": { "en": "The best place for a first date is…", "bs": "Najbolje mjesto za prvi sastanak je…" },
+      "options": [
+        { "key": "coffee", "emoji": "☕", "label": { "en": "A cosy café", "bs": "Ugodan kafić" } },
+        { "key": "walk", "emoji": "🌇", "label": { "en": "A sunset walk", "bs": "Šetnja u sumrak" } },
+        { "key": "dinner", "emoji": "🍷", "label": { "en": "A fancy dinner", "bs": "Otmjena večera" } },
+        { "key": "adventure", "emoji": "🎢", "label": { "en": "Something adventurous", "bs": "Nešto avanturističko" } }
+      ]
+    },
+    {
+      "type": "WOULD_YOU_RATHER",
+      "isAnonymous": true,
+      "ageRating": "AGE_18",
+      "text": { "en": "Would you rather have a relationship where you do everything together or one where you barely see each other?", "bs": "Šta bi radije: vezu u kojoj ste stalno zajedno ili vezu u kojoj se jedva viđate?" },
+      "options": [
+        { "key": "together", "emoji": "🫂", "label": { "en": "Always together", "bs": "Stalno zajedno" } },
+        { "key": "apart", "emoji": "🧊", "label": { "en": "Barely see each other", "bs": "Jedva se viđamo" } }
+      ]
+    }
+  ]
+}
