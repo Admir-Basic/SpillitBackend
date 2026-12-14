@@ -4,7 +4,7 @@
   "section": "quick-play",
   "mode": "QUICK",
   "emoji": "☕",
-  "color": ["#FFB86B", "#5B6CFF"],
+  "color": ["#CAA57D", "#7D85CA"],
   "priceCoins": 4000,
   "iapProductId": "pack_quick_office",
   "questionsPerPurchase": 60,

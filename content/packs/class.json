@@ -3,7 +3,7 @@
   "isSystem": false,
   "section": "scenarios",
   "emoji": "📚",
-  "color": ["#2979FF", "#00E676"],
+  "color": ["#6789C1", "#4AB581"],
   "priceCoins": 5000,
   "iapProductId": "pack_class",
   "questionsPerPurchase": 15,

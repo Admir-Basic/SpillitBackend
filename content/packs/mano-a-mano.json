@@ -3,7 +3,7 @@
   "isSystem": false,
   "section": "not-for-faint",
   "emoji": "⚔️",
-  "color": ["#D500F9", "#FF1744"],
+  "color": ["#A64AB5", "#BC5A6D"],
   "priceCoins": 5000,
   "iapProductId": "pack_mano_a_mano",
   "questionsPerPurchase": 15,

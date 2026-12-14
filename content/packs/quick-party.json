@@ -4,7 +4,7 @@
   "section": "quick-play",
   "mode": "QUICK",
   "emoji": "🎉",
-  "color": ["#F72585", "#4CC9F0"],
+  "color": ["#BD5F8A", "#75B3C7"],
   "priceCoins": 5000,
   "iapProductId": "pack_quick_party",
   "questionsPerPurchase": 70,

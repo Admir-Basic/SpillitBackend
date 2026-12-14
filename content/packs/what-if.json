@@ -3,7 +3,7 @@
   "isSystem": false,
   "section": "new-modes",
   "emoji": "⚖️",
-  "color": ["#2962FF", "#00E5B0"],
+  "color": ["#677FC1", "#4AB59C"],
   "priceCoins": 5000,
   "iapProductId": "pack_what_if",
   "questionsPerPurchase": 15,

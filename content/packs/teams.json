@@ -3,7 +3,7 @@
   "isSystem": false,
   "section": "new-modes",
   "emoji": "🛡️",
-  "color": ["#FF6D00", "#FFD600"],
+  "color": ["#B5784A", "#B5A44A"],
   "priceCoins": 5000,
   "iapProductId": "pack_teams",
   "questionsPerPurchase": 15,

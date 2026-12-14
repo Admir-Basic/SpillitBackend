@@ -3,7 +3,7 @@
   "isSystem": false,
   "section": "special",
   "emoji": "🍻",
-  "color": ["#6200EA", "#00E5FF"],
+  "color": ["#774AB5", "#4AAAB5"],
   "priceCoins": 5000,
   "iapProductId": "pack_night_out",
   "questionsPerPurchase": 15,

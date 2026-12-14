@@ -3,7 +3,7 @@
   "isSystem": false,
   "section": "hot-new",
   "emoji": "🌶️",
-  "color": ["#FF1744", "#FF9100"],
+  "color": ["#BC5A6D", "#B5874A"],
   "priceCoins": 5000,
   "iapProductId": "pack_spicy",
   "questionsPerPurchase": 15,

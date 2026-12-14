@@ -4,7 +4,7 @@
   "section": "quick-play",
   "mode": "QUICK",
   "emoji": "🔥",
-  "color": ["#FFB03A", "#FF3D54"],
+  "color": ["#C6A573", "#C7757F"],
   "priceCoins": 0,
   "questionsPerPurchase": 45,
   "dailyQuota": 1,

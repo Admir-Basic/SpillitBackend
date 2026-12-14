@@ -3,7 +3,7 @@
   "isSystem": false,
   "section": "special",
   "emoji": "🔮",
-  "color": ["#304FFE", "#E040FB"],
+  "color": ["#6B78C3", "#BB75C6"],
   "priceCoins": 5000,
   "iapProductId": "pack_future",
   "questionsPerPurchase": 15,
