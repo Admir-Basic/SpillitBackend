@@ -80,4 +80,100 @@ describe('Admin core (e2e)', () => {
       expect.arrayContaining(['admin.create', 'totp.enable', 'login']),
     );
   });
+
+  describe('sessions: refresh + logout', () => {
+    const admin = { email: `sessions-${randomUUID()}@test.local`, password: 'sessions-password-1' };
+    const me = (token: string) => http().get('/v1/admin/me').set('Authorization', `Bearer ${token}`);
+    const refresh = (refreshToken: string) => http().post('/v1/admin/auth/refresh').send({ refreshToken });
+
+    beforeAll(async () => {
+      await prisma.adminUser.create({
+        data: { email: admin.email, role: 'ADMIN', passwordHash: await hashPassword(admin.password) },
+      });
+    });
+
+    afterAll(async () => {
+      const row = await prisma.adminUser.findUnique({ where: { email: admin.email } });
+      if (!row) return;
+      await prisma.auditLog.deleteMany({ where: { adminId: row.id } });
+      await prisma.adminUser.delete({ where: { id: row.id } });
+    });
+
+    it('login returns a refresh token; refresh rotates it and keeps the session', async () => {
+      const first = (await login(admin).expect(200)).body;
+      expect(first.refreshToken).toMatch(/^rt_/);
+      expect(new Date(first.refreshTokenExpiresAt).getTime()).toBeGreaterThan(new Date(first.expiresAt).getTime());
+
+      const second = (await refresh(first.refreshToken).expect(200)).body;
+      expect(second.refreshToken).not.toBe(first.refreshToken);
+      expect(second.admin).toMatchObject({ email: admin.email, role: 'ADMIN' });
+      await me(second.accessToken).expect(200);
+      // Same session: the access token from login still works after the rotation.
+      await me(first.accessToken).expect(200);
+
+      // Re-using the rotated token inside the grace window fails but does not end the session…
+      expect((await refresh(first.refreshToken).expect(401)).body.code).toBe('INVALID_REFRESH_TOKEN');
+      await me(second.accessToken).expect(200);
+
+      // …after the grace window it counts as theft and ends the whole session.
+      await prisma.adminRefreshToken.updateMany({
+        where: { replacedBy: { not: null }, admin: { email: admin.email } },
+        data: { revokedAt: new Date(Date.now() - 60_000) },
+      });
+      await refresh(first.refreshToken).expect(401);
+      expect((await me(second.accessToken).expect(401)).body.code).toBe('SESSION_ENDED');
+      await refresh(second.refreshToken).expect(401);
+    });
+
+    it('logout ends only that session, at once', async () => {
+      const a = (await login(admin).expect(200)).body;
+      const b = (await login(admin).expect(200)).body;
+      await http().post('/v1/admin/auth/logout').send({ refreshToken: a.refreshToken }).expect(204);
+      expect((await me(a.accessToken).expect(401)).body.code).toBe('SESSION_ENDED');
+      await refresh(a.refreshToken).expect(401);
+      await me(b.accessToken).expect(200);
+      // Unknown token: no error, nothing revoked.
+      await http().post('/v1/admin/auth/logout').send({ refreshToken: 'rt_unknown-token-value' }).expect(204);
+      await me(b.accessToken).expect(200);
+    });
+
+    it('sign out other sessions and password change keep only the current session', async () => {
+      const a = (await login(admin).expect(200)).body;
+      const b = (await login(admin).expect(200)).body;
+      const out = await http()
+        .post('/v1/admin/me/sessions/revoke-others')
+        .set('Authorization', `Bearer ${a.accessToken}`)
+        .expect(200);
+      expect(out.body.revoked).toBeGreaterThanOrEqual(1);
+      await me(a.accessToken).expect(200);
+      await me(b.accessToken).expect(401);
+
+      const c = (await login(admin).expect(200)).body;
+      await http()
+        .post('/v1/admin/me/password')
+        .set('Authorization', `Bearer ${a.accessToken}`)
+        .send({ current: admin.password, next: 'sessions-password-2' })
+        .expect(200);
+      admin.password = 'sessions-password-2';
+      await me(a.accessToken).expect(200);
+      await me(c.accessToken).expect(401);
+      await refresh(c.refreshToken).expect(401);
+    });
+
+    it('disabling or re-roling an admin ends their sessions; refresh is refused while disabled', async () => {
+      const s = (await login(admin).expect(200)).body;
+      const target = await prisma.adminUser.findUniqueOrThrow({ where: { email: admin.email } });
+      const auth = { Authorization: `Bearer ${ownerToken}` };
+
+      await http().patch(`/v1/admin/admins/${target.id}`).set(auth).send({ role: 'CONTENT' }).expect(200);
+      await me(s.accessToken).expect(401);
+      await refresh(s.refreshToken).expect(401);
+
+      const t = (await login(admin).expect(200)).body;
+      await http().patch(`/v1/admin/admins/${target.id}`).set(auth).send({ disabled: true }).expect(200);
+      await me(t.accessToken).expect(401);
+      await refresh(t.refreshToken).expect(401);
+      await login(admin).expect(401);
+    });
+  });
 });

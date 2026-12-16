@@ -12,6 +12,7 @@ import { newTotpSecret, totpUri, verifyTotp } from './totp.js';
 import type {
   AdminLoginRequest,
   AdminProfile,
+  AdminRevokedSessions,
   AdminSession,
   AuditLogPage,
   AuditLogQuery,
@@ -63,6 +64,26 @@ export class AdminCoreService {
     return { ...session, admin: toAdminProfile(updated) };
   }
 
+  /** Renews the access token; the refresh token is rotated (single use). */
+  async refresh(refreshToken: string): Promise<AdminSession> {
+    const { adminId, ...session } = await this.tokens.rotate(refreshToken);
+    const admin = await this.prisma.adminUser.findUniqueOrThrow({ where: { id: adminId } });
+    return { ...session, admin: toAdminProfile(admin) };
+  }
+
+  /** Ends the session of this refresh token (the access tokens of that session stop working at once). */
+  async logout(refreshToken: string): Promise<void> {
+    const adminId = await this.tokens.revoke(refreshToken);
+    if (adminId) await this.audit.log(adminId, 'logout', 'admin', adminId);
+  }
+
+  /** Signs the admin out everywhere except the current session. */
+  async logoutOthers(admin: AuthAdmin): Promise<AdminRevokedSessions> {
+    const revoked = await this.tokens.revokeAll(admin.adminId, admin.sessionId);
+    await this.audit.log(admin.adminId, 'logout.others', 'admin', admin.adminId, { revoked });
+    return { revoked };
+  }
+
   async me(adminId: string): Promise<AdminProfile> {
     return toAdminProfile(await this.prisma.adminUser.findUniqueOrThrow({ where: { id: adminId } }));
   }
@@ -100,6 +121,7 @@ export class AdminCoreService {
       where: { id: admin.adminId },
       data: { passwordHash: await hashPassword(input.next) },
     });
+    await this.tokens.revokeAll(admin.adminId, admin.sessionId);
     await this.audit.log(admin.adminId, 'password.change', 'admin', admin.adminId);
     return toAdminProfile(updated);
   }
@@ -135,6 +157,10 @@ export class AdminCoreService {
         ...(input.resetTotp ? { totpSecret: null } : {}),
       },
     });
+    // Disabling, a role change or a 2FA reset signs the target out everywhere.
+    if (input.disabled || (input.role && input.role !== target.role) || input.resetTotp) {
+      await this.tokens.revokeAll(id, id === by.adminId ? by.sessionId : undefined);
+    }
     await this.audit.log(by.adminId, 'admin.update', 'admin', id, { ...input });
     return toAdminProfile(updated);
   }

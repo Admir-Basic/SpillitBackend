@@ -15,6 +15,7 @@ export const ErrorCode = z
   .enum([
     'UNAUTHORIZED',
     'INVALID_REFRESH_TOKEN',
+    'SESSION_ENDED',
     'NOT_FOUND',
     'NOT_A_MEMBER',
     'ADMIN_ONLY',

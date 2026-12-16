@@ -2176,6 +2176,63 @@
         ]
       }
     },
+    "/v1/admin/auth/refresh": {
+      "post": {
+        "operationId": "adminRefresh",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminRefreshRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSession"
+                }
+              }
+            }
+          }
+        },
+        "summary": "New access token; rotates the refresh token",
+        "tags": [
+          "admin-auth"
+        ]
+      }
+    },
+    "/v1/admin/auth/logout": {
+      "post": {
+        "operationId": "adminLogout",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminRefreshRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Ends the session of this refresh token",
+        "tags": [
+          "admin-auth"
+        ]
+      }
+    },
     "/v1/admin/me": {
       "get": {
         "operationId": "adminMe",
@@ -2299,6 +2356,33 @@
           }
         ],
         "summary": "",
+        "tags": [
+          "admin-me"
+        ]
+      }
+    },
+    "/v1/admin/me/sessions/revoke-others": {
+      "post": {
+        "operationId": "adminLogoutOthers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminRevokedSessions"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "admin": []
+          }
+        ],
+        "summary": "Signs out every other session of this admin",
         "tags": [
           "admin-me"
         ]
@@ -11490,6 +11574,14 @@
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
           },
+          "refreshToken": {
+            "type": "string"
+          },
+          "refreshTokenExpiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
           "admin": {
             "$ref": "#/components/schemas/AdminProfile"
           }
@@ -11497,6 +11589,8 @@
         "required": [
           "accessToken",
           "expiresAt",
+          "refreshToken",
+          "refreshTokenExpiresAt",
           "admin"
         ],
         "additionalProperties": false
@@ -11553,6 +11647,19 @@
           "SUPPORT"
         ]
       },
+      "AdminRefreshRequest": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
       "TotpSetup": {
         "type": "object",
         "properties": {
@@ -11581,6 +11688,20 @@
         "required": [
           "code"
         ]
+      },
+      "AdminRevokedSessions": {
+        "type": "object",
+        "properties": {
+          "revoked": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "revoked"
+        ],
+        "additionalProperties": false
       },
       "ChangePasswordRequest": {
         "type": "object",

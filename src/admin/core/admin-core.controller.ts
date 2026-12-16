@@ -8,6 +8,8 @@ import {
   AdminList,
   AdminLoginRequest,
   AdminProfile,
+  AdminRefreshRequest,
+  AdminRevokedSessions,
   AdminSession,
   AuditLogPage,
   AuditLogQuery,
@@ -32,6 +34,23 @@ export class AdminAuthController {
   @ApiOkResponse({ standardSchema: AdminSession })
   login(@Body({ schema: AdminLoginRequest }) body: AdminLoginRequest): Promise<AdminSession> {
     return this.core.login(body);
+  }
+
+  @Public()
+  @Post('refresh')
+  @HttpCode(200)
+  @ApiOperation({ operationId: 'adminRefresh', summary: 'New access token; rotates the refresh token' })
+  @ApiOkResponse({ standardSchema: AdminSession })
+  refresh(@Body({ schema: AdminRefreshRequest }) body: AdminRefreshRequest): Promise<AdminSession> {
+    return this.core.refresh(body.refreshToken);
+  }
+
+  @Public()
+  @Post('logout')
+  @HttpCode(204)
+  @ApiOperation({ operationId: 'adminLogout', summary: 'Ends the session of this refresh token' })
+  async logout(@Body({ schema: AdminRefreshRequest }) body: AdminRefreshRequest): Promise<void> {
+    await this.core.logout(body.refreshToken);
   }
 }
 
@@ -70,6 +89,14 @@ export class AdminMeController {
   @ApiOkResponse({ standardSchema: AdminProfile })
   totpDisable(@CurrentAdmin() admin: AuthAdmin, @Body({ schema: TotpCodeRequest }) body: TotpCodeRequest): Promise<AdminProfile> {
     return this.core.totpDisable(admin, body.code);
+  }
+
+  @Post('sessions/revoke-others')
+  @HttpCode(200)
+  @ApiOperation({ operationId: 'adminLogoutOthers', summary: 'Signs out every other session of this admin' })
+  @ApiOkResponse({ standardSchema: AdminRevokedSessions })
+  logoutOthers(@CurrentAdmin() admin: AuthAdmin): Promise<AdminRevokedSessions> {
+    return this.core.logoutOthers(admin);
   }
 
   @Post('password')

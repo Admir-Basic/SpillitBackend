@@ -23,7 +23,10 @@ const envSchema = z.object({
   JWT_ACCESS_TTL: z.string().min(1).default('15m'),
   /** Admin dashboard tokens (separate secret/audience from app tokens). */
   ADMIN_JWT_SECRET: z.string().min(1).default('change-me-admin'),
-  ADMIN_JWT_TTL: z.string().min(1).default('12h'),
+  /** Dashboard access token; the dashboard renews it with the refresh token. */
+  ADMIN_JWT_TTL: z.string().min(1).default('15m'),
+  /** Dashboard refresh token: sliding, renewed on every use; an idle session ends after this many days. */
+  ADMIN_REFRESH_TTL_DAYS: z.coerce.number().int().positive().default(7),
   /** First OWNER account, created by the seed when no admin exists yet. */
   ADMIN_BOOTSTRAP_EMAIL: z.string().email().optional(),
   ADMIN_BOOTSTRAP_PASSWORD: z.string().min(10).optional(),

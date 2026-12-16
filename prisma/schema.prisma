@@ -1020,8 +1020,27 @@ model AdminUser {
   lastLoginAt  DateTime?
   disabledAt   DateTime?
 
-  auditLogs AuditLog[]
-  tickets   SupportTicket[]
+  auditLogs     AuditLog[]
+  tickets       SupportTicket[]
+  refreshTokens AdminRefreshToken[]
+}
+
+/// Dashboard login session (PLAN §10). Opaque refresh token stored hashed, rotated on every use; all rotations of one
+/// login share `familyId`, which the short-lived access token carries as `sid` — revoking the family ends the session.
+model AdminRefreshToken {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  adminId    String    @db.Uuid
+  familyId   String    @db.Uuid
+  tokenHash  String    @unique
+  createdAt  DateTime  @default(now())
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  replacedBy String?   @db.Uuid
+
+  admin AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId])
+  @@index([familyId])
 }
 
 model AuditLog {

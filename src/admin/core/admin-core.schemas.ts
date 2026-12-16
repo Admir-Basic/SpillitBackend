@@ -26,9 +26,25 @@ export const AdminLoginRequest = z
 export type AdminLoginRequest = z.infer<typeof AdminLoginRequest>;
 
 export const AdminSession = z
-  .object({ accessToken: z.string(), expiresAt: z.iso.datetime(), admin: AdminProfile })
+  .object({
+    /** Short-lived (ADMIN_JWT_TTL, 15 min) — renew with POST /admin/auth/refresh. */
+    accessToken: z.string(),
+    expiresAt: z.iso.datetime(),
+    /** Opaque, single use: every refresh returns a new one. */
+    refreshToken: z.string(),
+    refreshTokenExpiresAt: z.iso.datetime(),
+    admin: AdminProfile,
+  })
   .meta({ id: 'AdminSession' });
 export type AdminSession = z.infer<typeof AdminSession>;
+
+export const AdminRefreshRequest = z
+  .object({ refreshToken: z.string().min(10).max(200) })
+  .meta({ id: 'AdminRefreshRequest' });
+export type AdminRefreshRequest = z.infer<typeof AdminRefreshRequest>;
+
+export const AdminRevokedSessions = z.object({ revoked: z.number().int() }).meta({ id: 'AdminRevokedSessions' });
+export type AdminRevokedSessions = z.infer<typeof AdminRevokedSessions>;
 
 export const TotpSetup = z
   .object({ secret: z.string(), otpauthUrl: z.string() })
